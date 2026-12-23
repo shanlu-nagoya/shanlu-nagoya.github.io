@@ -11,189 +11,172 @@
   <meta property="og:description" content="Ph.D. and postdoctoral positions in information theory, coding, and optical wireless communication at Nagoya University: research topics, application steps, scholarships, and postdoc fellowships." />
   <meta property="og:url" content="https://shanlu-nagoya.github.io/phd/" />
   <meta property="og:image" content="https://shanlu-nagoya.github.io/photo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+JP:wght@600&family=Noto+Serif+SC:wght@600&display=swap" />
+  <link rel="stylesheet" href="../assets/site.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-    :root {
-      --bg: #faf8f4;
-      --bg2: #f3efe8;
-      --card: #ffffff;
-      --border: #e5dfd5;
-      --cyan: #0284c7;
-      --purple: #7c3aed;
-      --green: #059669;
-      --text: #1a2332;
-      --muted: #7a8694;
-      --glow: 0 4px 24px rgba(2,132,199,0.12);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      background:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(2,132,199,0.08), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    a { color: var(--cyan); }
+    html { scroll-behavior: smooth; }
+    body { font-size: 16px; line-height: 1.68; }
 
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center;
-      height: 60px; padding: 0 2.5rem;
-      background: rgba(250,248,244,0.92);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan); letter-spacing: 0.1em;
-      text-decoration: none;
-    }
-    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-right a { color: var(--muted); text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
-    .nav-right a:hover { color: var(--cyan); }
-    .lang-switch { display: flex; border: 1px solid var(--cyan); border-radius: 4px; overflow: hidden; }
-    .lang-switch button {
-      background: transparent; border: 0; color: var(--cyan);
-      padding: 5px 10px; cursor: pointer; font-size: 0.8rem; letter-spacing: 0.04em; font-family: inherit; white-space: nowrap;
-    }
-    .lang-switch button + button { border-left: 1px solid var(--cyan); }
-    .lang-switch button:hover { background: rgba(2,132,199,0.08); }
-    .lang-switch button[aria-pressed="true"] { background: var(--cyan); color: #fff; }
-
-    /* LAYOUT */
-    main { width: min(980px, calc(100% - 44px)); margin: 0 auto; padding: 120px 0 80px; }
-    .breadcrumb { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.82rem; margin-bottom: 1.2rem; }
-    .breadcrumb a { text-decoration: none; }
-    .badge {
-      display: inline-block; margin-bottom: 1.4rem; padding: 4px 16px;
-      border: 1px solid var(--border); border-radius: 20px;
-      color: var(--cyan); font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; letter-spacing: 0.1em;
-    }
-    h1 { max-width: 860px; font-size: clamp(2.3rem, 5.5vw, 4.2rem); line-height: 1.1; margin-bottom: 1.1rem; }
-    .hl {
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .lead { max-width: 760px; color: var(--muted); font-size: 1.06rem; margin-bottom: 1.6rem; }
-    .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .btn {
-      display: inline-block; padding: 10px 22px; border-radius: 6px;
-      font-size: 0.88rem; text-decoration: none; font-weight: 600; letter-spacing: 0.03em;
-      transition: all 0.2s; border: 1px solid transparent; cursor: pointer; font-family: inherit;
-    }
-    .btn-primary { background: var(--cyan); color: #fff; }
-    .btn-primary:hover { box-shadow: 0 0 20px rgba(2,132,199,0.35); transform: translateY(-1px); }
-    .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
-    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    section { margin-top: 3.6rem; }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan);
-      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem;
-    }
-    h2 { font-size: 1.45rem; margin-bottom: 1.2rem; }
-    p.desc { color: var(--muted); font-size: 0.95rem; max-width: 800px; margin-bottom: 1rem; }
-    p.motto {
-      max-width: 820px; margin-bottom: 1.4rem; padding: 1rem 1.2rem;
-      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--purple);
-      border-radius: 0 10px 10px 0; font-size: 1rem; color: var(--text); line-height: 1.8;
-    }
-
-    /* TOPIC CARDS */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1.2rem 1.3rem; color: var(--muted); font-size: 0.9rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .card:hover { border-color: rgba(2,132,199,0.4); box-shadow: var(--glow); }
-    .card h3 { color: var(--text); font-size: 0.98rem; margin-bottom: 0.4rem; line-height: 1.45; }
-    .card .more { display: inline-block; margin-top: 0.5rem; font-size: 0.84rem; text-decoration: none; }
-
-    /* REQUIREMENTS */
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-width: 820px; }
-    .check-list li { display: flex; gap: 0.8rem; font-size: 0.93rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
-    .check-list li:last-child { border-bottom: none; }
-    .check-list li::before { content: '›'; color: var(--cyan); font-size: 1.1rem; flex-shrink: 0; line-height: 1.5; }
-
-    /* STEPS */
-    .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.8rem; max-width: 860px; }
-    .steps li {
-      counter-increment: step; position: relative;
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1rem 1.2rem 1rem 3.6rem; font-size: 0.92rem; color: var(--muted);
-    }
-    .steps li::before {
-      content: counter(step); position: absolute; left: 1.1rem; top: 1rem;
-      width: 1.7rem; height: 1.7rem; border-radius: 50%;
-      background: rgba(2,132,199,0.1); color: var(--cyan); border: 1px solid rgba(2,132,199,0.3);
-      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .steps strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
-    .note {
-      max-width: 860px; margin-top: 1rem; padding: 0.8rem 1.1rem;
-      border-left: 3px solid var(--cyan); background: rgba(2,132,199,0.05);
-      font-size: 0.9rem; color: var(--text); border-radius: 0 8px 8px 0;
-    }
-
-    /* LOCKED TABLE */
-    .lock-box {
-      max-width: 860px; margin-top: 1.4rem;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.5rem; box-shadow: var(--glow);
-    }
-    .lock-box h3 { font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .lock-box h3 svg { width: 20px; height: 20px; stroke: var(--cyan); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .lock-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-    .lock-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-    .lock-form input {
-      flex: 1 1 240px; padding: 10px 14px; font-size: 0.95rem; font-family: 'JetBrains Mono', monospace;
-      border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);
-    }
-    .lock-form input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
-    .lock-msg { margin-top: 0.6rem; font-size: 0.85rem; }
-    .lock-msg:empty { display: none; }
-    .lock-msg.err { color: #b91c1c; }
-
-    .dl-box { display: none; }
-    .dl-box.open { display: block; }
-    .dl-box h3 svg { stroke: var(--green); }
-    .dl-box .dl-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text); margin-bottom: 1rem; word-break: break-all; }
-    .dl-box .dl-note { font-size: 0.82rem; color: var(--muted); margin: 0.9rem 0 0; }
-
-    /* CONTACT */
-    .contact-card {
-      max-width: 860px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.5rem;
-    }
-    .contact-card .mail { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--text); margin: 0.4rem 0 0.8rem; }
-    .back { margin-top: 2.4rem; font-size: 0.88rem; }
-    .back a { color: var(--text); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
-
-    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
-
-    /* LANG TOGGLE */
+    /* language views */
     [lang-en], [lang-ja], [lang-zh] { display: none; }
     body.lang-en [lang-en] { display: revert; }
     body.lang-ja [lang-ja] { display: revert; }
     body.lang-zh [lang-zh] { display: revert; }
-    body.lang-zh { font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
 
+    /* ── top bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1.4rem;
+      min-height: 60px; padding: 0 clamp(1rem, 4vw, 2.5rem);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    }
+    .topbar .nav-logo { margin-right: auto; white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: 1.35rem; }
+    .nav-right a { color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+    .nav-right a:hover { color: var(--ink); }
+    .lang-switch { display: flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
+    .lang-switch button {
+      background: transparent; border: 0; border-radius: 999px; color: var(--muted); cursor: pointer;
+      padding: .32rem .7rem; font: 500 .8rem/1.2 var(--sans); white-space: nowrap;
+    }
+    .lang-switch button:hover { color: var(--ink); }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
     @media (max-width: 720px) {
-      nav { padding: 0 1rem; }
-      .nav-right { gap: 0.9rem; }
+      .topbar { gap: .9rem; }
+      .nav-right { gap: .9rem; }
       .nav-right a.hide-sm { display: none; }
-      .lang-switch button { padding: 5px 7px; }
-      main { padding-top: 96px; }
+      .lang-switch button { padding: .3rem .5rem; }
     }
-    @media (max-width: 480px) {
-      .nav-logo span { display: none; }
+
+    /* ── title band ── */
+    .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--hero); color: var(--hero-ink); }
+    .hero-inner {
+      position: relative; z-index: 1; max-width: 1120px; margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(8rem, 14vw, 11rem);
     }
+    .breadcrumb { font-size: .85rem; color: var(--hero-muted); margin-bottom: 1.6rem; }
+    .breadcrumb a { color: var(--hero-ink); text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
+    .breadcrumb a:hover { color: #fff; text-decoration-color: #fff; }
+    .kicker { display: flex; align-items: center; gap: .65rem; font-size: .88rem; font-weight: 500; color: var(--hero-muted); margin-bottom: 1rem; }
+    .kicker::before { content: ""; width: 1.75rem; height: 2px; background: #ff3b2f; flex: none; }
+    .hero h1 { max-width: 52rem; color: #fff; font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.08; letter-spacing: -.005em; margin-bottom: 1.2rem; }
+    .lead { max-width: 46rem; font-size: 1.06rem; line-height: 1.7; color: #d3dde3; margin-bottom: 1.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem; cursor: pointer;
+      padding: .62rem 1.1rem; border-radius: 6px; font: 600 .9rem/1.3 var(--sans); text-decoration: none;
+      transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .hero .btn-primary { background: #fff; border-color: #fff; color: #10191e; }
+    .hero .btn-primary:hover { background: #e3ecf0; border-color: #e3ecf0; color: #10191e; }
+    .hero .btn-outline { color: var(--hero-ink); border-color: rgba(255,255,255,.26); }
+    .hero .btn-outline:hover { color: #fff; border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+    .trails { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(120px, 26vw, 280px); z-index: 0; pointer-events: none; }
+    .trails path { vector-effect: non-scaling-stroke; }
+    .t-red { stroke: #ff3b2f; }
+    .t-white { stroke: #f6efe2; }
+    .t-data { stroke: #7fb6d4; stroke-linecap: butt; stroke-dasharray: 16 7 5 7 5 7 16 12 5 9; animation: pulse-flow 9s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -356; } }
+    @media (prefers-color-scheme: dark) { .hero { border-bottom: 1px solid var(--rule); } }
+
+    /* ── sections ── */
+    main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem) 3rem; }
+    main > section {
+      display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem);
+      padding: 3.4rem 0; border-top: 1px solid var(--rule);
+    }
+    main > section:first-of-type { border-top: 0; }
+    main > section > h2 { font-size: 1.6rem; line-height: 1.22; align-self: start; position: sticky; top: 92px; }
+    .sec-body { min-width: 0; max-width: 50rem; }
+    @media (max-width: 900px) {
+      main > section { grid-template-columns: minmax(0, 1fr); padding: 2.6rem 0; }
+      main > section > h2 { position: static; font-size: 1.5rem; margin-bottom: 1.3rem; }
+    }
+    p.desc { color: var(--muted); font-size: 1.01rem; line-height: 1.75; margin-bottom: 1.4rem; }
+    h3.sub { font-size: 1.22rem; line-height: 1.3; margin: 3rem 0 .9rem; }
+    .sec-body > h3.sub:first-child { margin-top: 0; }
+
+    /* topics */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 1rem; }
+    .card { background: var(--bg2); border-radius: 6px; padding: 1.3rem 1.35rem 1.25rem; color: var(--muted); font-size: .93rem; line-height: 1.65; }
+    .card h3 { color: var(--ink); font-size: 1.1rem; line-height: 1.3; margin-bottom: .55rem; }
+    .card .more { display: inline-block; margin-top: .75rem; font-weight: 600; font-size: .9rem; text-decoration: none; }
+    .card .more:hover { text-decoration: underline; }
+
+    /* requirements */
+    p.motto {
+      margin-bottom: 1.6rem; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--accent);
+      font-size: 1.12rem; line-height: 1.75; color: var(--ink);
+    }
+    .check-list { list-style: none; }
+    .check-list li { display: flex; gap: .85rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem; }
+    .check-list li:first-child { padding-top: .1rem; }
+    .check-list li::before { content: ""; flex: none; width: .45rem; height: .45rem; margin-top: .6rem; background: var(--slate); }
+
+    /* steps */
+    .steps { list-style: none; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding: 1rem 0 1.05rem 3.4rem; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .96rem; }
+    .steps li:first-child { padding-top: .2rem; }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: .95rem;
+      width: 2.15rem; height: 2.15rem; border-radius: 50%; border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      font: 600 1rem/1 var(--serif); color: var(--slate);
+    }
+    .steps li:first-child::before { top: .15rem; }
+    .steps strong { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: .2rem; }
+    .note { margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--bg2); border-left: 3px solid var(--slate); border-radius: 0 6px 6px 0; font-size: .95rem; }
+
+    /* password box and download */
+    .lock-box { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.5rem; }
+    .lock-box h3 { display: flex; align-items: center; gap: .6rem; font: 600 1rem/1.45 var(--sans); margin-bottom: 1rem; }
+    .lock-box h3 svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--slate); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .lock-form { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .lock-form input {
+      flex: 1 1 15rem; min-width: 0; padding: .62rem .85rem; font: 400 .98rem/1.3 var(--sans);
+      background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px;
+    }
+    .lock-form input:focus { outline: 2px solid var(--slate); outline-offset: 1px; border-color: var(--slate); }
+    .btn-primary { border: 1px solid var(--slate); }
+    .btn:disabled { opacity: .6; cursor: progress; }
+    .lock-msg { margin-top: .7rem; font-size: .9rem; color: var(--muted); }
+    .lock-msg:empty { display: none; }
+    .lock-msg.err { color: var(--accent); font-weight: 600; }
+    .dl-box { display: none; }
+    .dl-box.open { display: block; }
+    .dl-box h3 svg { stroke: var(--ok); }
+    .dl-box .dl-meta { font-size: .92rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+    .dl-box .dl-note { font-size: .86rem; color: var(--muted); margin-top: .9rem; }
+
+    /* postdoc fellowships */
+    .fund-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .fund-card { border: 1px solid var(--rule); border-top: 3px solid var(--slate); border-radius: 4px; padding: 1.15rem 1.35rem 1.2rem; background: var(--card); }
+    .fund-who { display: inline-block; font-size: .74rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: .05rem .5rem; margin-bottom: .55rem; }
+    .fund-card h4 { font-size: 1.12rem; line-height: 1.35; margin-bottom: .85rem; }
+    .fund-card h4 a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--slate) 55%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .fund-card h4 a:hover { color: var(--slate); }
+    .fund-card dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1.1rem; }
+    .fund-card dt, .fund-card dd { padding: .55rem 0; border-top: 1px solid var(--rule); font-size: .93rem; }
+    .fund-card dt { color: var(--muted); font-weight: 600; font-size: .86rem; padding-top: .62rem; }
+    .fund-card dd { line-height: 1.6; }
+    @media (max-width: 560px) {
+      .fund-card dl { grid-template-columns: minmax(0, 1fr); }
+      .fund-card dt { padding-bottom: 0; }
+      .fund-card dd { border-top: 0; padding-top: .15rem; }
+    }
+    .fund-note { margin-top: 1rem; font-size: .86rem; color: var(--muted); }
+
+    /* contact */
+    .contact-card { border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.5rem; background: var(--card); }
+    .contact-card .mail { font-size: 1.02rem; font-weight: 600; margin: .35rem 0 1rem; overflow-wrap: anywhere; }
+    .back { padding: .5rem 0 0; font-size: .92rem; }
+    .back a { font-weight: 600; text-decoration: none; }
+    .back a:hover { text-decoration: underline; }
+    footer { text-align: center; font-size: .84rem; padding: 2rem 1.25rem; margin-top: 2rem; }
   </style>
 </head>
 <body class="lang-en">
@@ -206,8 +189,8 @@
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     })();
   </script>
-  <nav>
-    <a href="../index.html" class="nav-logo">ShanLu<span style="color:var(--muted);">.research</span></a>
+  <nav class="topbar" aria-label="Main">
+    <a href="../index.html" class="nav-logo">Shan Lu</a>
     <div class="nav-right">
       <a href="../index.html#research" class="hide-sm"><span lang-en>Research</span><span lang-ja>研究</span><span lang-zh>研究</span></a>
       <a href="../index.html#publications" class="hide-sm"><span lang-en>Publications</span><span lang-ja>業績</span><span lang-zh>成果</span></a>
@@ -220,207 +203,243 @@
     </div>
   </nav>
 
-  <main>
-    <div class="breadcrumb"><a href="../index.html">shanlu.research</a> › <a href="../index.html#group"><span lang-en>Join Us</span><span lang-ja>募集</span><span lang-zh>招生</span></a> › <span lang-en>Ph.D. &amp; Postdoc Positions</span><span lang-ja>博士課程・ポスドク募集</span><span lang-zh>博士与博士后招聘</span></div>
-    <div class="badge"><span lang-en>Ph.D. and postdoc recruitment · Nagoya University</span><span lang-ja>博士後期課程・ポスドク募集 · 名古屋大学</span><span lang-zh>博士研究生与博士后招聘 · 名古屋大学</span></div>
-    <h1>
-      <span lang-en>Ph.D. and Postdoc Positions for International Researchers</span>
-      <span lang-ja>留学生の博士課程・ポスドク募集</span>
-      <span lang-zh>招收博士留学生与博士后</span>
-    </h1>
-    <p class="lead">
-      <span lang-en>I am looking for motivated Ph.D. students and postdoctoral researchers who want to work on information theory, coding, and optical wireless communication at Nagoya University. This page explains the research topics, the application steps, the scholarships for Ph.D. students, and the fellowships for postdocs.</span>
-      <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む博士後期課程の学生（留学生）とポスドク研究員を募集しています。このページでは、研究テーマ、応募の流れ、博士課程向けの奨学金、ポスドク向けのフェローシップを紹介します。</span>
-      <span lang-zh>我正在招收有志于在名古屋大学从事信息论、编码理论和光无线通信研究的博士留学生和博士后研究员。本页介绍研究方向、申请流程、博士生可申请的奖学金以及博士后可申请的资助。</span>
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></a>
-      <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span><span lang-zh>奖学金</span></a>
-      <a class="btn btn-outline" href="#postdoc"><span lang-en>Postdoc funding</span><span lang-ja>ポスドク向け資金</span><span lang-zh>博士后资助</span></a>
+  <header class="hero">
+    <svg class="trails" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="phdTrailFade" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0" />
+          <stop offset=".3" stop-color="#fff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="phdTrailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="320">
+          <rect width="1440" height="320" fill="url(#phdTrailFade)" />
+        </mask>
+        <filter id="phdTrailGlow" x="-10%" y="-60%" width="120%" height="220%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+      </defs>
+      <g mask="url(#phdTrailMask)" fill="none" stroke-linecap="round">
+        <g filter="url(#phdTrailGlow)" opacity=".55">
+          <path class="t-red" d="M-40 298 C420 292 900 246 1480 66" stroke-width="7" />
+          <path class="t-red" d="M-40 310 C420 304 900 256 1480 74" stroke-width="6" />
+          <path class="t-white" d="M-40 258 C420 254 900 212 1480 40" stroke-width="6" />
+        </g>
+        <path class="t-white" d="M-40 236 C420 233 900 196 1480 28" stroke-width="1" opacity=".3" />
+        <path class="t-white" d="M-40 258 C420 254 900 212 1480 40" stroke-width="1.6" />
+        <path class="t-white" d="M-40 270 C420 266 900 222 1480 48" stroke-width="1.1" opacity=".75" />
+        <path class="t-data" d="M-40 284 C420 279 900 234 1480 57" stroke-width="2" />
+        <path class="t-red" d="M-40 298 C420 292 900 246 1480 66" stroke-width="2.2" />
+        <path class="t-red" d="M-40 310 C420 304 900 256 1480 74" stroke-width="1.5" opacity=".85" />
+        <path class="t-red" d="M-40 324 C420 318 900 268 1480 84" stroke-width="1" opacity=".35" />
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <div class="breadcrumb"><a href="../index.html">Shan Lu</a> › <a href="../index.html#group"><span lang-en>Join us</span><span lang-ja>募集</span><span lang-zh>招生</span></a> › <span lang-en>Ph.D. &amp; Postdoc Positions</span><span lang-ja>博士課程・ポスドク募集</span><span lang-zh>博士与博士后招聘</span></div>
+      <p class="kicker"><span lang-en>Ph.D. and postdoc recruitment · Nagoya University</span><span lang-ja>博士後期課程・ポスドク募集 · 名古屋大学</span><span lang-zh>博士研究生与博士后招聘 · 名古屋大学</span></p>
+      <h1>
+        <span lang-en>Ph.D. and Postdoc Positions for International Researchers</span>
+        <span lang-ja>留学生の博士課程・ポスドク募集</span>
+        <span lang-zh>招收博士留学生与博士后</span>
+      </h1>
+      <p class="lead">
+        <span lang-en>I am looking for motivated Ph.D. students and postdoctoral researchers who want to work on information theory, coding, and optical wireless communication at Nagoya University. This page explains the research topics, the application steps, the scholarships for Ph.D. students, and the fellowships for postdocs.</span>
+        <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む博士後期課程の学生（留学生）とポスドク研究員を募集しています。このページでは、研究テーマ、応募の流れ、博士課程向けの奨学金、ポスドク向けのフェローシップを紹介します。</span>
+        <span lang-zh>我正在招收有志于在名古屋大学从事信息论、编码理论和光无线通信研究的博士留学生和博士后研究员。本页介绍研究方向、申请流程、博士生可申请的奖学金以及博士后可申请的资助。</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></a>
+        <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span><span lang-zh>奖学金</span></a>
+        <a class="btn btn-outline" href="#postdoc"><span lang-en>Postdoc funding</span><span lang-ja>ポスドク向け資金</span><span lang-zh>博士后资助</span></a>
+      </div>
     </div>
+  </header>
 
+  <main>
     <!-- TOPICS -->
     <section id="topics">
-      <div class="section-label">// 01 &nbsp;<span lang-en>RESEARCH TOPICS</span><span lang-ja>研究テーマ</span><span lang-zh>研究方向</span></div>
       <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span><span lang-zh>可以做的研究</span></h2>
-      <p class="desc">
-        <span lang-en>Projects combine theory with experiments. Experimental work uses the testbeds of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">Yamazato Laboratory</a>. You can also propose your own topic within these areas.</span>
-        <span lang-ja>理論と実験を組み合わせた研究を行います。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>の実験基盤を用います。以下の分野の範囲で、自分のテーマを提案することもできます。</span>
-        <span lang-zh>研究将理论与实验相结合，实验使用<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>的实验平台。你也可以在以下领域内提出自己的课题。</span>
-      </p>
-      <div class="grid">
-        <div class="card">
-          <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span><span lang-zh>基于摄像头的车载可见光通信</span></h3>
-          <span lang-en>Event cameras and image sensors as receivers for LED transmitters; latency, detection, and road experiments for V2X.</span>
-          <span lang-ja>イベントカメラ・イメージセンサを受信機とするLED通信。遅延解析、検出、V2Xに向けた実走行実験。</span>
-          <span lang-zh>以事件相机和图像传感器作为 LED 信号的接收机；面向 V2X 的时延分析、信号检测和实车道路实验。</span>
-          <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
-        </div>
-        <div class="card">
-          <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span><span lang-zh>图像传感器通信的信息论</span></h3>
-          <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
-          <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
-          <span lang-zh>基于摄像头的光通信的信道模型、码间干扰与性能极限分析。</span>
-          <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
-        </div>
-        <div class="card">
-          <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span><span lang-zh>目标导向的 V2X 通信</span></h3>
-          <span lang-en>Semantic, safety-aware communication for intersections and cooperative driving, connecting information theory with human safety perception.</span>
-          <span lang-ja>交差点や協調運転のための、安全を意識したセマンティック通信。情報理論と人の安全知覚を結び付けます。</span>
-          <span lang-zh>面向交叉路口和协同驾驶、考虑安全的语义通信，把信息论与人对安全的感知联系起来。</span>
+      <div class="sec-body">
+        <p class="desc">
+          <span lang-en>Projects combine theory with experiments. Experimental work uses the testbeds of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">Yamazato Laboratory</a>. You can also propose your own topic within these areas.</span>
+          <span lang-ja>理論と実験を組み合わせた研究を行います。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>の実験基盤を用います。以下の分野の範囲で、自分のテーマを提案することもできます。</span>
+          <span lang-zh>研究将理论与实验相结合，实验使用<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>的实验平台。你也可以在以下领域内提出自己的课题。</span>
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span><span lang-zh>基于摄像头的车载可见光通信</span></h3>
+            <span lang-en>Event cameras and image sensors as receivers for LED transmitters; latency, detection, and road experiments for V2X.</span>
+            <span lang-ja>イベントカメラ・イメージセンサを受信機とするLED通信。遅延解析、検出、V2Xに向けた実走行実験。</span>
+            <span lang-zh>以事件相机和图像传感器作为 LED 信号的接收机；面向 V2X 的时延分析、信号检测和实车道路实验。</span>
+            <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
+          </div>
+          <div class="card">
+            <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span><span lang-zh>图像传感器通信的信息论</span></h3>
+            <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
+            <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
+            <span lang-zh>基于摄像头的光通信的信道模型、码间干扰与性能极限分析。</span>
+            <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
+          </div>
+          <div class="card">
+            <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span><span lang-zh>目标导向的 V2X 通信</span></h3>
+            <span lang-en>Semantic, safety-aware communication for intersections and cooperative driving, connecting information theory with human safety perception.</span>
+            <span lang-ja>交差点や協調運転のための、安全を意識したセマンティック通信。情報理論と人の安全知覚を結び付けます。</span>
+            <span lang-zh>面向交叉路口和协同驾驶、考虑安全的语义通信，把信息论与人对安全的感知联系起来。</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- WHO -->
     <section id="who">
-      <div class="section-label">// 02 &nbsp;<span lang-en>REQUIREMENTS</span><span lang-ja>応募資格</span><span lang-zh>申请条件</span></div>
       <h2><span lang-en>Who should apply</span><span lang-ja>求める人材</span><span lang-zh>招收对象</span></h2>
-      <p class="motto">
-        <span lang-en>Above all, I look for students who want to find a problem they truly care about and solve it themselves — and who want to develop that problem into a question that matters beyond their own case, sharing the results with academia and society.</span>
-        <span lang-ja>何よりも大切にしているのは、自分が本当に解きたい問題を自ら探し、解こうとする意志と志です。その問題を自分だけのものにせず、より広い問いへと発展させ、成果を学術と社会に還元しようとする学生を歓迎します。</span>
-        <span lang-zh>我最看重的，是去寻找自己真正想解决的问题、并亲手解决它的意愿和志向。也希望你不把问题局限在自己身上，而是把它推广为更具普遍意义的问题，并把成果分享出去，为学术和社会做贡献。</span>
-      </p>
-      <ul class="check-list">
-        <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span><span lang-zh>电气电子工程、通信工程、计算机科学、应用数学或相关领域的硕士学位（含入学前预计取得）。</span></span></li>
-        <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span><span lang-zh>在通信理论、信息论／编码理论、信号处理、概率论中，至少在一个方向上有扎实的基础。</span></span></li>
-        <li><span><span lang-en>Programming skills (Python, MATLAB, or C). Hands-on experience with hardware or experiments is a plus for the VLC topics.</span><span lang-ja>プログラミング能力（Python・MATLAB・Cなど）。可視光通信のテーマでは、ハードウェアや実験の経験があると望ましい。</span><span lang-zh>编程能力（Python、MATLAB 或 C 等）。对可见光通信方向，有硬件或实验经验者优先。</span></span></li>
-        <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span><span lang-zh>能用英语进行研究讨论和论文写作。有论文发表者优先。</span></span></li>
-      </ul>
+      <div class="sec-body">
+        <p class="motto">
+          <span lang-en>Above all, I look for students who want to find a problem they truly care about and solve it themselves — and who want to develop that problem into a question that matters beyond their own case, sharing the results with academia and society.</span>
+          <span lang-ja>何よりも大切にしているのは、自分が本当に解きたい問題を自ら探し、解こうとする意志と志です。その問題を自分だけのものにせず、より広い問いへと発展させ、成果を学術と社会に還元しようとする学生を歓迎します。</span>
+          <span lang-zh>我最看重的，是去寻找自己真正想解决的问题、并亲手解决它的意愿和志向。也希望你不把问题局限在自己身上，而是把它推广为更具普遍意义的问题，并把成果分享出去，为学术和社会做贡献。</span>
+        </p>
+        <ul class="check-list">
+          <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span><span lang-zh>电气电子工程、通信工程、计算机科学、应用数学或相关领域的硕士学位（含入学前预计取得）。</span></span></li>
+          <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span><span lang-zh>在通信理论、信息论／编码理论、信号处理、概率论中，至少在一个方向上有扎实的基础。</span></span></li>
+          <li><span><span lang-en>Programming skills (Python, MATLAB, or C). Hands-on experience with hardware or experiments is a plus for the VLC topics.</span><span lang-ja>プログラミング能力（Python・MATLAB・Cなど）。可視光通信のテーマでは、ハードウェアや実験の経験があると望ましい。</span><span lang-zh>编程能力（Python、MATLAB 或 C 等）。对可见光通信方向，有硬件或实验经验者优先。</span></span></li>
+          <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span><span lang-zh>能用英语进行研究讨论和论文写作。有论文发表者优先。</span></span></li>
+        </ul>
+      </div>
     </section>
 
     <!-- APPLY -->
     <section id="apply">
-      <div class="section-label">// 03 &nbsp;<span lang-en>APPLICATION</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></div>
       <h2><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></h2>
-      <ol class="steps">
-        <li>
-          <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span><span lang-zh>通过邮件联系我</span></strong>
-          <span lang-en>Send your CV, transcripts (bachelor's and master's), a 1–2 page research statement that describes a problem you want to solve and why it matters, and your master's thesis or publications if available. Use the subject line <span style="white-space:nowrap;">"[PhD application] Your Name"</span>.</span>
-          <span lang-ja>CV、成績証明書（学士・修士）、解きたい問題とその重要性を書いた研究計画書（1〜2ページ）、可能であれば修士論文または発表論文を送ってください。件名は「[PhD application] 氏名」としてください。</span>
-          <span lang-zh>请发送简历（CV）、本科和硕士成绩单、1～2 页的研究计划（写清楚你想解决的一个问题，以及它为什么重要）；如有硕士论文或已发表的论文，也请一并发送。邮件标题请写<span style="white-space:nowrap;">“[PhD application] 姓名”</span>。</span>
-        </li>
-        <li>
-          <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span><span lang-zh>在线面谈</span></strong>
-          <span lang-en>A short presentation of your master's research, followed by a discussion of possible topics.</span>
-          <span lang-ja>修士研究の簡単な発表と、研究テーマについての議論を行います。</span>
-          <span lang-zh>请简要介绍你的硕士研究，然后我们讨论可能的研究课题。</span>
-        </li>
-        <li>
-          <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span><span lang-zh>确定奖学金路线</span></strong>
-          <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password to download the scholarship guide (Excel) below.</span>
-          <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金ガイド（Excel）をダウンロードするためのパスワードをお送りします。</span>
-          <span lang-zh>我们一起确定适合你国籍和入学时间的奖学金。我会把下载下方奖学金指南（Excel）的密码发给你。</span>
-        </li>
-        <li>
-          <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span><span lang-zh>申请奖学金与入学考试</span></strong>
-          <span lang-en>I help you refine your research plan and provide a letter of acceptance or invitation where required. You then take the entrance examination of the Graduate School of Engineering.</span>
-          <span lang-ja>研究計画のブラッシュアップを支援し、必要に応じて受入内諾書・招へい状を作成します。その後、工学研究科の入学試験を受験します。</span>
-          <span lang-zh>我会帮你完善研究计划，并在需要时出具接收意向书或邀请函。之后你参加工学研究科的入学考试。</span>
-        </li>
-        <li>
-          <strong><span lang-en>Start your Ph.D. in Nagoya</span><span lang-ja>名古屋で博士課程を開始</span><span lang-zh>在名古屋开始博士学习</span></strong>
-          <span lang-en>Enrollment in April or October, depending on the scholarship and admission route.</span>
-          <span lang-ja>奨学金と入試のルートに応じて、4月または10月に入学します。</span>
-          <span lang-zh>根据奖学金和入学考试的路线，在 4 月或 10 月入学。</span>
-        </li>
-      </ol>
-      <div class="note">
-        <span lang-en><strong>Start early.</strong> Most scholarships close 6–17 months before enrollment. Please contact me at least one year before your intended start.</span>
-        <span lang-ja><strong>早めの準備を。</strong>多くの奨学金は入学の6〜17か月前に締め切られます。入学希望時期の1年以上前にご連絡ください。</span>
-        <span lang-zh><strong>请尽早准备。</strong>大多数奖学金在入学前 6～17 个月截止，请至少在希望入学时间的一年前联系我。</span>
+      <div class="sec-body">
+        <ol class="steps">
+          <li>
+            <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span><span lang-zh>通过邮件联系我</span></strong>
+            <span lang-en>Send your CV, transcripts (bachelor's and master's), a 1–2 page research statement that describes a problem you want to solve and why it matters, and your master's thesis or publications if available. Use the subject line <span style="white-space:nowrap;">"[PhD application] Your Name"</span>.</span>
+            <span lang-ja>CV、成績証明書（学士・修士）、解きたい問題とその重要性を書いた研究計画書（1〜2ページ）、可能であれば修士論文または発表論文を送ってください。件名は「[PhD application] 氏名」としてください。</span>
+            <span lang-zh>请发送简历（CV）、本科和硕士成绩单、1～2 页的研究计划（写清楚你想解决的一个问题，以及它为什么重要）；如有硕士论文或已发表的论文，也请一并发送。邮件标题请写<span style="white-space:nowrap;">“[PhD application] 姓名”</span>。</span>
+          </li>
+          <li>
+            <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span><span lang-zh>在线面谈</span></strong>
+            <span lang-en>A short presentation of your master's research, followed by a discussion of possible topics.</span>
+            <span lang-ja>修士研究の簡単な発表と、研究テーマについての議論を行います。</span>
+            <span lang-zh>请简要介绍你的硕士研究，然后我们讨论可能的研究课题。</span>
+          </li>
+          <li>
+            <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span><span lang-zh>确定奖学金路线</span></strong>
+            <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password to download the scholarship guide (Excel) below.</span>
+            <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金ガイド（Excel）をダウンロードするためのパスワードをお送りします。</span>
+            <span lang-zh>我们一起确定适合你国籍和入学时间的奖学金。我会把下载下方奖学金指南（Excel）的密码发给你。</span>
+          </li>
+          <li>
+            <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span><span lang-zh>申请奖学金与入学考试</span></strong>
+            <span lang-en>I help you refine your research plan and provide a letter of acceptance or invitation where required. You then take the entrance examination of the Graduate School of Engineering.</span>
+            <span lang-ja>研究計画のブラッシュアップを支援し、必要に応じて受入内諾書・招へい状を作成します。その後、工学研究科の入学試験を受験します。</span>
+            <span lang-zh>我会帮你完善研究计划，并在需要时出具接收意向书或邀请函。之后你参加工学研究科的入学考试。</span>
+          </li>
+          <li>
+            <strong><span lang-en>Start your Ph.D. in Nagoya</span><span lang-ja>名古屋で博士課程を開始</span><span lang-zh>在名古屋开始博士学习</span></strong>
+            <span lang-en>Enrollment in April or October, depending on the scholarship and admission route.</span>
+            <span lang-ja>奨学金と入試のルートに応じて、4月または10月に入学します。</span>
+            <span lang-zh>根据奖学金和入学考试的路线，在 4 月或 10 月入学。</span>
+          </li>
+        </ol>
+        <div class="note">
+          <span lang-en><strong>Start early.</strong> Most scholarships close 6–17 months before enrollment. Please contact me at least one year before your intended start.</span>
+          <span lang-ja><strong>早めの準備を。</strong>多くの奨学金は入学の6〜17か月前に締め切られます。入学希望時期の1年以上前にご連絡ください。</span>
+          <span lang-zh><strong>请尽早准备。</strong>大多数奖学金在入学前 6～17 个月截止，请至少在希望入学时间的一年前联系我。</span>
+        </div>
       </div>
     </section>
 
     <!-- SCHOLARSHIPS -->
     <section id="scholarships">
-      <div class="section-label">// 04 &nbsp;<span lang-en>FUNDING</span><span lang-ja>資金</span><span lang-zh>资助</span></div>
       <h2><span lang-en>Scholarships and fellowships</span><span lang-ja>奨学金とフェローシップ</span><span lang-zh>奖学金与博士后资助</span></h2>
-      <h3 class="sub"><span lang-en>Ph.D. students: scholarship guide</span><span lang-ja>博士課程の学生：奨学金ガイド</span><span lang-zh>博士生：奖学金指南</span></h3>
-      <div class="lock-box" id="lock-box">
-        <h3>
-          <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span><span lang-zh>请<a href="#contact">联系我</a>获取密码。</span>
-        </h3>
-        <form class="lock-form" id="lock-form" autocomplete="off">
-          <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
-          <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span><span lang-zh>解锁</span></button>
-        </form>
-        <div class="lock-msg" id="lock-msg" role="status"></div>
-      </div>
+      <div class="sec-body">
+        <h3 class="sub"><span lang-en>Ph.D. students: scholarship guide</span><span lang-ja>博士課程の学生：奨学金ガイド</span><span lang-zh>博士生：奖学金指南</span></h3>
+        <div class="lock-box" id="lock-box">
+          <h3>
+            <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span><span lang-zh>请<a href="#contact">联系我</a>获取密码。</span>
+          </h3>
+          <form class="lock-form" id="lock-form" autocomplete="off">
+            <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
+            <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span><span lang-zh>解锁</span></button>
+          </form>
+          <div class="lock-msg" id="lock-msg" role="status"></div>
+        </div>
 
-      <div class="lock-box dl-box" id="dl-box" aria-live="polite">
-        <h3>
-          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span lang-en>Your download has started.</span><span lang-ja>ダウンロードを開始しました。</span><span lang-zh>已开始下载。</span>
-        </h3>
-        <div class="dl-meta" id="dl-meta"></div>
-        <a class="btn btn-primary" id="dl-link" href="#"><span lang-en>Download again</span><span lang-ja>もう一度ダウンロード</span><span lang-zh>重新下载</span></a>
-        <p class="dl-note"><span lang-en>Please do not share this file or the password.</span><span lang-ja>このファイルとパスワードは共有しないでください。</span><span lang-zh>请不要分享此文件和密码。</span></p>
-      </div>
+        <div class="lock-box dl-box" id="dl-box" aria-live="polite">
+          <h3>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span lang-en>Your download has started.</span><span lang-ja>ダウンロードを開始しました。</span><span lang-zh>已开始下载。</span>
+          </h3>
+          <div class="dl-meta" id="dl-meta"></div>
+          <a class="btn btn-primary" id="dl-link" href="#"><span lang-en>Download again</span><span lang-ja>もう一度ダウンロード</span><span lang-zh>重新下载</span></a>
+          <p class="dl-note"><span lang-en>Please do not share this file or the password.</span><span lang-ja>このファイルとパスワードは共有しないでください。</span><span lang-zh>请不要分享此文件和密码。</span></p>
+        </div>
 
-      <h3 class="sub" id="postdoc"><span lang-en>Postdoctoral researchers</span><span lang-ja>ポスドク研究員</span><span lang-zh>博士后研究员</span></h3>
-      <p class="desc">
-        <span lang-en>I am also recruiting postdoctoral researchers in the areas above. As your host researcher at Nagoya University, I can help you apply for the fellowships below and develop the research plan with you. Email me your CV, publication list, and a two-page research plan at least three months before the deadline you are aiming for, with the subject line <span style="white-space:nowrap;">"[Postdoc application] Your Name"</span>.</span>
-        <span lang-ja>上記の分野でポスドク研究員も募集しています。名古屋大学での受入研究者として、以下のフェローシップへの応募を支援し、研究計画も一緒に練ります。目標とする締切の3か月以上前に、CV、業績リスト、2ページの研究計画をメールでお送りください。件名は「[Postdoc application] 氏名」としてください。</span>
-        <span lang-zh>我也在以上方向招收博士后研究员。我可以作为名古屋大学的接收研究者，帮你申请下面的资助，并和你一起完善研究计划。请在目标截止日期至少 3 个月前，把简历、论文列表和 2 页研究计划发邮件给我，邮件标题请写<span style="white-space:nowrap;">“[Postdoc application] 姓名”</span>。</span>
-      </p>
-      <div class="fund-grid">
-        <article class="fund-card">
-          <div class="fund-who"><span lang-en>For non-Japanese researchers</span><span lang-ja>外国籍の研究者向け</span><span lang-zh>面向外国籍研究者</span></div>
-          <h4><span lang-en><a href="https://www.jsps.go.jp/english/e-fellow/" target="_blank" rel="noopener">JSPS International Fellowship for Research in Japan (Standard)</a></span><span lang-ja><a href="https://www.jsps.go.jp/j-fellow/" target="_blank" rel="noopener">日本学術振興会 外国人特別研究員（一般）</a></span><span lang-zh><a href="https://www.jsps.go.jp/english/e-fellow/" target="_blank" rel="noopener">日本学术振兴会 外国人特别研究员（一般）</a></span></h4>
-          <dl>
-            <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
-            <dd><span lang-en>Citizens of a country with diplomatic relations with Japan, within six years of the Ph.D. (FY2027 calls: degree on or after 2 April 2021). Japanese citizens and permanent residents of Japan are not eligible.</span><span lang-ja>日本と国交のある国の国籍を持ち、博士の学位取得後6年未満の研究者（2027年度募集では2021年4月2日以降に取得）。日本国籍者と日本の永住者は対象外です。</span><span lang-zh>拥有与日本建交国家的国籍，取得博士学位未满 6 年（2027 年度招募：2021 年 4 月 2 日以后取得）。日本国籍和日本永住者不能申请。</span></dd>
-            <dt><span lang-en>Support</span><span lang-ja>支給・待遇</span><span lang-zh>资助</span></dt>
-            <dd><span lang-en>¥362,000 per month for 12–24 months, a round-trip air ticket, and a ¥200,000 settling-in allowance. The host can also request a KAKENHI research grant.</span><span lang-ja>月額362,000円（12〜24か月）、往復航空券、渡日一時金200,000円。受入研究者は科研費（特別研究員奨励費）も申請できます。</span><span lang-zh>每月 362,000 日元（12～24 个月）、往返机票、赴日一次性补贴 200,000 日元。接收研究者还可以申请科研费（特别研究员奖励费）。</span></dd>
-            <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
-            <dd><span lang-en>I submit the application as your host through Nagoya University. FY2027 JSPS deadlines: 28 Aug 2026 (closed) and 23 Apr 2027, for arrival between September and November 2027. The university's internal deadline is earlier.</span><span lang-ja>受入研究者（私）が名古屋大学を通じて申請します。2027年度のJSPS締切は2026年8月28日（終了）と2027年4月23日（2027年9〜11月渡日）。学内締切はこれより早くなります。</span><span lang-zh>由我作为接收研究者，通过名古屋大学提交申请。2027 年度 JSPS 截止日期为 2026 年 8 月 28 日（已截止）和 2027 年 4 月 23 日（2027 年 9～11 月赴日）。校内截止日期更早。</span></dd>
-          </dl>
-        </article>
-        <article class="fund-card">
-          <div class="fund-who"><span lang-en>For Japanese citizens and permanent residents</span><span lang-ja>日本国籍者・永住者向け</span><span lang-zh>面向日本国籍及日本永住者</span></div>
-          <h4><span lang-en><a href="https://www.jsps.go.jp/english/e-pd/" target="_blank" rel="noopener">JSPS Research Fellowship for Young Scientists (PD)</a></span><span lang-ja><a href="https://www.jsps.go.jp/j-pd/pd_oubo.html" target="_blank" rel="noopener">日本学術振興会 特別研究員-PD</a></span><span lang-zh><a href="https://www.jsps.go.jp/english/e-pd/" target="_blank" rel="noopener">日本学术振兴会 特别研究员-PD</a></span></h4>
-          <dl>
-            <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
-            <dd><span lang-en>Japanese citizens, or foreign nationals with permanent residence in Japan, within five years of the Ph.D. as of 1 April of the start year. You must move to an institution other than the one that awards your Ph.D.</span><span lang-ja>日本国籍を持つ者、または日本に永住を許可されている外国人で、採用年度の4月1日時点で博士の学位取得後5年未満の者。博士の学位を取得した研究機関以外へ移る必要があります。</span><span lang-zh>日本国籍，或获得日本永住许可的外国人；录用年度 4 月 1 日时取得博士学位未满 5 年。必须换到授予你博士学位以外的研究机构。</span></dd>
-            <dt><span lang-en>Support</span><span lang-ja>支給・待遇</span><span lang-zh>资助</span></dt>
-            <dd><span lang-en>¥362,000 per month for three years (FY2027 rate), plus a research grant of up to ¥3 million over three years (up to ¥4.5 million if the plan justifies it).</span><span lang-ja>月額362,000円（2027年度予定額）を3年間。加えて特別研究員奨励費を3年間で300万円以下（必要性が認められれば450万円以下）。</span><span lang-zh>每月 362,000 日元（2027 年度预定额），共 3 年；另有研究经费，3 年合计不超过 300 万日元（经认可最多 450 万日元）。</span></dd>
-            <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
-            <dd><span lang-en>The call opens around February and the JSPS deadline is in early June (FY2027: 3 June 2026), for a start the following April. The university's internal deadline is earlier.</span><span lang-ja>例年2月頃に募集が始まり、JSPSの締切は6月上旬（2027年度採用分は2026年6月3日）、採用は翌年4月です。学内締切はこれより早くなります。</span><span lang-zh>通常 2 月前后开始招募，JSPS 截止在 6 月上旬（2027 年度录用：2026 年 6 月 3 日），次年 4 月开始。校内截止日期更早。</span></dd>
-          </dl>
-        </article>
-        <article class="fund-card">
-          <div class="fund-who"><span lang-en>All nationalities</span><span lang-ja>国籍不問</span><span lang-zh>不限国籍</span></div>
-          <h4><span lang-en><a href="https://www.iar.nagoya-u.ac.jp/eng/" target="_blank" rel="noopener">Nagoya University YLC Program: Designated Assistant Professor, Institute for Advanced Research</a></span><span lang-ja><a href="https://www.iar.nagoya-u.ac.jp/" target="_blank" rel="noopener">名古屋大学若手育成プログラム（YLC）高等研究院 特任助教</a></span><span lang-zh><a href="https://www.iar.nagoya-u.ac.jp/eng/" target="_blank" rel="noopener">名古屋大学青年人才培养项目（YLC）高等研究院 特任助教</a></span></h4>
-          <dl>
-            <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
-            <dd><span lang-en>All fields and nationalities, within eight years of the Ph.D. as of 1 April of the start year. A Nagoya University faculty host and the head of the host department must approve the application. Postdoctoral experience is desirable.</span><span lang-ja>全分野・国籍不問。採用年度の4月1日時点で博士の学位取得後8年未満の者。本学の受入教員と受入部局長の承諾が必要です。ポスドク経験があることが望ましいとされています。</span><span lang-zh>不限领域和国籍；录用年度 4 月 1 日时取得博士学位未满 8 年。需要名古屋大学的接收教员和接收部门负责人同意。最好有博士后经历。</span></dd>
-            <dt><span lang-en>Terms</span><span lang-ja>待遇</span><span lang-zh>待遇</span></dt>
-            <dd><span lang-en>Full-time, five-year appointment (2027 call: April 2027 – March 2032), annual salary about ¥5.7 million, teaching up to 30% of effort, on a tenure track (up to two YLC faculty gain tenure each year).</span><span lang-ja>常勤・任期5年（2027年度採用は2027年4月〜2032年3月）、年俸約570万円、教育エフォート30%以下、テニュアトラック（テニュア獲得は年度あたり2名まで）。</span><span lang-zh>全职，任期 5 年（2027 年度录用：2027 年 4 月～2032 年 3 月）；年薪约 570 万日元；教学工作量不超过 30%；终身教职轨道（每年最多 2 人获得终身教职）。</span></dd>
-            <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
-            <dd><span lang-en>The 2027 call ran 16 March – 30 April 2026 for about eight positions, with online interviews in September. The next call is expected in spring 2027. A host can normally support one applicant per year, so please contact me early.</span><span lang-ja>2027年度採用の公募は2026年3月16日〜4月30日（8名程度、9月にオンライン面接）。次回は2027年春の公募が見込まれます。受入教員が受け入れられるのは原則1年に1名のため、早めにご相談ください。</span><span lang-zh>2027 年度录用的招募期为 2026 年 3 月 16 日～4 月 30 日（约 8 人，9 月在线面试）。预计 2027 年春季开始下一轮招募。每位接收教员原则上每年只能支持 1 名申请者，请尽早联系我。</span></dd>
-          </dl>
-        </article>
+        <h3 class="sub" id="postdoc"><span lang-en>Postdoctoral researchers</span><span lang-ja>ポスドク研究員</span><span lang-zh>博士后研究员</span></h3>
+        <p class="desc">
+          <span lang-en>I am also recruiting postdoctoral researchers in the areas above. As your host researcher at Nagoya University, I can help you apply for the fellowships below and develop the research plan with you. Email me your CV, publication list, and a two-page research plan at least three months before the deadline you are aiming for, with the subject line <span style="white-space:nowrap;">"[Postdoc application] Your Name"</span>.</span>
+          <span lang-ja>上記の分野でポスドク研究員も募集しています。名古屋大学での受入研究者として、以下のフェローシップへの応募を支援し、研究計画も一緒に練ります。目標とする締切の3か月以上前に、CV、業績リスト、2ページの研究計画をメールでお送りください。件名は「[Postdoc application] 氏名」としてください。</span>
+          <span lang-zh>我也在以上方向招收博士后研究员。我可以作为名古屋大学的接收研究者，帮你申请下面的资助，并和你一起完善研究计划。请在目标截止日期至少 3 个月前，把简历、论文列表和 2 页研究计划发邮件给我，邮件标题请写<span style="white-space:nowrap;">“[Postdoc application] 姓名”</span>。</span>
+        </p>
+        <div class="fund-grid">
+          <article class="fund-card">
+            <div class="fund-who"><span lang-en>For non-Japanese researchers</span><span lang-ja>外国籍の研究者向け</span><span lang-zh>面向外国籍研究者</span></div>
+            <h4><span lang-en><a href="https://www.jsps.go.jp/english/e-fellow/" target="_blank" rel="noopener">JSPS International Fellowship for Research in Japan (Standard)</a></span><span lang-ja><a href="https://www.jsps.go.jp/j-fellow/" target="_blank" rel="noopener">日本学術振興会 外国人特別研究員（一般）</a></span><span lang-zh><a href="https://www.jsps.go.jp/english/e-fellow/" target="_blank" rel="noopener">日本学术振兴会 外国人特别研究员（一般）</a></span></h4>
+            <dl>
+              <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
+              <dd><span lang-en>Citizens of a country with diplomatic relations with Japan, within six years of the Ph.D. (FY2027 calls: degree on or after 2 April 2021). Japanese citizens and permanent residents of Japan are not eligible.</span><span lang-ja>日本と国交のある国の国籍を持ち、博士の学位取得後6年未満の研究者（2027年度募集では2021年4月2日以降に取得）。日本国籍者と日本の永住者は対象外です。</span><span lang-zh>拥有与日本建交国家的国籍，取得博士学位未满 6 年（2027 年度招募：2021 年 4 月 2 日以后取得）。日本国籍和日本永住者不能申请。</span></dd>
+              <dt><span lang-en>Support</span><span lang-ja>支給・待遇</span><span lang-zh>资助</span></dt>
+              <dd><span lang-en>¥362,000 per month for 12–24 months, a round-trip air ticket, and a ¥200,000 settling-in allowance. The host can also request a KAKENHI research grant.</span><span lang-ja>月額362,000円（12〜24か月）、往復航空券、渡日一時金200,000円。受入研究者は科研費（特別研究員奨励費）も申請できます。</span><span lang-zh>每月 362,000 日元（12～24 个月）、往返机票、赴日一次性补贴 200,000 日元。接收研究者还可以申请科研费（特别研究员奖励费）。</span></dd>
+              <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
+              <dd><span lang-en>I submit the application as your host through Nagoya University. FY2027 JSPS deadlines: 28 Aug 2026 (closed) and 23 Apr 2027, for arrival between September and November 2027. The university's internal deadline is earlier.</span><span lang-ja>受入研究者（私）が名古屋大学を通じて申請します。2027年度のJSPS締切は2026年8月28日（終了）と2027年4月23日（2027年9〜11月渡日）。学内締切はこれより早くなります。</span><span lang-zh>由我作为接收研究者，通过名古屋大学提交申请。2027 年度 JSPS 截止日期为 2026 年 8 月 28 日（已截止）和 2027 年 4 月 23 日（2027 年 9～11 月赴日）。校内截止日期更早。</span></dd>
+            </dl>
+          </article>
+          <article class="fund-card">
+            <div class="fund-who"><span lang-en>For Japanese citizens and permanent residents</span><span lang-ja>日本国籍者・永住者向け</span><span lang-zh>面向日本国籍及日本永住者</span></div>
+            <h4><span lang-en><a href="https://www.jsps.go.jp/english/e-pd/" target="_blank" rel="noopener">JSPS Research Fellowship for Young Scientists (PD)</a></span><span lang-ja><a href="https://www.jsps.go.jp/j-pd/pd_oubo.html" target="_blank" rel="noopener">日本学術振興会 特別研究員-PD</a></span><span lang-zh><a href="https://www.jsps.go.jp/english/e-pd/" target="_blank" rel="noopener">日本学术振兴会 特别研究员-PD</a></span></h4>
+            <dl>
+              <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
+              <dd><span lang-en>Japanese citizens, or foreign nationals with permanent residence in Japan, within five years of the Ph.D. as of 1 April of the start year. You must move to an institution other than the one that awards your Ph.D.</span><span lang-ja>日本国籍を持つ者、または日本に永住を許可されている外国人で、採用年度の4月1日時点で博士の学位取得後5年未満の者。博士の学位を取得した研究機関以外へ移る必要があります。</span><span lang-zh>日本国籍，或获得日本永住许可的外国人；录用年度 4 月 1 日时取得博士学位未满 5 年。必须换到授予你博士学位以外的研究机构。</span></dd>
+              <dt><span lang-en>Support</span><span lang-ja>支給・待遇</span><span lang-zh>资助</span></dt>
+              <dd><span lang-en>¥362,000 per month for three years (FY2027 rate), plus a research grant of up to ¥3 million over three years (up to ¥4.5 million if the plan justifies it).</span><span lang-ja>月額362,000円（2027年度予定額）を3年間。加えて特別研究員奨励費を3年間で300万円以下（必要性が認められれば450万円以下）。</span><span lang-zh>每月 362,000 日元（2027 年度预定额），共 3 年；另有研究经费，3 年合计不超过 300 万日元（经认可最多 450 万日元）。</span></dd>
+              <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
+              <dd><span lang-en>The call opens around February and the JSPS deadline is in early June (FY2027: 3 June 2026), for a start the following April. The university's internal deadline is earlier.</span><span lang-ja>例年2月頃に募集が始まり、JSPSの締切は6月上旬（2027年度採用分は2026年6月3日）、採用は翌年4月です。学内締切はこれより早くなります。</span><span lang-zh>通常 2 月前后开始招募，JSPS 截止在 6 月上旬（2027 年度录用：2026 年 6 月 3 日），次年 4 月开始。校内截止日期更早。</span></dd>
+            </dl>
+          </article>
+          <article class="fund-card">
+            <div class="fund-who"><span lang-en>All nationalities</span><span lang-ja>国籍不問</span><span lang-zh>不限国籍</span></div>
+            <h4><span lang-en><a href="https://www.iar.nagoya-u.ac.jp/eng/" target="_blank" rel="noopener">Nagoya University YLC Program: Designated Assistant Professor, Institute for Advanced Research</a></span><span lang-ja><a href="https://www.iar.nagoya-u.ac.jp/" target="_blank" rel="noopener">名古屋大学若手育成プログラム（YLC）高等研究院 特任助教</a></span><span lang-zh><a href="https://www.iar.nagoya-u.ac.jp/eng/" target="_blank" rel="noopener">名古屋大学青年人才培养项目（YLC）高等研究院 特任助教</a></span></h4>
+            <dl>
+              <dt><span lang-en>Who can apply</span><span lang-ja>対象</span><span lang-zh>申请对象</span></dt>
+              <dd><span lang-en>All fields and nationalities, within eight years of the Ph.D. as of 1 April of the start year. A Nagoya University faculty host and the head of the host department must approve the application. Postdoctoral experience is desirable.</span><span lang-ja>全分野・国籍不問。採用年度の4月1日時点で博士の学位取得後8年未満の者。本学の受入教員と受入部局長の承諾が必要です。ポスドク経験があることが望ましいとされています。</span><span lang-zh>不限领域和国籍；录用年度 4 月 1 日时取得博士学位未满 8 年。需要名古屋大学的接收教员和接收部门负责人同意。最好有博士后经历。</span></dd>
+              <dt><span lang-en>Terms</span><span lang-ja>待遇</span><span lang-zh>待遇</span></dt>
+              <dd><span lang-en>Full-time, five-year appointment (2027 call: April 2027 – March 2032), annual salary about ¥5.7 million, teaching up to 30% of effort, on a tenure track (up to two YLC faculty gain tenure each year).</span><span lang-ja>常勤・任期5年（2027年度採用は2027年4月〜2032年3月）、年俸約570万円、教育エフォート30%以下、テニュアトラック（テニュア獲得は年度あたり2名まで）。</span><span lang-zh>全职，任期 5 年（2027 年度录用：2027 年 4 月～2032 年 3 月）；年薪约 570 万日元；教学工作量不超过 30%；终身教职轨道（每年最多 2 人获得终身教职）。</span></dd>
+              <dt><span lang-en>How and when</span><span lang-ja>申請と時期</span><span lang-zh>申请方式与时间</span></dt>
+              <dd><span lang-en>The 2027 call ran 16 March – 30 April 2026 for about eight positions, with online interviews in September. The next call is expected in spring 2027. A host can normally support one applicant per year, so please contact me early.</span><span lang-ja>2027年度採用の公募は2026年3月16日〜4月30日（8名程度、9月にオンライン面接）。次回は2027年春の公募が見込まれます。受入教員が受け入れられるのは原則1年に1名のため、早めにご相談ください。</span><span lang-zh>2027 年度录用的招募期为 2026 年 3 月 16 日～4 月 30 日（约 8 人，9 月在线面试）。预计 2027 年春季开始下一轮招募。每位接收教员原则上每年只能支持 1 名申请者，请尽早联系我。</span></dd>
+            </dl>
+          </article>
+        </div>
+        <p class="fund-note"><span lang-en>Figures are from the FY2027 calls, checked on 23 Dec 2026. Amounts and dates change every year; the official call is what counts.</span><span lang-ja>金額と日程は2027年度の募集要項に基づきます（2026年12月23日確認）。毎年変わるため、最新の公式要項をご確認ください。</span><span lang-zh>以上金额和日期依据 2027 年度招募简章（2026 年 12 月 23 日核对），每年都会变化，请以最新官方简章为准。</span></p>
       </div>
-      <p class="fund-note"><span lang-en>Figures are from the FY2027 calls, checked on 23 Dec 2026. Amounts and dates change every year; the official call is what counts.</span><span lang-ja>金額と日程は2027年度の募集要項に基づきます（2026年12月23日確認）。毎年変わるため、最新の公式要項をご確認ください。</span><span lang-zh>以上金额和日期依据 2027 年度招募简章（2026 年 12 月 23 日核对），每年都会变化，请以最新官方简章为准。</span></p>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
-      <div class="section-label">// 05 &nbsp;<span lang-en>CONTACT</span><span lang-ja>連絡先</span><span lang-zh>联系方式</span></div>
       <h2><span lang-en>Contact</span><span lang-ja>連絡先</span><span lang-zh>联系方式</span></h2>
-      <div class="contact-card">
-        <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span><span lang-zh>路姗（名古屋大学 大学院工学研究科 讲师）</span></div>
-        <div class="mail">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me (Ph.D.)</span><span lang-ja>メールを送る（博士課程）</span><span lang-zh>发送邮件（博士）</span></a>
-          <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPostdoc%20application%5D%20"><span lang-en>Email me (postdoc)</span><span lang-ja>メールを送る（ポスドク）</span><span lang-zh>发送邮件（博士后）</span></a>
+      <div class="sec-body">
+        <div class="contact-card">
+          <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span><span lang-zh>路姗（名古屋大学 大学院工学研究科 讲师）</span></div>
+          <div class="mail">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me (Ph.D.)</span><span lang-ja>メールを送る（博士課程）</span><span lang-zh>发送邮件（博士）</span></a>
+            <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPostdoc%20application%5D%20"><span lang-en>Email me (postdoc)</span><span lang-ja>メールを送る（ポスドク）</span><span lang-zh>发送邮件（博士后）</span></a>
+          </div>
         </div>
+        <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span><span lang-zh>← 返回主页</span></a></p>
       </div>
     </section>
-
-    <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span><span lang-zh>← 返回主页</span></a></p>
   </main>
 
   <footer>

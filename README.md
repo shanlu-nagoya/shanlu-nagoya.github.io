@@ -4,16 +4,26 @@ Personal academic website for Shan Lu, Nagoya University.
 
 ---
 
-## 博士招生页与加密奖学金文件（`/phd/`）
+## 网站样式（`assets/site.css`）
 
-`phd/index.html` 是公开的博士留学生招生页。学生在页面下方输入密码后，浏览器会下载奖学金 Excel 文件。
+所有页面共用 `assets/site.css`，里面定义颜色、字体、顶栏、按钮和深色模式。
+
+- 主页和 `/phd/` 先加载它，再写自己的样式；项目页和会议页先写旧样式，再加载它，由它覆盖旧的颜色和字体。
+- 改颜色只需改 `:root` 里的变量：`--slate` 是链接色，`--accent` 是红色强调，`--hero` 是页面顶部深色带的底色。深色模式的颜色在 `@media (prefers-color-scheme: dark)` 里，跟随访客的系统设置。
+- 主页和 `/phd/` 顶部的光迹图是页面里的内嵌 SVG（`class="trails"`）。访客的系统开启"减少动态效果"时，虚线不会流动。
+
+---
+
+## 博士与博士后招聘页、加密奖学金文件（`/phd/`）
+
+`phd/index.html` 是公开的招聘页：博士留学生的研究方向和申请流程、博士生奖学金（加密 Excel）、博士后可申请的资助（JSPS 外国人特别研究员、JSPS PD、名古屋大学 YLC 特任助教）。学生在页面中输入密码后，浏览器会下载奖学金 Excel 文件。
 
 页面有英文、日文、简体中文三种语言（`lang-en`、`lang-ja`、`lang-zh`），改文字时三处都要改。默认显示英文，浏览器语言为中文时自动显示中文；链接加 `?lang=zh`（或 `en`、`ja`）可直接打开指定语言，例如 `https://shanlu-nagoya.github.io/phd/?lang=zh`。
 
 ### 文件结构
 
 ```
-phd/index.html              ← 公开页面（研究方向、申请流程、密码框）
+phd/index.html              ← 公开页面（研究方向、申请流程、密码框、博士后资助）
 phd/funding.enc.json        ← 加密后的奖学金文件（可以公开提交）
 tools/funding.mjs           ← 加密/解密脚本（Node 18+，无需安装依赖）
 private/Nagoya_University_PhD_Funding_2027.xlsx  ← 原件（已被 .gitignore 排除，绝对不要提交）

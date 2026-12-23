@@ -53,577 +53,380 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+JP:wght@600&display=swap" />
+  <link rel="stylesheet" href="assets/site.css" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-size: 16px; line-height: 1.65; }
+    img { display: block; max-width: 100%; }
 
-    :root {
-      --bg: #faf8f4;
-      --bg2: #f3efe8;
-      --card: #ffffff;
-      --border: #e5dfd5;
-      --cyan: #0284c7;
-      --purple: #7c3aed;
-      --green: #059669;
-      --text: #1a2332;
-      --muted: #7a8694;
-      --glow: 0 4px 24px rgba(2,132,199,0.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg2); }
-    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.5rem; height: 60px;
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem; color: var(--cyan); letter-spacing: 0.1em;
-    }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.85rem; letter-spacing: 0.04em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid var(--cyan);
-      color: var(--cyan); padding: 5px 14px; border-radius: 4px;
-      cursor: pointer; font-size: 0.8rem; letter-spacing: 0.06em;
-      transition: all 0.2s; font-family: inherit;
-    }
-    .lang-btn:hover {
-      background: var(--cyan); color: #fff;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 6rem 2rem 4rem;
-      position: relative; overflow: hidden;
-      background: var(--bg);
-    }
-    .hero-bg {
-      position: absolute; inset: 0; z-index: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(2,132,199,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124,58,237,0.05) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 10% 60%, rgba(251,191,36,0.07) 0%, transparent 60%);
-    }
-    .grid-lines {
-      position: absolute; inset: 0; z-index: 0;
-      background-image:
-        linear-gradient(rgba(2,132,199,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(2,132,199,0.06) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      width: 100%; max-width: 760px;
-      text-align: center;
-      padding: 0 2rem;
-    }
-    .hero-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; color: var(--cyan);
-      border: 1px solid var(--border);
-      padding: 4px 16px; border-radius: 20px;
-      margin-bottom: 1.5rem; letter-spacing: 0.1em;
-      background: rgba(0,200,255,0.05);
-    }
-    .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5rem);
-      font-weight: 700; line-height: 1.1;
-      background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--purple) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 0.5rem;
-    }
-    .hero-sub {
-      font-size: 1.1rem; color: var(--muted);
-      margin-bottom: 1.2rem; font-weight: 300;
-    }
-    .hero-position {
-      font-size: 0.95rem; color: var(--text);
-      margin-bottom: 0.4rem;
-    }
-    .hero-dept {
-      font-size: 0.88rem; color: var(--muted);
-      margin-bottom: 2rem;
-    }
-    .hero-thesis {
-      max-width: 680px;
-      margin: 0 auto 1.6rem;
-      color: var(--text);
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-    .hero-thesis strong { color: var(--cyan); font-weight: 700; }
-    .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn {
-      padding: 10px 24px; border-radius: 6px;
-      font-size: 0.88rem; text-decoration: none;
-      font-weight: 600; letter-spacing: 0.04em;
-      transition: all 0.25s;
-    }
-    .btn-primary {
-      background: var(--cyan); color: var(--bg);
-    }
-    .btn-primary:hover { box-shadow: 0 0 24px rgba(0,200,255,0.5); transform: translateY(-2px); }
-    .btn-outline {
-      border: 1px solid var(--border); color: var(--text);
-      background: transparent;
-    }
-    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-    /* scroll hint */
-    /* ── PHOTO ── */
-    .hero-photo {
-      width: 180px; height: 180px; border-radius: 50%;
-      object-fit: cover; object-position: center top;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 0 4px rgba(0,200,255,0.12), 0 0 32px rgba(0,200,255,0.2);
-      margin-bottom: 1.5rem;
-      transition: box-shadow 0.3s;
-    }
-    .hero-photo:hover {
-      box-shadow: 0 0 0 4px rgba(0,200,255,0.25), 0 0 48px rgba(0,200,255,0.35);
-    }
-
-    .scroll-hint {
-      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-      z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    }
-    .scroll-hint span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
-    .scroll-line {
-      width: 1px; height: 40px;
-      background: linear-gradient(to bottom, var(--cyan), transparent);
-      animation: scrollAnim 1.8s ease-in-out infinite;
-    }
-    @keyframes scrollAnim {
-      0%, 100% { opacity: 0.2; transform: scaleY(0.5); transform-origin: top; }
-      50% { opacity: 1; transform: scaleY(1); }
-    }
-
-    /* ── SECTION LAYOUT ── */
-    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
-    section { margin-bottom: 5rem; }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem; color: var(--cyan);
-      letter-spacing: 0.15em; text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    h2 {
-      font-size: 1.5rem; font-weight: 600;
-      margin-bottom: 1.8rem; color: var(--text);
-      letter-spacing: 0.01em;
-    }
-    h2 span.hl {
-      background: linear-gradient(90deg, var(--cyan), var(--purple));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ── ABOUT CARDS ── */
-    .about-table { width: 100%; border-collapse: collapse; }
-    .about-table tr { border-bottom: 1px solid var(--border); }
-    .about-table tr:last-child { border-bottom: none; }
-    .about-table td { padding: 0.75rem 0; font-size: 0.93rem; vertical-align: top; }
-    .about-table td.label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; color: var(--cyan);
-      letter-spacing: 0.08em; width: 120px;
-      padding-right: 1.5rem; white-space: nowrap;
-    }
-
-    /* ── RESEARCH TAGS ── */
-    .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
-    .tag {
-      font-size: 0.82rem;
-      border: 1px solid var(--border);
-      border-radius: 20px; padding: 5px 16px;
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
-      transition: all 0.2s;
-    }
-    .tag:hover { border-color: var(--cyan); color: var(--cyan); }
-    p.desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; }
-    .research-statement {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.72);
-      border-radius: 10px;
-      padding: 1.2rem 1.4rem;
-      margin: 1.4rem 0 1.8rem;
-      box-shadow: var(--glow);
-    }
-    .research-statement strong { color: var(--cyan); }
-    .research-statement p {
-      color: var(--text);
-      font-size: 0.98rem;
-      margin-bottom: 0.8rem;
-    }
-    .research-statement .mini-line {
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.03em;
-    }
-
-    /* ── PUBLICATIONS ── */
-    .pub-category-label {
-      font-size: 0.82rem; font-weight: 600;
-      color: var(--cyan); letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-left: 3px solid var(--cyan);
-      padding-left: 0.7rem; margin-bottom: 0.9rem;
-    }
-    .ref-list {
-      list-style: decimal; padding-left: 1.6rem;
-      display: flex; flex-direction: column; gap: 0.7rem;
-    }
-    .ref-list li {
-      font-size: 0.9rem; color: var(--text); line-height: 1.7;
-      padding-bottom: 0.7rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .ref-list li:last-child { border-bottom: none; }
-    .ref-list li em { color: var(--muted); font-style: italic; }
-    .ref-list li strong { color: var(--cyan); }
-    .ref-list li a { color: var(--text); text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 3px; }
-    .ref-list li a:hover { color: var(--cyan); }
-    .badge {
-      display: inline-block; font-size: 0.72rem;
-      padding: 2px 10px; border-radius: 4px; margin-left: 8px;
-      vertical-align: middle; font-weight: 600;
-    }
-    .badge-award { background: rgba(255,193,7,0.15); color: #b45309; border: 1px solid rgba(255,193,7,0.4); }
-    .pub-en { display: block; font-size: 0.82rem; color: var(--muted); }
-    .pub-links { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin-left: 0.4rem; vertical-align: middle; }
-    .pub-links a, .ref-list li .pub-links a {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
-      padding: 1px 7px; border: 1px solid var(--border); border-radius: 4px;
-      color: var(--muted); text-decoration: none; line-height: 1.6;
-    }
-    .pub-links a:hover, .ref-list li .pub-links a:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* ── REPRESENTATIVE WORKS ── */
-    .rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2.4rem; }
-    .rep-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
-      padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .rep-card:hover { border-color: rgba(2,132,199,0.4); box-shadow: var(--glow); }
-    .rep-venue { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan); letter-spacing: 0.05em; }
-    .rep-title { font-weight: 600; font-size: 0.9rem; line-height: 1.45; color: var(--text); }
-    .rep-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; flex: 1; }
-    .rep-card .pub-links { margin-left: 0; }
-
-    /* ── PROJECTS ── */
-    .project-grid { display: flex; flex-direction: column; gap: 0.8rem; }
-    .project-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px; padding: 1rem 1.3rem;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .project-item:hover { border-color: rgba(168,85,247,0.4); box-shadow: 0 0 20px rgba(168,85,247,0.15); }
-    .project-name { font-weight: 600; font-size: 0.93rem; color: var(--text); }
-    .project-meta { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
-    .project-funder {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; color: var(--purple);
-      white-space: nowrap;
-      border: 1px solid rgba(168,85,247,0.3);
-      padding: 3px 10px; border-radius: 4px;
-      background: rgba(168,85,247,0.08);
-      flex-shrink: 0;
-    }
-
-    /* ── AWARDS ── */
-    .award-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .award-item {
-      display: flex; align-items: center; gap: 1.2rem;
-      padding: 0.9rem 1.2rem;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; transition: all 0.2s;
-    }
-    .award-item:hover { border-color: rgba(16,245,168,0.4); box-shadow: 0 0 20px rgba(16,245,168,0.1); }
-    .award-year {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem; color: var(--green);
-      border: 1px solid rgba(16,245,168,0.3);
-      padding: 2px 10px; border-radius: 4px;
-      background: rgba(16,245,168,0.06);
-      flex-shrink: 0;
-    }
-    .award-name { font-size: 0.92rem; color: var(--text); }
-
-    /* ── SERVICE ── */
-    .service-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-    .service-list li {
-      font-size: 0.92rem; color: var(--muted); padding: 0.5rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      display: flex; align-items: flex-start; gap: 0.8rem;
-    }
-    .service-list li::before {
-      content: '›'; color: var(--cyan); font-size: 1.1rem; flex-shrink: 0;
-    }
-
-    /* ── CONTACT ── */
-    .contact-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 2rem;
-      backdrop-filter: blur(8px);
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    .contact-tile {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      min-height: 132px;
-      padding: 1rem;
-      background: rgba(255,255,255,0.52);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .contact-tile:hover {
-      transform: translateY(-2px);
-      border-color: rgba(2,132,199,0.45);
-      box-shadow: 0 10px 28px rgba(2,132,199,0.10);
-    }
-    .contact-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: rgba(0,200,255,0.08);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
-    .contact-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .contact-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .contact-value {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.45;
-      word-break: break-word;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center; padding: 2rem;
-      font-size: 0.8rem; color: var(--muted);
-      border-top: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* ── NEWS ── */
-    .news-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
-    .news-item {
-      display: flex; gap: 1.2rem; align-items: flex-start;
-      padding: 0.75rem 0; border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    .news-item:last-child { border-bottom: none; }
-    .news-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; color: var(--cyan);
-      white-space: nowrap; min-width: 80px; padding-top: 2px;
-    }
-    .news-text { color: var(--text); line-height: 1.6; }
-    .news-tag {
-      display: inline-block; font-size: 0.7rem; padding: 1px 8px;
-      border-radius: 3px; margin-right: 6px; vertical-align: middle; font-weight: 600;
-    }
-    .tag-paper { background: rgba(2,132,199,0.1); color: var(--cyan); border: 1px solid rgba(2,132,199,0.2); }
-    .tag-grant { background: rgba(16,185,129,0.1); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
-    .tag-award { background: rgba(245,158,11,0.1); color: #b45309; border: 1px solid rgba(245,158,11,0.2); }
-    .tag-talk  { background: rgba(124,58,237,0.1); color: var(--purple); border: 1px solid rgba(124,58,237,0.2); }
-
-    /* ── TEACHING ── */
-    .teaching-list { list-style: none; }
-    .teaching-item {
-      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
-      display: flex; gap: 1.2rem; align-items: flex-start; font-size: 0.92rem;
-    }
-    .teaching-item:last-child { border-bottom: none; }
-    .teaching-level {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-      color: var(--purple); white-space: nowrap;
-      border: 1px solid rgba(124,58,237,0.3); padding: 2px 8px; border-radius: 3px;
-      background: rgba(124,58,237,0.05); min-width: 60px; text-align: center; flex-shrink: 0;
-    }
-
-    /* ── TALKS ── */
-    .talk-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
-    .talk-item {
-      padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem;
-    }
-    .talk-item:last-child { border-bottom: none; }
-    .talk-title { font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
-    .talk-meta { font-size: 0.82rem; color: var(--muted); }
-
-    /* ── RESEARCH GROUP ── */
-    .group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1rem; }
-    .group-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 8px; padding: 1rem 1.2rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .group-card:hover { border-color: rgba(2,132,199,0.4); box-shadow: var(--glow); }
-    .group-name { font-weight: 600; font-size: 0.93rem; color: var(--text); }
-    .group-role { font-size: 0.78rem; color: var(--cyan); margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace; }
-    .group-topic { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
-
-    /* ── FADE IN ANIMATION ── */
-    .fade-in {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── LANG TOGGLE ── */
+    /* language views */
     [lang-en], [lang-ja] { display: none; }
     body.lang-en [lang-en] { display: revert; }
     body.lang-ja [lang-ja] { display: revert; }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
-      nav { padding: 0 1.2rem; }
-      .nav-links { gap: 1rem; }
-      .nav-links a { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
-      .project-item { flex-direction: column; }
-      .contact-grid { grid-template-columns: 1fr; }
+    .skip { position: absolute; left: -999px; top: 0; }
+    .skip:focus { left: 1rem; top: .75rem; z-index: 300; background: var(--bg); padding: .5rem .8rem; }
+
+    /* ── top bar ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; gap: 1.6rem;
+      min-height: 60px; padding: 0 clamp(1rem, 4vw, 2.5rem);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    }
+    .topbar .nav-logo { margin-right: auto; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 1.35rem; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; white-space: nowrap;
+      font-size: .9rem; padding: 1.15rem 0 1.05rem;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .nav-links a.nav-tracker { color: var(--slate); font-weight: 600; }
+    .lang-btn {
+      font: 500 .82rem/1 var(--sans); padding: .5rem .85rem; cursor: pointer;
+      background: transparent; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink);
+      white-space: nowrap;
+    }
+    @media (max-width: 1080px) {
+      html { scroll-padding-top: 108px; }
+      .topbar { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; padding-top: .55rem; }
+      .nav-links {
+        order: 3; flex: 0 0 100%; gap: 1.25rem;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, #000 88%, transparent);
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { padding: .55rem 0 .6rem; font-size: .88rem; }
+      .nav-links a:last-child { margin-right: 2.5rem; }
+    }
+
+    /* ── hero: name over a field of light trails ── */
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      background: var(--hero); color: var(--hero-ink);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto;
+      padding: clamp(3rem, 7vw, 5.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(8.5rem, 15vw, 12rem);
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+    }
+    .hero-kicker {
+      display: flex; align-items: center; gap: .65rem;
+      font-size: .88rem; font-weight: 500; color: var(--hero-muted); margin-bottom: 1.1rem;
+    }
+    .hero-kicker::before { content: ""; width: 1.75rem; height: 2px; background: #ff3b2f; flex: none; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600; color: #fff;
+      font-size: clamp(2.9rem, 6.6vw, 4.75rem); line-height: 1.02; letter-spacing: -.01em;
+    }
+    .hero-alt { font-family: var(--serif); font-size: clamp(1.15rem, 2.2vw, 1.5rem); color: var(--hero-muted); margin: .4rem 0 1.5rem; }
+    .hero-role { font-size: 1.02rem; line-height: 1.55; }
+    .hero-role .dept { display: block; color: var(--hero-muted); font-size: .95rem; margin-top: .15rem; }
+    .hero-role a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
+    .hero-role a:hover { text-decoration-color: #fff; }
+    .hero-thesis { max-width: 41rem; margin: 1.4rem 0 1.75rem; font-size: 1.04rem; line-height: 1.7; color: #d3dde3; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .6rem 1.05rem; font-size: .88rem; font-weight: 600; text-decoration: none;
+      border-radius: 6px; transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .hero .btn-outline { color: var(--hero-ink); border: 1px solid rgba(255,255,255,.24); }
+    .hero .btn-outline:hover { color: #fff; border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+    .hero-note {
+      display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.5rem;
+      color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: .15rem;
+    }
+    .hero-note::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #ff3b2f; box-shadow: 0 0 0 4px rgba(255,59,47,.22); flex: none; }
+    .hero-note:hover { color: #fff; border-bottom-color: #fff; }
+    .hero-photo { width: clamp(200px, 24vw, 280px); }
+    .hero-photo img {
+      width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 0;
+      border-radius: 4px; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    }
+    .trails { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(130px, 28vw, 300px); z-index: 0; pointer-events: none; }
+    .trails path { vector-effect: non-scaling-stroke; }
+    .t-red { stroke: #ff3b2f; }
+    .t-white { stroke: #f6efe2; }
+    .t-data { stroke: #7fb6d4; stroke-linecap: butt; stroke-dasharray: 16 7 5 7 5 7 16 12 5 9; animation: pulse-flow 9s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -356; } }
+    @media (max-width: 760px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 9.5rem; }
+      .hero-photo { order: -1; width: 124px; }
+      .hero-photo img { box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    }
+
+    /* ── sections: title on the left, content on the right ── */
+    main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem) 4rem; }
+    main > section {
+      display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem);
+      padding: 3.4rem 0; border-top: 1px solid var(--rule);
+    }
+    main > section:first-child { border-top: 0; }
+    main > section > h2 { font-size: 1.6rem; line-height: 1.2; align-self: start; position: sticky; top: 92px; }
+    .sec-body { min-width: 0; }
+    @media (max-width: 900px) {
+      main > section { grid-template-columns: minmax(0, 1fr); padding: 2.6rem 0; }
+      main > section > h2 { position: static; font-size: 1.5rem; margin-bottom: 1.3rem; }
+    }
+    p.desc { color: var(--muted); font-size: 1.01rem; line-height: 1.75; max-width: 46rem; margin-bottom: 1.6rem; }
+    .sec-body a { text-underline-offset: 3px; }
+    .more-link { margin-top: 1.4rem; font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+    .more-link a { font-weight: 600; text-decoration: none; }
+    .more-link a:hover { text-decoration: underline; }
+    .note { font-size: .86rem; color: var(--muted); margin-top: .9rem; }
+
+    /* ── news ── */
+    .news-list { list-style: none; }
+    .news-item {
+      display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem;
+      padding: .8rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .news-list > .news-item:first-child { padding-top: .1rem; }
+    .news-date { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; padding-top: .12rem; }
+    .news-text { font-size: .98rem; line-height: 1.6; }
+    .news-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.5;
+      padding: 0 .45rem; border-radius: 3px; margin-right: .5rem; vertical-align: .08em;
+      background: var(--bg2); color: var(--slate-deep);
+    }
+    .tag-recruit { background: var(--accent); color: #fff; }
+    .tag-grant { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+    .tag-award { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+    .news-more { margin-top: .2rem; }
+    .news-more > summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem;
+      margin-top: .9rem; font-size: .92rem; font-weight: 600; color: var(--slate);
+    }
+    .news-more > summary::-webkit-details-marker { display: none; }
+    .news-more > summary::before { content: "+"; font-size: 1.05rem; line-height: 1; }
+    .news-more[open] > summary::before { content: "−"; }
+    .news-more[open] > summary { margin-bottom: .2rem; }
+    @media (max-width: 560px) {
+      .news-item { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+    }
+
+    /* ── profile ── */
+    .about-table { width: 100%; border-collapse: collapse; }
+    .about-table td { padding: .75rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: .98rem; }
+    .about-table tr:first-child td { padding-top: .1rem; }
+    .about-table td.label { width: 8.5rem; padding-right: 1rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* ── research ── */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .project-item { background: var(--bg2); border-radius: 6px; padding: 1.35rem 1.4rem 1.25rem; display: flex; }
+    .project-item > div { display: flex; flex-direction: column; gap: .6rem; }
+    .project-name { font-family: var(--serif); font-weight: 600; font-size: 1.14rem; line-height: 1.3; }
+    .project-item p { flex: 1; font-size: .93rem; line-height: 1.65; color: var(--muted); }
+    .project-item a { font-size: .9rem; font-weight: 600; text-decoration: none; }
+    .project-item a::after { content: " →"; }
+    .project-item a:hover { text-decoration: underline; }
+
+    /* ── publications ── */
+    .pub-category-label { font-family: var(--serif); font-weight: 600; font-size: 1.18rem; margin: 2.6rem 0 .8rem; }
+    .sec-body > .pub-category-label:first-child { margin-top: 0; }
+    .rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+    .rep-card {
+      display: flex; flex-direction: column; gap: .5rem;
+      background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--slate);
+      border-radius: 4px; padding: 1rem 1.15rem 1.05rem;
+    }
+    .rep-venue { font-size: .8rem; font-weight: 600; color: var(--slate); }
+    .rep-venue .award-mark { color: var(--accent); }
+    .rep-title { font-family: var(--serif); font-weight: 600; font-size: 1.04rem; line-height: 1.35; }
+    .rep-desc { flex: 1; font-size: .88rem; line-height: 1.6; color: var(--muted); }
+    .ref-list { padding-left: 2.2rem; }
+    .ref-list li { font-size: .94rem; line-height: 1.62; padding: .62rem 0 .62rem .25rem; border-bottom: 1px solid var(--rule); }
+    .ref-list li::marker { color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
+    .ref-list li strong { font-weight: 600; color: var(--ink); }
+    .ref-list li em { color: var(--muted); }
+    .ref-list li a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--slate) 55%, transparent); text-underline-offset: 3px; }
+    .ref-list li a:hover { color: var(--slate); }
+    .pub-en { display: block; font-size: .85rem; color: var(--muted); }
+    .pub-links { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin-left: .35rem; vertical-align: .05em; }
+    .rep-card .pub-links { margin-left: 0; }
+    .pub-links a, .ref-list li .pub-links a {
+      font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .42rem;
+      color: var(--slate); text-decoration: none; border: 1px solid var(--rule); border-radius: 3px;
+    }
+    .pub-links a:hover, .ref-list li .pub-links a:hover { border-color: var(--slate); color: var(--slate); }
+    .badge { display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .45rem; border-radius: 3px; margin-left: .35rem; vertical-align: .05em; }
+    .badge-award { color: var(--accent); border: 1px solid currentColor; }
+
+    /* ── lists with a year column ── */
+    .award-list, .service-list, .teaching-list, .talk-list { list-style: none; }
+    .award-item, .service-list li {
+      display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem;
+      padding: .72rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem;
+    }
+    .award-year, .svc-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .award-list > :first-child, .service-list > :first-child, .teaching-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
+    .sec-body > .pub-category-label + .service-list { margin-top: -.1rem; }
+    .teaching-item { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem; }
+    .teaching-level { justify-self: start; font-size: .75rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: .05rem .5rem; margin-top: .15rem; }
+    .teaching-item .sub, .talk-meta { font-size: .86rem; color: var(--muted); margin-top: .15rem; }
+    .talk-item { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+    .talk-title { font-weight: 600; font-size: .98rem; }
+    @media (max-width: 560px) {
+      .award-item, .service-list li, .teaching-item { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+      .teaching-level { margin-bottom: .2rem; }
+    }
+
+    /* ── join us ── */
+    .recruit {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+      background: var(--hero); color: var(--hero-ink); border-radius: 6px;
+      padding: 1.35rem 1.5rem; margin: 0 0 1.4rem;
+    }
+    .recruit-title { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: #fff; line-height: 1.3; }
+    .recruit-sub { font-size: .9rem; color: var(--hero-muted); margin-top: .25rem; }
+    .recruit .btn { background: #fff; color: #10191e; border: 1px solid #fff; }
+    .recruit .btn:hover { background: #e3ecf0; color: #10191e; }
+    .group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .group-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.15rem 1.1rem; background: var(--card); }
+    .group-role { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: 0 .45rem; margin-bottom: .45rem; }
+    .group-name { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+    .group-topic { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .35rem; }
+
+    /* ── contact ── */
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .contact-tile:first-child { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .group-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    .contact-tile {
+      display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
+      border: 1px solid var(--rule); border-radius: 6px; color: inherit; text-decoration: none;
+      background: var(--card); transition: border-color .15s;
+    }
+    .contact-tile:hover { border-color: var(--slate); color: inherit; }
+    .contact-icon { width: 36px; height: 36px; flex: none; border-radius: 6px; background: var(--bg2); color: var(--slate); display: flex; align-items: center; justify-content: center; }
+    .contact-icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-label { font-size: .78rem; font-weight: 600; color: var(--muted); }
+    .contact-value { font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+    footer { text-align: center; font-size: .84rem; padding: 2rem 1.25rem; }
+    @media (prefers-color-scheme: dark) {
+      .hero { border-bottom: 1px solid var(--rule); }
+      .recruit { border: 1px solid var(--rule); }
     }
   </style>
 </head>
 <body class="lang-en">
 
+<a class="skip" href="#news"><span lang-en>Skip to content</span><span lang-ja>本文へ移動</span></a>
+
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">ShanLu<span style="color:var(--muted);">.research</span></div>
+<nav class="topbar" aria-label="Main">
+  <a class="nav-logo" href="#top">Shan Lu</a>
   <div class="nav-links">
     <a href="#news"><span lang-en>News</span><span lang-ja>最新情報</span></a>
     <a href="#about"><span lang-en>About</span><span lang-ja>概要</span></a>
     <a href="#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
     <a href="#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
-    <a href="#projects"><span lang-en>Grants</span><span lang-ja>科研費</span></a>
+    <a href="#projects"><span lang-en>Grants</span><span lang-ja>研究資金</span></a>
     <a href="#teaching"><span lang-en>Teaching</span><span lang-ja>教育</span></a>
-    <a href="#group"><span lang-en>Join Us</span><span lang-ja>募集</span></a>
+    <a href="#group"><span lang-en>Join us</span><span lang-ja>募集</span></a>
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
-    <a href="/conferences/" style="color:var(--cyan);font-weight:600;"><span lang-en>Conference Tracker</span><span lang-ja>会議トラッカー</span></a>
-    <button class="lang-btn" onclick="toggleLang()">JA / EN</button>
+    <a href="/conferences/" class="nav-tracker"><span lang-en>Conference tracker</span><span lang-ja>会議トラッカー</span></a>
   </div>
+  <button class="lang-btn" type="button" onclick="toggleLang()" aria-label="Switch language / 言語を切り替える"><span lang-en>日本語</span><span lang-ja>English</span></button>
 </nav>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-bg"></div>
-  <div class="grid-lines"></div>
-  <div class="hero-content">
-    <img src="photo.jpg" alt="Shan Lu" class="hero-photo" />
-    <div class="hero-badge">
-      <span lang-en>Information Theory · Optical Wireless · 6G</span>
-      <span lang-ja>情報理論 · 光無線通信 · 6G</span>
-    </div>
-    <h1>
-      <span lang-en>Shan Lu</span>
-      <span lang-ja>路 姍</span>
-    </h1>
-    <div class="hero-sub">
-      <span lang-en>路 姍</span>
-      <span lang-ja>Shan Lu</span>
-    </div>
-    <div class="hero-position">
-      <span lang-en>Lecturer, Graduate School of Engineering</span>
-      <span lang-ja>大学院工学研究科 講師</span>
-    </div>
-    <div class="hero-dept">
-      <a href="https://www.nuee.nagoya-u.ac.jp/communications/index.html" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.3);">
-        <span lang-en>Nagoya University &nbsp;·&nbsp; Information and Communication Engineering</span>
-        <span lang-ja>名古屋大学 &nbsp;·&nbsp; 情報・通信工学専攻</span>
+<header class="hero" id="top">
+  <svg class="trails" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="trailFade" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" />
+        <stop offset=".3" stop-color="#fff" stop-opacity="1" />
+      </linearGradient>
+      <mask id="trailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="320">
+        <rect width="1440" height="320" fill="url(#trailFade)" />
+      </mask>
+      <filter id="trailGlow" x="-10%" y="-60%" width="120%" height="220%">
+        <feGaussianBlur stdDeviation="5" />
+      </filter>
+    </defs>
+    <g mask="url(#trailMask)" fill="none" stroke-linecap="round">
+      <g filter="url(#trailGlow)" opacity=".55">
+        <path class="t-red" d="M-40 298 C420 292 900 246 1480 66" stroke-width="7" />
+        <path class="t-red" d="M-40 310 C420 304 900 256 1480 74" stroke-width="6" />
+        <path class="t-white" d="M-40 258 C420 254 900 212 1480 40" stroke-width="6" />
+      </g>
+      <path class="t-white" d="M-40 236 C420 233 900 196 1480 28" stroke-width="1" opacity=".3" />
+      <path class="t-white" d="M-40 258 C420 254 900 212 1480 40" stroke-width="1.6" />
+      <path class="t-white" d="M-40 270 C420 266 900 222 1480 48" stroke-width="1.1" opacity=".75" />
+      <path class="t-data" d="M-40 284 C420 279 900 234 1480 57" stroke-width="2" />
+      <path class="t-red" d="M-40 298 C420 292 900 246 1480 66" stroke-width="2.2" />
+      <path class="t-red" d="M-40 310 C420 304 900 256 1480 74" stroke-width="1.5" opacity=".85" />
+      <path class="t-red" d="M-40 324 C420 318 900 268 1480 84" stroke-width="1" opacity=".35" />
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-kicker">
+        <span lang-en>Information theory · Optical wireless · 6G</span>
+        <span lang-ja>情報理論 · 光無線通信 · 6G</span>
+      </p>
+      <h1>
+        <span lang-en>Shan Lu</span>
+        <span lang-ja>路 姍</span>
+      </h1>
+      <p class="hero-alt">
+        <span lang-en>路 姍</span>
+        <span lang-ja>Shan Lu</span>
+      </p>
+      <p class="hero-role">
+        <span lang-en>Lecturer, Graduate School of Engineering</span>
+        <span lang-ja>大学院工学研究科 講師</span>
+        <a class="dept" href="https://www.nuee.nagoya-u.ac.jp/communications/index.html" target="_blank" rel="noopener">
+          <span lang-en>Nagoya University · Information and Communication Engineering</span>
+          <span lang-ja>名古屋大学 · 情報・通信工学専攻</span>
+        </a>
+      </p>
+      <p class="hero-thesis">
+        <span lang-en>I build physically grounded, intent-aware communication systems by connecting visible-light channel modeling, coding-theoretic design, information-theoretic abstraction, and AI-enabled transceiver intelligence for human-centric 6G networks.</span>
+        <span lang-ja>人間中心の6Gネットワークに向けて、可視光通信路モデリング、符号理論、情報理論、AIによる送受信機知能を融合し、物理モデルに基づく意図認識型通信システムの構築に取り組んでいます。</span>
+      </p>
+      <div class="hero-links">
+        <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener" class="btn btn-outline">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-9837-5606" target="_blank" rel="noopener" class="btn btn-outline">ORCID</a>
+        <a href="https://researchmap.jp/shanlu" target="_blank" rel="noopener" class="btn btn-outline">researchmap</a>
+        <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener" class="btn btn-outline">arXiv</a>
+        <a href="https://github.com/LusLabGF" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <!-- TODO: upload cv.pdf to the repo root, then uncomment:
+        <a href="cv.pdf" target="_blank" class="btn btn-outline">CV (PDF)</a>
+        -->
+      </div>
+      <a class="hero-note" href="phd/">
+        <span lang-en>Recruiting international Ph.D. students and postdocs →</span>
+        <span lang-ja>博士課程の留学生とポスドク研究員を募集しています →</span>
       </a>
     </div>
-    <div class="hero-thesis">
-      <span lang-en>I build physically grounded, intent-aware communication systems by connecting visible-light channel modeling, coding-theoretic design, information-theoretic abstraction, and AI-enabled transceiver intelligence for human-centric 6G networks.</span>
-      <span lang-ja>人間中心の6Gネットワークに向けて、可視光通信路モデリング、符号理論、情報理論、AIによる送受信機知能を融合し、物理モデルに基づく意図認識型通信システムの構築に取り組んでいます。</span>
-    </div>
-    <div class="hero-links">
-      <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" class="btn btn-outline">Google Scholar</a>
-      <a href="https://orcid.org/0000-0002-9837-5606" target="_blank" class="btn btn-outline">ORCID</a>
-      <a href="https://researchmap.jp/shanlu" target="_blank" class="btn btn-outline">researchmap</a>
-      <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" class="btn btn-outline">arXiv</a>
-      <a href="https://github.com/LusLabGF" target="_blank" class="btn btn-outline">GitHub</a>
-      <!-- TODO: upload cv.pdf to the repo root, then uncomment:
-      <a href="cv.pdf" target="_blank" class="btn btn-outline">CV (PDF)</a>
-      -->
-    </div>
+    <figure class="hero-photo">
+      <img src="photo.jpg" alt="Shan Lu" width="768" height="1024" />
+    </figure>
   </div>
-  <div class="scroll-hint">
-    <div class="scroll-line"></div>
-    <span>SCROLL</span>
-  </div>
-</div>
+</header>
 
 <main>
 
   <!-- NEWS -->
-  <section id="news" class="fade-in">
-    <div class="section-label">// 00 &nbsp;<span lang-en>LATEST NEWS</span><span lang-ja>最新情報</span></div>
-    <h2><span lang-en>News &amp; <span class="hl">Updates</span></span><span lang-ja>最新<span class="hl">情報</span></span></h2>
+  <section id="news">
+    <h2><span lang-en>News</span><span lang-ja>最新情報</span></h2>
+    <div class="sec-body">
     <ul class="news-list">
       <li class="news-item">
         <span class="news-date">2026.12</span>
@@ -649,37 +452,43 @@
         <span class="news-date">2026.05</span>
         <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Our paper on ISI modeling and BER performance analysis for rotating light-trail image sensor communication has been published in <em>IEEE Communications Letters</em>.</span><span lang-ja><em>IEEE Communications Letters</em>に論文が掲載されました：ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication。本論文では、回転型可視光通信システムを対象として、通信路モデル化およびBER性能解析を行っています。</span></span>
       </li>
-      <li class="news-item">
-        <span class="news-date">2026.04</span>
-        <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.03</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>IEICE Trans. Fundamentals</em>: "End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel."</span><span lang-ja>IEICE Trans. Fundamentalsに論文掲載：「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.02</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>電子情報通信学会論文誌</em>: V2X and visible light communication platform for autonomous driving.</span><span lang-ja>電子情報通信学会論文誌に論文掲載：自動運転に向けたV2X・可視光通信連携の展望。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2025.10</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE VTC2025-Fall</em>: deep learning-aided polar coded modulation and eBCH-polar codes decoding.</span><span lang-ja>IEEE VTC2025-Fallにて2件の論文を発表。深層学習支援極性符号変調，eBCH-polar符号復号。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2025.06</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE Intelligent Vehicles Symposium (IV 2025)</em>: vehicular VLC with event cameras and distance estimation.</span><span lang-ja>IEEE Intelligent Vehicles Symposium 2025にて2件の論文を発表。イベントカメラを用いた車両用可視光通信と距離推定。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2025.04</span>
-        <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>JSPS Grant-in-Aid (C) awarded: "Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum" (2025–2029).</span><span lang-ja>科研費 基盤研究(C) 採択：「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」（2025–2029年）。</span></span>
-      </li>
     </ul>
+    <details class="news-more">
+      <summary><span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span></summary>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.04</span>
+          <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.03</span>
+          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>IEICE Trans. Fundamentals</em>: "End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel."</span><span lang-ja>IEICE Trans. Fundamentalsに論文掲載：「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」</span></span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.02</span>
+          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>電子情報通信学会論文誌</em>: V2X and visible light communication platform for autonomous driving.</span><span lang-ja>電子情報通信学会論文誌に論文掲載：自動運転に向けたV2X・可視光通信連携の展望。</span></span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2025.10</span>
+          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE VTC2025-Fall</em>: deep learning-aided polar coded modulation and eBCH-polar codes decoding.</span><span lang-ja>IEEE VTC2025-Fallにて2件の論文を発表。深層学習支援極性符号変調，eBCH-polar符号復号。</span></span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2025.06</span>
+          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE Intelligent Vehicles Symposium (IV 2025)</em>: vehicular VLC with event cameras and distance estimation.</span><span lang-ja>IEEE Intelligent Vehicles Symposium 2025にて2件の論文を発表。イベントカメラを用いた車両用可視光通信と距離推定。</span></span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2025.04</span>
+          <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>JSPS Grant-in-Aid (C) awarded: "Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum" (2025–2029).</span><span lang-ja>科研費 基盤研究(C) 採択：「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」（2025–2029年）。</span></span>
+        </li>
+      </ul>
+    </details>
+    </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="fade-in">
-    <div class="section-label">// 01 &nbsp;<span lang-en>PROFILE</span><span lang-ja>プロフィール</span></div>
-    <h2><span lang-en>About <span class="hl">Me</span></span><span lang-ja>プロフィール</span></h2>
+  <section id="about">
+    <h2><span lang-en>About</span><span lang-ja>プロフィール</span></h2>
+    <div class="sec-body">
     <table class="about-table">
       <tr>
         <td class="label"><span lang-en>2023–</span><span lang-ja>2023年〜</span></td>
@@ -717,12 +526,13 @@
         </td>
       </tr>
     </table>
+    </div>
   </section>
 
   <!-- RESEARCH -->
-  <section id="research" class="fade-in">
-    <div class="section-label">// 02 &nbsp;<span lang-en>RESEARCH</span><span lang-ja>研究内容</span></div>
-    <h2><span lang-en>Research <span class="hl">Areas</span></span><span lang-ja>研究<span class="hl">領域</span></span></h2>
+  <section id="research">
+    <h2><span lang-en>Research</span><span lang-ja>研究</span></h2>
+    <div class="sec-body">
     <p class="desc">
       <span lang-en>I study how receivers recover messages when signals overlap. My work brings together information theory, code design, and experiments with cameras and LEDs.</span>
       <span lang-ja>複数の信号が重なるとき、受信機はそれぞれのメッセージをどう読み取れるのか。この問いを、情報理論と符号設計、そしてカメラとLEDを用いた実験から研究しています。</span>
@@ -743,16 +553,17 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- PUBLICATIONS -->
-  <section id="publications" class="fade-in">
-    <div class="section-label">// 03 &nbsp;<span lang-en>PUBLICATIONS</span><span lang-ja>研究業績</span></div>
-    <h2><span lang-en><span class="hl">Publications</span></span><span lang-ja><span class="hl">論文・業績</span></span></h2>
+  <section id="publications">
+    <h2><span lang-en>Publications</span><span lang-ja>研究業績</span></h2>
+    <div class="sec-body">
 
     <!-- Representative Works -->
     <div class="pub-category-label">
-      <span lang-en>Representative Works</span><span lang-ja>代表的な業績</span>
+      <span lang-en>Representative works</span><span lang-ja>代表的な業績</span>
     </div>
     <div class="rep-grid">
       <div class="rep-card">
@@ -765,7 +576,7 @@
         <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">IEEE</a></div>
       </div>
       <div class="rep-card">
-        <div class="rep-venue">ISITA 2022 · 🏆 Best Paper</div>
+        <div class="rep-venue">ISITA 2022 · <span class="award-mark">Young Researcher Best Paper Award</span></div>
         <div class="rep-title">Improved survival probability for coded compressed sensing in unsourced random access</div>
         <div class="rep-desc">
           <span lang-en>Raises the probability that messages survive tree decoding in coded compressed sensing, the backbone scheme for massive unsourced random access. Extended at ISIT 2024.</span>
@@ -806,14 +617,14 @@
     <div class="pub-category-label">
       <span lang-en>Preprints</span><span lang-ja>プレプリント</span>
     </div>
-    <ol class="ref-list" style="margin-bottom:2rem;">
+    <ol class="ref-list">
       <li>Q. Lu, <strong>S. Lu</strong>, and T. Yamazato, "Layered Construction of Message-Wise Unequal Error Protection Codes," <em>arXiv:2605.23390</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.23390" target="_blank">arXiv</a></span></li>
       <li>T. Shi, <strong>S. Lu</strong>, and T. Yamazato, "Channel Modeling and LED Spot Detection for Dense Image-Sensor Visible Light Communication," <em>arXiv:2605.17375</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17375" target="_blank">arXiv</a></span></li>
     </ol>
 
     <!-- Journal Papers -->
     <div class="pub-category-label">
-      <span lang-en>Journal Papers</span><span lang-ja>学術雑誌論文</span>
+      <span lang-en>Journal papers</span><span lang-ja>学術雑誌論文</span>
     </div>
     <ol class="ref-list">
       <li>S. Asaoka, <strong>S. Lu</strong>, T. Yamazato, and Z. Tang, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
@@ -842,8 +653,8 @@
     </ol>
 
     <!-- Conference Papers -->
-    <div class="pub-category-label" style="margin-top:2rem;">
-      <span lang-en>International Conference Papers</span><span lang-ja>国際会議論文</span>
+    <div class="pub-category-label">
+      <span lang-en>International conference papers</span><span lang-ja>国際会議論文</span>
     </div>
     <ol class="ref-list">
       <li>R. Soga, T. Shimizu, S. Shiba, Q. Kong, <strong>S. Lu</strong>, and T. Yamazato, "Error-Characteristic Analysis and Context-Aware Demodulation for Event-Camera-Based VLC," in <em>Proc. IEEE GLOBECOM Workshops</em>, Dec. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2611.37350" target="_blank">arXiv</a></span></li>
@@ -869,9 +680,9 @@
       <li>I. Novid, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://doi.org/10.1109/ISITDI62380.2024.10796049" target="_blank">Performance of CA-Polar Codes Serial Concatenated with RLL Code Using SCL-SGRAND on VLC</a>," in <em>Proc. ISITDI</em>, pp. 11–16, Jul. 2024.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank">Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access</a>," in <em>Proc. IEEE ISIT</em>, Athens, Greece, pp. 3195–3200, Jul. 2024.</li>
       <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank">BNNs- and TISTA-Based Signature Code Design for User Identification and Channel Estimation over Multiple-Access Channel with Rayleigh Fading</a>," in <em>Proc. IEEE ITW</em>, Saint-Malo, France, 2023.</li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="badge badge-award">🏆 Best Paper</span></li>
+      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
       <li>H. Kamabe, T. Marumo, and <strong>S. Lu</strong>, "Balanced coding with Lehmer code," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022.</li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/WSCE56210.2022.9916040" target="_blank">Loss Function Analysis for DNN Iterative Decoder on Rayleigh Fading Massive Random Access</a>," in <em>Proc. WSCE</em>, Sep. 2022. <span class="badge badge-award">🏆 Best Oral Presentation</span></li>
+      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/WSCE56210.2022.9916040" target="_blank">Loss Function Analysis for DNN Iterative Decoder on Rayleigh Fading Massive Random Access</a>," in <em>Proc. WSCE</em>, Sep. 2022. <span class="badge badge-award">Best Oral Presentation</span></li>
       <li>L. Wei, <strong>S. Lu</strong>, H. Kamabe, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/9322258/" target="_blank">User identification and channel estimation by DNN-based decoder on multiple-access channel</a>," in <em>Proc. IEEE GLOBECOM Workshops</em>, Taipei, Taiwan, 2020, pp. 1–6.</li>
       <li>Y. Naruse, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/9366145/" target="_blank">Design of ZDF code using uniform shift enumerator</a>," in <em>Proc. ISITA</em>, Kapolei, HI, USA, 2020, pp. 126–130.</li>
       <li>H. Kamabe and <strong>S. Lu</strong>, "<a href="https://ieeexplore.ieee.org/document/9013593/" target="_blank">Burst Erasure Correction by 2D LDPC Codes</a>," in <em>Proc. IEEE GLOBECOM</em>, Waikoloa, HI, USA, 2019, pp. 1–7.</li>
@@ -893,28 +704,19 @@
       <li><strong>S. Lu</strong>, Y. Li, and J. Cheng, "Low-complexity turbo decoding scheme for two-way relay network," in <em>Proc. WCSP</em>, Suzhou, China, 2010, pp. 1–5.</li>
     </ol>
 
-    <p style="margin-top:1.2rem; font-size:0.85rem;">
-      <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" style="color:var(--cyan);">
-        <span lang-en>→ Full list on researchmap </span>
-        <span lang-ja>→ researchmap で全業績を見る</span>
-      </a>
-      &nbsp;·&nbsp;
-      <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" style="color:var(--cyan);">
-        <span lang-en>→ arXiv author page</span>
-        <span lang-ja>→ arXiv 著者ページ</span>
-      </a>
+    <p class="more-link">
+      <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
+      <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>arXiv author page →</span><span lang-ja>arXiv 著者ページ →</span></a>
     </p>
+    </div>
   </section>
 
   <!-- GRANTS -->
-  <section id="projects" class="fade-in">
-    <div class="section-label">// 04 &nbsp;<span lang-en>GRANTS</span><span lang-ja>外部研究資金</span></div>
-    <h2><span lang-en>Research <span class="hl">Grants</span></span><span lang-ja>外部研究資金の<span class="hl">獲得状況</span></span></h2>
-    <p style="margin-bottom:1.2rem; font-size:0.85rem;">
-      <a href="https://nrid.nii.ac.jp/ja/nrid/1000030755385" target="_blank" style="color:var(--cyan);">
-        <span lang-en>→ Full grant list on NRID (NII Research ID)</span>
-        <span lang-ja>→ NRID（国立情報学研究所）で全科研費情報を見る</span>
-      </a>
+  <section id="projects">
+    <h2><span lang-en>Grants</span><span lang-ja>外部研究資金</span></h2>
+    <div class="sec-body">
+    <p class="more-link" style="margin:0 0 1rem;">
+      <a href="https://nrid.nii.ac.jp/ja/nrid/1000030755385" target="_blank" rel="noopener"><span lang-en>Full KAKENHI record on NRID (NII Research ID) →</span><span lang-ja>NRID（国立情報学研究所）で科研費の全記録を見る →</span></a>
     </p>
     <ol class="ref-list">
       <li>
@@ -962,12 +764,13 @@
         <span lang-ja>スパースな結合行列を持つ組合せ的構造の分析と構成，<em>日本学術振興会 科学研究費助成事業 基盤研究(B)</em>，2018年4月 – 2023年3月．繆 いん，三嶋 美和子，盧 暁南，古賀 弘樹，<strong>路 姍</strong>（研究分担者），神保 雅一，澤 正憲，鎌部 浩．</span>
       </li>
     </ol>
+    </div>
   </section>
 
   <!-- AWARDS -->
-  <section id="awards" class="fade-in">
-    <div class="section-label">// 05 &nbsp;<span lang-en>AWARDS</span><span lang-ja>受賞歴</span></div>
-    <h2><span lang-en><span class="hl">Awards</span> & Honors</span><span lang-ja><span class="hl">受賞歴</span></span></h2>
+  <section id="awards">
+    <h2><span lang-en>Awards</span><span lang-ja>受賞歴</span></h2>
+    <div class="sec-body">
     <ul class="award-list">
       <li class="award-item">
         <span class="award-year">2022</span>
@@ -998,12 +801,13 @@
         </span>
       </li>
     </ul>
+    </div>
   </section>
 
   <!-- SERVICE -->
-  <section id="service" class="fade-in">
-    <div class="section-label">// 06 &nbsp;<span lang-en>SERVICE</span><span lang-ja>学会活動</span></div>
-    <h2><span lang-en>Professional <span class="hl">Service</span></span><span lang-ja>学会<span class="hl">活動</span></span></h2>
+  <section id="service">
+    <h2><span lang-en>Service</span><span lang-ja>学会活動</span></h2>
+    <div class="sec-body">
     <div class="pub-category-label"><span lang-en>Current</span><span lang-ja>現在</span></div>
     <ul class="service-list">
       <li><span class="svc-year">2026–</span>
@@ -1031,7 +835,7 @@
         <span lang-ja>査読委員 — IEEE Transactions on Communications・IEICE Transactions・主要IEEE国際会議</span>
       </li>
     </ul>
-    <div class="pub-category-label" style="margin-top:1.6rem;"><span lang-en>Past</span><span lang-ja>過去</span></div>
+    <div class="pub-category-label"><span lang-en>Past</span><span lang-ja>過去</span></div>
     <ul class="service-list">
       <li><span class="svc-year">2020–2026</span>
         <span lang-en>Committee Member, IEICE Technical Committee on Information Theory</span>
@@ -1050,42 +854,44 @@
         <span lang-ja>SITA2016 実行委員；IEEE Kansai Section Technical Program Committee 幹事</span>
       </li>
     </ul>
+    </div>
   </section>
 
   <!-- TEACHING -->
-  <section id="teaching" class="fade-in">
-    <div class="section-label">// 07 &nbsp;<span lang-en>TEACHING</span><span lang-ja>教育活動</span></div>
-    <h2><span lang-en><span class="hl">Teaching</span></span><span lang-ja><span class="hl">担当授業</span></span></h2>
+  <section id="teaching">
+    <h2><span lang-en>Teaching</span><span lang-ja>担当授業</span></h2>
+    <div class="sec-body">
     <ul class="teaching-list">
       <li class="teaching-item">
         <span class="teaching-level">M / D</span>
         <div>
           <div><span lang-en>Information Theory (Graduate)</span><span lang-ja>情報理論（大学院）</span></div>
-          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;"><span lang-en>Nagoya University, Graduate School of Engineering</span><span lang-ja>名古屋大学 大学院工学研究科</span></div>
+          <div class="sub"><span lang-en>Nagoya University, Graduate School of Engineering</span><span lang-ja>名古屋大学 大学院工学研究科</span></div>
         </div>
       </li>
       <li class="teaching-item">
         <span class="teaching-level">B</span>
         <div>
           <div><span lang-en>Communication Theory (Undergraduate)</span><span lang-ja>通信理論（学部）</span></div>
-          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
+          <div class="sub"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
         </div>
       </li>
       <li class="teaching-item">
         <span class="teaching-level">B</span>
         <div>
           <div><span lang-en>Signal Processing (Undergraduate)</span><span lang-ja>信号処理（学部）</span></div>
-          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
+          <div class="sub"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
         </div>
       </li>
     </ul>
-    <p style="font-size:0.82rem;color:var(--muted);margin-top:0.8rem;"><span lang-en>* Please contact me for the latest course information.</span><span lang-ja>※ 最新の担当科目については直接お問い合わせください。</span></p>
+    <p class="note"><span lang-en>* Please contact me for the latest course information.</span><span lang-ja>※ 最新の担当科目については直接お問い合わせください。</span></p>
+    </div>
   </section>
 
   <!-- INVITED TALKS -->
-  <section id="talks" class="fade-in">
-    <div class="section-label">// 08 &nbsp;<span lang-en>INVITED TALKS</span><span lang-ja>招待講演</span></div>
-    <h2><span lang-en>Invited <span class="hl">Talks</span></span><span lang-ja><span class="hl">招待講演</span></span></h2>
+  <section id="talks">
+    <h2><span lang-en>Invited talks</span><span lang-ja>招待講演</span></h2>
+    <div class="sec-body">
     <ul class="talk-list">
       <li class="talk-item">
         <div class="talk-title"><span lang-en>Large-Scale Random Access: From Information Theory to Deep Learning</span><span lang-ja>大規模ランダムアクセス：情報理論から深層学習へ</span></div>
@@ -1100,55 +906,56 @@
         <div class="talk-meta"><span lang-en>The 9th Workshop on Error-Correcting Codes · Aug. 2020</span><span lang-ja>第9回 誤り訂正符号のワークショップ · 2020年8月</span></div>
       </li>
     </ul>
-    <p style="font-size:0.82rem;color:var(--muted);margin-top:0.8rem;"><span lang-en>* This list may be incomplete. Please contact for full information.</span><span lang-ja>※ 記載が不完全な場合があります。詳細はお問い合わせください。</span></p>
+    <p class="note"><span lang-en>* This list may be incomplete. Please contact for full information.</span><span lang-ja>※ 記載が不完全な場合があります。詳細はお問い合わせください。</span></p>
+    </div>
   </section>
 
   <!-- RESEARCH GROUP -->
-  <section id="group" class="fade-in">
-    <div class="section-label">// 09 &nbsp;<span lang-en>JOIN US</span><span lang-ja>メンバー募集</span></div>
-    <h2><span lang-en>Prospective <span class="hl">Students</span></span><span lang-ja>学生・研究者の<span class="hl">募集</span></span></h2>
-    <p class="desc" style="margin-bottom:1.2rem;">
+  <section id="group">
+    <h2><span lang-en>Join us</span><span lang-ja>メンバー募集</span></h2>
+    <div class="sec-body">
+    <p class="desc">
       <span lang-en>I welcome motivated students and collaborators who want to work at the intersection of information theory, coding, and optical wireless systems — image sensor and event-camera communication, V2X, and multiple access for 6G. Experimental work is carried out with the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" style="color:var(--cyan);">Yamazato Laboratory</a> testbeds. Please email me with your CV and a short statement of interests.</span>
       <span lang-ja>情報理論・符号理論と光無線システム（イメージセンサ／イベントカメラ通信、V2X、6G多元接続）の融合領域に挑戦したい学生・研究者を歓迎します。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" style="color:var(--cyan);">山里研究室</a>の実験基盤を用いて行います。CVと興味のある研究テーマを添えてメールでご連絡ください。</span>
     </p>
-    <div class="research-statement" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <div class="recruit">
       <div>
-        <p style="margin-bottom:0.2rem;"><strong><span lang-en>Recruiting international Ph.D. students and postdocs</span><span lang-ja>博士後期課程の留学生とポスドク研究員を募集しています</span></strong></p>
-        <div class="mini-line"><span lang-en>Research topics · application steps · scholarships · postdoc fellowships</span><span lang-ja>研究テーマ · 応募の流れ · 奨学金 · ポスドク向けフェローシップ</span></div>
+        <p class="recruit-title"><span lang-en>Recruiting international Ph.D. students and postdocs</span><span lang-ja>博士後期課程の留学生とポスドク研究員を募集しています</span></p>
+        <p class="recruit-sub"><span lang-en>Research topics · application steps · scholarships · postdoc fellowships</span><span lang-ja>研究テーマ · 応募の流れ · 奨学金 · ポスドク向けフェローシップ</span></p>
       </div>
-      <a href="phd/" class="btn btn-primary" style="color:#fff;"><span lang-en>Open positions →</span><span lang-ja>募集ページ →</span></a>
+      <a href="phd/" class="btn"><span lang-en>Open positions →</span><span lang-ja>募集ページ →</span></a>
     </div>
     <div class="group-grid">
       <div class="group-card">
-        <div class="group-name"><span lang-en>Ph.D. Applicants</span><span lang-ja>博士課程志望者</span></div>
         <div class="group-role">Ph.D.</div>
+        <div class="group-name"><span lang-en>Ph.D. Applicants</span><span lang-ja>博士課程志望者</span></div>
         <div class="group-topic"><span lang-en>Strong background in communication theory, coding, or signal processing. International applicants: see the <a href="phd/" style="color:var(--cyan);">Ph.D. positions page</a> for application steps and scholarships, and contact me at least one year in advance.</span><span lang-ja>通信理論・符号理論・信号処理の基礎を有する方。留学希望者は、応募の流れと奨学金を<a href="phd/" style="color:var(--cyan);">博士課程募集ページ</a>でご確認のうえ、入学希望時期の1年以上前にご連絡ください。</span></div>
       </div>
       <div class="group-card">
-        <div class="group-name"><span lang-en>Postdoctoral Researchers</span><span lang-ja>ポスドク研究員</span></div>
         <div class="group-role">Postdoc</div>
+        <div class="group-name"><span lang-en>Postdoctoral Researchers</span><span lang-ja>ポスドク研究員</span></div>
         <div class="group-topic"><span lang-en>I can host applications to the JSPS International Fellowship (or JSPS PD for Japanese citizens and permanent residents) and the Nagoya University YLC program. See <a href="phd/#postdoc" style="color:var(--cyan);">postdoc funding</a>.</span><span lang-ja>JSPS外国人特別研究員（日本国籍・永住者は特別研究員-PD）や名古屋大学YLC（高等研究院 特任助教）への応募を受け入れ研究者として支援します。<a href="phd/#postdoc" style="color:var(--cyan);">ポスドク向け資金</a>をご覧ください。</span></div>
       </div>
       <div class="group-card">
-        <div class="group-name"><span lang-en>Master's &amp; Research Students</span><span lang-ja>修士課程・研究生</span></div>
         <div class="group-role">M.S.</div>
+        <div class="group-name"><span lang-en>Master's &amp; Research Students</span><span lang-ja>修士課程・研究生</span></div>
         <div class="group-topic"><span lang-en>Admission through the Nagoya University Graduate School of Engineering entrance examination. Please contact me before applying.</span><span lang-ja>名古屋大学大学院工学研究科の入試を経て入学。出願前にご相談ください。</span></div>
       </div>
       <div class="group-card">
-        <div class="group-name"><span lang-en>Collaborators</span><span lang-ja>共同研究者</span></div>
         <div class="group-role">Collab.</div>
+        <div class="group-name"><span lang-en>Collaborators</span><span lang-ja>共同研究者</span></div>
         <div class="group-topic"><span lang-en>National and international collaborations. See publications for details.</span><span lang-ja>国内外の共同研究者。詳細は論文リストをご参照ください。</span></div>
       </div>
+    </div>
     </div>
   </section>
 
   <!-- CONTACT -->
 
-  <section id="contact" class="fade-in">
-    <div class="section-label">// 10 &nbsp;<span lang-en>CONTACT</span><span lang-ja>連絡先</span></div>
-    <h2><span lang-en>Get in <span class="hl">Touch</span></span><span lang-ja><span class="hl">連絡先</span></span></h2>
-    <div class="contact-card">
-      <div class="contact-grid">
+  <section id="contact">
+    <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
+    <div class="sec-body">
+    <div class="contact-grid">
         <a class="contact-tile" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
           <div class="contact-icon">
             <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
@@ -1197,7 +1004,7 @@
             <div class="contact-value">github.com/LusLabGF</div>
           </div>
         </a>
-      </div>
+    </div>
     </div>
   </section>
 
@@ -1221,12 +1028,28 @@
     }
   }
 
-  // Scroll fade-in
-  const observer = new IntersectionObserver(
-    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.1 }
-  );
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  // Mark the section in view in the top bar.
+  (function () {
+    const bar = document.querySelector('.nav-links');
+    const links = new Map();
+    bar.querySelectorAll('a[href^="#"]').forEach(a => links.set(a.getAttribute('href').slice(1), a));
+    let current = null;
+    function mark(a) {
+      if (!a || a === current) return;
+      if (current) current.classList.remove('active');
+      a.classList.add('active');
+      current = a;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - 16, behavior: 'smooth' });
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) mark(links.get(e.target.id)); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(sec => io.observe(sec));
+    // The last section is too short to reach the middle of the screen.
+    addEventListener('scroll', () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) mark(links.get('contact'));
+    }, { passive: true });
+  })();
 </script>
 
 </body>
