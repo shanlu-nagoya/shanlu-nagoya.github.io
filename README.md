@@ -82,6 +82,58 @@ node tools/funding.mjs decrypt --from phd/postdoc.enc.json   # 博士后资助�
 
 ---
 
+## 研究室内部资料（`/lab/`，学生专用）
+
+`https://shanlu-nagoya.github.io/lab/` 是给自己学生看的内部资料：研究室规则、年度计划与目标、研究方法、论文投稿流程、论文写法、文献、代码与交接。页面不出现在主页上，也设置了不让搜索引擎收录。学生输入密码后才能看到内容，语言有日语和英语两种。
+
+密码和 `/phd/` 的**不是同一个**（`/phd/` 的密码是给申请者的）。当前密码记在 `private/LAB_PASSWORD.txt`（不会上传）。
+
+### 文件结构
+
+```
+lab/index.html                 ← 公开的外壳页面（只有密码框和阅读界面，没有内容）
+lab/content.enc.json           ← 加密后的全部内容（可以公开提交）
+tools/lab.mjs                  ← 生成预览、加密、恢复原稿的脚本（Node 18+，无需安装依赖）
+private/lab/pages/*.md         ← 原稿，一页一种语言一个文件（已被 .gitignore 排除，绝对不要提交）
+private/LAB_PASSWORD.txt       ← 当前密码（同上）
+```
+
+原稿文件名的格式是 `编号-页面名.语言.md`，例如 `02-year-plan.ja.md` 和 `02-year-plan.en.md` 是同一页的日语版和英语版；编号决定目录里的顺序。每个文件的第一行 `# 标题` 是页面标题。链接到另一页时写 `[文字](#/页面名)`，例如 `[論文投稿プロセス](#/paper-workflow)`。支持的写法：标题、段落、列表（`- [ ]` 是勾选框）、`>` 提示框、表格、代码块、`**粗体**`、`*斜体*`、`` `代码` ``、`[链接](网址)`。
+
+### 更新内容
+
+```bash
+# 1. 编辑 private/lab/pages/ 里的 Markdown（日语版和英语版都要改）
+
+# 2. 生成预览，双击打开 private/lab/preview.html 检查（这一步不加密，也不上传）
+node tools/lab.mjs preview
+
+# 3. 加密（会询问两次密码，输入 private/LAB_PASSWORD.txt 里的密码）
+node tools/lab.mjs encrypt
+
+# 4. 只提交加密文件
+git add lab/content.enc.json
+git commit -m "Update lab notes"
+git push origin main
+```
+
+新增一页：在 `private/lab/pages/` 里加两个文件（例如 `08-new-topic.ja.md` 和 `08-new-topic.en.md`），然后执行第 2–4 步。只写了一种语言时，另一种语言的页面会显示已有的版本，并注明"还没有这个语言的版本"。
+
+### 从加密文件恢复原稿
+
+换了电脑、本机没有原稿时，可以从线上的加密文件恢复 `private/lab/pages/`：
+
+```bash
+node tools/lab.mjs restore           # 已有的文件不覆盖
+node tools/lab.mjs restore --force   # 覆盖已有的文件
+```
+
+### 更换密码
+
+用新密码执行一次 `node tools/lab.mjs encrypt` 并提交，旧密码立即失效；然后更新 `private/LAB_PASSWORD.txt`。学生毕业后，建议每年更换一次。学生在页面上勾选"この端末で記憶する"后，密码会保存在他们自己的浏览器里；换密码后，下次打开时会重新要求输入。
+
+---
+
 ## Conference Tracker 更新说明
 
 会议数据保存在 `update_conferences.py` 的 `CONFERENCES` 列表中，**纯手动维护，无爬虫**。
