@@ -52,14 +52,16 @@
       text-decoration: none;
     }
     .nav-right { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-right a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+    .nav-right a { color: var(--muted); text-decoration: none; font-size: 0.85rem; white-space: nowrap; }
     .nav-right a:hover { color: var(--cyan); }
-    .lang-btn {
-      background: transparent; border: 1px solid var(--cyan);
-      color: var(--cyan); padding: 5px 14px; border-radius: 4px;
-      cursor: pointer; font-size: 0.8rem; letter-spacing: 0.06em; font-family: inherit;
+    .lang-switch { display: flex; border: 1px solid var(--cyan); border-radius: 4px; overflow: hidden; }
+    .lang-switch button {
+      background: transparent; border: 0; color: var(--cyan);
+      padding: 5px 10px; cursor: pointer; font-size: 0.8rem; letter-spacing: 0.04em; font-family: inherit; white-space: nowrap;
     }
-    .lang-btn:hover { background: var(--cyan); color: #fff; }
+    .lang-switch button + button { border-left: 1px solid var(--cyan); }
+    .lang-switch button:hover { background: rgba(2,132,199,0.08); }
+    .lang-switch button[aria-pressed="true"] { background: var(--cyan); color: #fff; }
 
     /* LAYOUT */
     main { width: min(980px, calc(100% - 44px)); margin: 0 auto; padding: 120px 0 80px; }
@@ -176,139 +178,171 @@
     footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
 
     /* LANG TOGGLE */
-    [lang-en], [lang-ja] { display: none; }
+    [lang-en], [lang-ja], [lang-zh] { display: none; }
     body.lang-en [lang-en] { display: revert; }
     body.lang-ja [lang-ja] { display: revert; }
+    body.lang-zh [lang-zh] { display: revert; }
+    body.lang-zh { font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
 
     @media (max-width: 720px) {
       nav { padding: 0 1rem; }
       .nav-right { gap: 0.9rem; }
       .nav-right a.hide-sm { display: none; }
+      .lang-switch button { padding: 5px 7px; }
       main { padding-top: 96px; }
+    }
+    @media (max-width: 480px) {
+      .nav-logo span { display: none; }
     }
   </style>
 </head>
 <body class="lang-en">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var lang = ['en', 'ja', 'zh'].indexOf(q) >= 0 ? q : first.indexOf('zh') === 0 ? 'zh' : first.indexOf('ja') === 0 ? 'ja' : 'en';
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    })();
+  </script>
   <nav>
     <a href="../index.html" class="nav-logo">ShanLu<span style="color:var(--muted);">.research</span></a>
     <div class="nav-right">
-      <a href="../index.html#research" class="hide-sm"><span lang-en>Research</span><span lang-ja>研究</span></a>
-      <a href="../index.html#publications" class="hide-sm"><span lang-en>Publications</span><span lang-ja>業績</span></a>
-      <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
-      <button class="lang-btn" onclick="toggleLang()">JA / EN</button>
+      <a href="../index.html#research" class="hide-sm"><span lang-en>Research</span><span lang-ja>研究</span><span lang-zh>研究</span></a>
+      <a href="../index.html#publications" class="hide-sm"><span lang-en>Publications</span><span lang-ja>業績</span><span lang-zh>成果</span></a>
+      <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span><span lang-zh>联系方式</span></a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+      </div>
     </div>
   </nav>
 
   <main>
-    <div class="breadcrumb"><a href="../index.html">shanlu.research</a> › <a href="../index.html#group"><span lang-en>Join Us</span><span lang-ja>募集</span></a> › <span lang-en>Ph.D. Positions</span><span lang-ja>博士課程募集</span></div>
-    <div class="badge"><span lang-en>PH.D. RECRUITMENT · NAGOYA UNIVERSITY</span><span lang-ja>博士後期課程 学生募集 · 名古屋大学</span></div>
+    <div class="breadcrumb"><a href="../index.html">shanlu.research</a> › <a href="../index.html#group"><span lang-en>Join Us</span><span lang-ja>募集</span><span lang-zh>招生</span></a> › <span lang-en>Ph.D. Positions</span><span lang-ja>博士課程募集</span><span lang-zh>博士招生</span></div>
+    <div class="badge"><span lang-en>PH.D. RECRUITMENT · NAGOYA UNIVERSITY</span><span lang-ja>博士後期課程 学生募集 · 名古屋大学</span><span lang-zh>博士研究生招生 · 名古屋大学</span></div>
     <h1>
       <span lang-en>Ph.D. Positions for <span class="hl">International Students</span></span>
       <span lang-ja>留学生の<span class="hl">博士課程</span>募集</span>
+      <span lang-zh>招收<span class="hl">博士</span>留学生</span>
     </h1>
     <p class="lead">
       <span lang-en>I am looking for motivated Ph.D. students who want to work on information theory, coding, and optical wireless communication at Nagoya University. This page explains the research topics, the application steps, and the scholarships you can apply for.</span>
       <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む博士後期課程の学生（留学生）を募集しています。このページでは、研究テーマ、応募の流れ、応募できる奨学金を紹介します。</span>
+      <span lang-zh>我正在招收有志于在名古屋大学从事信息论、编码理论和光无线通信研究的博士留学生。本页介绍研究方向、申请流程以及可以申请的奖学金。</span>
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span></a>
-      <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span></a>
+      <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></a>
+      <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span><span lang-zh>奖学金</span></a>
     </div>
 
     <!-- TOPICS -->
     <section id="topics">
-      <div class="section-label">// 01 &nbsp;<span lang-en>RESEARCH TOPICS</span><span lang-ja>研究テーマ</span></div>
-      <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span></h2>
+      <div class="section-label">// 01 &nbsp;<span lang-en>RESEARCH TOPICS</span><span lang-ja>研究テーマ</span><span lang-zh>研究方向</span></div>
+      <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span><span lang-zh>可以做的研究</span></h2>
       <p class="desc">
         <span lang-en>Projects combine theory with experiments. Experimental work uses the testbeds of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">Yamazato Laboratory</a>. You can also propose your own topic within these areas.</span>
         <span lang-ja>理論と実験を組み合わせた研究を行います。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>の実験基盤を用います。以下の分野の範囲で、自分のテーマを提案することもできます。</span>
+        <span lang-zh>研究将理论与实验相结合，实验使用<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>的实验平台。你也可以在以下领域内提出自己的课题。</span>
       </p>
       <div class="grid">
         <div class="card">
-          <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span></h3>
+          <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span><span lang-zh>基于摄像头的车载可见光通信</span></h3>
           <span lang-en>Event cameras and image sensors as receivers for LED transmitters; latency, detection, and road experiments for V2X.</span>
           <span lang-ja>イベントカメラ・イメージセンサを受信機とするLED通信。遅延解析、検出、V2Xに向けた実走行実験。</span>
-          <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
+          <span lang-zh>以事件相机和图像传感器作为 LED 信号的接收机；面向 V2X 的时延分析、信号检测和实车道路实验。</span>
+          <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
         </div>
         <div class="card">
-          <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span></h3>
+          <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span><span lang-zh>图像传感器通信的信息论</span></h3>
           <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
           <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
-          <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
+          <span lang-zh>基于摄像头的光通信的信道模型、码间干扰与性能极限分析。</span>
+          <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
         </div>
         <div class="card">
-          <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span></h3>
+          <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span><span lang-zh>目标导向的 V2X 通信</span></h3>
           <span lang-en>Semantic, safety-aware communication for intersections and cooperative driving, connecting information theory with human safety perception.</span>
           <span lang-ja>交差点や協調運転のための、安全を意識したセマンティック通信。情報理論と人の安全知覚を結び付けます。</span>
+          <span lang-zh>面向交叉路口和协同驾驶、考虑安全的语义通信，把信息论与人对安全的感知联系起来。</span>
         </div>
       </div>
     </section>
 
     <!-- WHO -->
     <section id="who">
-      <div class="section-label">// 02 &nbsp;<span lang-en>REQUIREMENTS</span><span lang-ja>応募資格</span></div>
-      <h2><span lang-en>Who should apply</span><span lang-ja>求める人材</span></h2>
+      <div class="section-label">// 02 &nbsp;<span lang-en>REQUIREMENTS</span><span lang-ja>応募資格</span><span lang-zh>申请条件</span></div>
+      <h2><span lang-en>Who should apply</span><span lang-ja>求める人材</span><span lang-zh>招收对象</span></h2>
       <p class="motto">
         <span lang-en>Above all, I look for students who want to find a problem they truly care about and solve it themselves — and who want to develop that problem into a question that matters beyond their own case, sharing the results with academia and society.</span>
         <span lang-ja>何よりも大切にしているのは、自分が本当に解きたい問題を自ら探し、解こうとする意志と志です。その問題を自分だけのものにせず、より広い問いへと発展させ、成果を学術と社会に還元しようとする学生を歓迎します。</span>
+        <span lang-zh>我最看重的，是去寻找自己真正想解决的问题、并亲手解决它的意愿和志向。也希望你不把问题局限在自己身上，而是把它推广为更具普遍意义的问题，并把成果分享出去，为学术和社会做贡献。</span>
       </p>
       <ul class="check-list">
-        <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span></span></li>
-        <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span></span></li>
-        <li><span><span lang-en>Programming skills (Python, MATLAB, or C). Hands-on experience with hardware or experiments is a plus for the VLC topics.</span><span lang-ja>プログラミング能力（Python・MATLAB・Cなど）。可視光通信のテーマでは、ハードウェアや実験の経験があると望ましい。</span></span></li>
-        <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span></span></li>
+        <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span><span lang-zh>电气电子工程、通信工程、计算机科学、应用数学或相关领域的硕士学位（含入学前预计取得）。</span></span></li>
+        <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span><span lang-zh>在通信理论、信息论／编码理论、信号处理、概率论中，至少在一个方向上有扎实的基础。</span></span></li>
+        <li><span><span lang-en>Programming skills (Python, MATLAB, or C). Hands-on experience with hardware or experiments is a plus for the VLC topics.</span><span lang-ja>プログラミング能力（Python・MATLAB・Cなど）。可視光通信のテーマでは、ハードウェアや実験の経験があると望ましい。</span><span lang-zh>编程能力（Python、MATLAB 或 C 等）。对可见光通信方向，有硬件或实验经验者优先。</span></span></li>
+        <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span><span lang-zh>能用英语进行研究讨论和论文写作。有论文发表者优先。</span></span></li>
       </ul>
     </section>
 
     <!-- APPLY -->
     <section id="apply">
-      <div class="section-label">// 03 &nbsp;<span lang-en>APPLICATION</span><span lang-ja>応募の流れ</span></div>
-      <h2><span lang-en>How to apply</span><span lang-ja>応募の流れ</span></h2>
+      <div class="section-label">// 03 &nbsp;<span lang-en>APPLICATION</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></div>
+      <h2><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></h2>
       <ol class="steps">
         <li>
-          <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span></strong>
+          <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span><span lang-zh>通过邮件联系我</span></strong>
           <span lang-en>Send your CV, transcripts (bachelor's and master's), a 1–2 page research statement that describes a problem you want to solve and why it matters, and your master's thesis or publications if available. Use the subject line <span style="white-space:nowrap;">"[PhD application] Your Name"</span>.</span>
           <span lang-ja>CV、成績証明書（学士・修士）、解きたい問題とその重要性を書いた研究計画書（1〜2ページ）、可能であれば修士論文または発表論文を送ってください。件名は「[PhD application] 氏名」としてください。</span>
+          <span lang-zh>请发送简历（CV）、本科和硕士成绩单、1～2 页的研究计划（写清楚你想解决的一个问题，以及它为什么重要）；如有硕士论文或已发表的论文，也请一并发送。邮件标题请写<span style="white-space:nowrap;">“[PhD application] 姓名”</span>。</span>
         </li>
         <li>
-          <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span></strong>
+          <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span><span lang-zh>在线面谈</span></strong>
           <span lang-en>A short presentation of your master's research, followed by a discussion of possible topics.</span>
           <span lang-ja>修士研究の簡単な発表と、研究テーマについての議論を行います。</span>
+          <span lang-zh>请简要介绍你的硕士研究，然后我们讨论可能的研究课题。</span>
         </li>
         <li>
-          <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span></strong>
+          <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span><span lang-zh>确定奖学金路线</span></strong>
           <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password to download the scholarship guide (Excel) below.</span>
           <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金ガイド（Excel）をダウンロードするためのパスワードをお送りします。</span>
+          <span lang-zh>我们一起确定适合你国籍和入学时间的奖学金。我会把下载下方奖学金指南（Excel）的密码发给你。</span>
         </li>
         <li>
-          <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span></strong>
+          <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span><span lang-zh>申请奖学金与入学考试</span></strong>
           <span lang-en>I help you refine your research plan and provide a letter of acceptance or invitation where required. You then take the entrance examination of the Graduate School of Engineering.</span>
           <span lang-ja>研究計画のブラッシュアップを支援し、必要に応じて受入内諾書・招へい状を作成します。その後、工学研究科の入学試験を受験します。</span>
+          <span lang-zh>我会帮你完善研究计划，并在需要时出具接收意向书或邀请函。之后你参加工学研究科的入学考试。</span>
         </li>
         <li>
-          <strong><span lang-en>Start your Ph.D. in Nagoya</span><span lang-ja>名古屋で博士課程を開始</span></strong>
+          <strong><span lang-en>Start your Ph.D. in Nagoya</span><span lang-ja>名古屋で博士課程を開始</span><span lang-zh>在名古屋开始博士学习</span></strong>
           <span lang-en>Enrollment in April or October, depending on the scholarship and admission route.</span>
           <span lang-ja>奨学金と入試のルートに応じて、4月または10月に入学します。</span>
+          <span lang-zh>根据奖学金和入学考试的路线，在 4 月或 10 月入学。</span>
         </li>
       </ol>
       <div class="note">
         <span lang-en><strong>Start early.</strong> Most scholarships close 6–17 months before enrollment. Please contact me at least one year before your intended start.</span>
         <span lang-ja><strong>早めの準備を。</strong>多くの奨学金は入学の6〜17か月前に締め切られます。入学希望時期の1年以上前にご連絡ください。</span>
+        <span lang-zh><strong>请尽早准备。</strong>大多数奖学金在入学前 6～17 个月截止，请至少在希望入学时间的一年前联系我。</span>
       </div>
     </section>
 
     <!-- SCHOLARSHIPS -->
     <section id="scholarships">
-      <div class="section-label">// 04 &nbsp;<span lang-en>FUNDING</span><span lang-ja>奨学金</span></div>
-      <h2><span lang-en>Scholarships</span><span lang-ja>応募できる奨学金</span></h2>
+      <div class="section-label">// 04 &nbsp;<span lang-en>FUNDING</span><span lang-ja>奨学金</span><span lang-zh>奖学金</span></div>
+      <h2><span lang-en>Scholarships</span><span lang-ja>応募できる奨学金</span><span lang-zh>可申请的奖学金</span></h2>
       <div class="lock-box" id="lock-box">
         <h3>
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span>
+          <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span><span lang-zh>请<a href="#contact">联系我</a>获取密码。</span>
         </h3>
         <form class="lock-form" id="lock-form" autocomplete="off">
           <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
-          <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span></button>
+          <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span><span lang-zh>解锁</span></button>
         </form>
         <div class="lock-msg" id="lock-msg" role="status"></div>
       </div>
@@ -316,55 +350,68 @@
       <div class="lock-box dl-box" id="dl-box" aria-live="polite">
         <h3>
           <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span lang-en>Your download has started.</span><span lang-ja>ダウンロードを開始しました。</span>
+          <span lang-en>Your download has started.</span><span lang-ja>ダウンロードを開始しました。</span><span lang-zh>已开始下载。</span>
         </h3>
         <div class="dl-meta" id="dl-meta"></div>
-        <a class="btn btn-primary" id="dl-link" href="#"><span lang-en>Download again</span><span lang-ja>もう一度ダウンロード</span></a>
-        <p class="dl-note"><span lang-en>Please do not share this file or the password.</span><span lang-ja>このファイルとパスワードは共有しないでください。</span></p>
+        <a class="btn btn-primary" id="dl-link" href="#"><span lang-en>Download again</span><span lang-ja>もう一度ダウンロード</span><span lang-zh>重新下载</span></a>
+        <p class="dl-note"><span lang-en>Please do not share this file or the password.</span><span lang-ja>このファイルとパスワードは共有しないでください。</span><span lang-zh>请不要分享此文件和密码。</span></p>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
-      <div class="section-label">// 05 &nbsp;<span lang-en>CONTACT</span><span lang-ja>連絡先</span></div>
-      <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
+      <div class="section-label">// 05 &nbsp;<span lang-en>CONTACT</span><span lang-ja>連絡先</span><span lang-zh>联系方式</span></div>
+      <h2><span lang-en>Contact</span><span lang-ja>連絡先</span><span lang-zh>联系方式</span></h2>
       <div class="contact-card">
-        <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span></div>
+        <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span><span lang-zh>路姗（名古屋大学 大学院工学研究科 讲师）</span></div>
         <div class="mail">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
-        <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me</span><span lang-ja>メールを送る</span></a>
+        <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me</span><span lang-ja>メールを送る</span><span lang-zh>发送邮件</span></a>
       </div>
     </section>
 
-    <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span></a></p>
+    <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span><span lang-zh>← 返回主页</span></a></p>
   </main>
 
   <footer>
     <span lang-en>&copy; 2026 Shan Lu &nbsp;·&nbsp; Nagoya University</span>
     <span lang-ja>&copy; 2026 路 姍 &nbsp;·&nbsp; 名古屋大学</span>
+    <span lang-zh>&copy; 2026 路姗 &nbsp;·&nbsp; 名古屋大学</span>
   </footer>
 
   <script>
-    // Language toggle (same convention as the homepage)
-    function currentLang() { return document.body.classList.contains('lang-ja') ? 'ja' : 'en'; }
-    function toggleLang() {
-      const body = document.body;
-      if (body.classList.contains('lang-en')) {
-        body.classList.replace('lang-en', 'lang-ja');
-        document.documentElement.lang = 'ja';
-      } else {
-        body.classList.replace('lang-ja', 'lang-en');
-        document.documentElement.lang = 'en';
-      }
-      document.getElementById('sch-pw').placeholder = currentLang() === 'ja' ? 'パスワード' : 'Password';
+    // Language switch: English, Japanese and Simplified Chinese.
+    // The script at the top of <body> picks the first language; a link can force one with ?lang=zh.
+    const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh-CN' };
+    const PW_PLACEHOLDER = { en: 'Password', ja: 'パスワード', zh: '密码' };
+    function currentLang() {
+      const m = document.body.className.match(/\blang-(en|ja|zh)\b/);
+      return m ? m[1] : 'en';
     }
+    function setLang(lang, updateUrl) {
+      if (!HTML_LANG[lang]) lang = 'en';
+      document.body.classList.remove('lang-en', 'lang-ja', 'lang-zh');
+      document.body.classList.add('lang-' + lang);
+      document.documentElement.lang = HTML_LANG[lang];
+      document.getElementById('sch-pw').placeholder = PW_PLACEHOLDER[lang];
+      document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      if (updateUrl) {
+        try {
+          const url = new URL(location.href);
+          url.searchParams.set('lang', lang);
+          history.replaceState(null, '', url);
+        } catch (e) { /* file:// previews may refuse; the switch still works */ }
+      }
+    }
+    document.querySelectorAll('.lang-switch button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+    setLang(currentLang(), false);
 
     // ── Password-protected funding file ──
     // phd/funding.enc.json holds the file encrypted with AES-256-GCM; the key is derived
     // from the password with PBKDF2-SHA256. Generate it with tools/funding.mjs.
     const T = {
-      wrong: { en: 'Incorrect password.', ja: 'パスワードが正しくありません。' },
-      busy: { en: 'Decrypting…', ja: '復号中…' },
-      fail: { en: 'Could not load the file. Please try again later.', ja: 'ファイルを読み込めませんでした。時間をおいて再度お試しください。' },
+      wrong: { en: 'Incorrect password.', ja: 'パスワードが正しくありません。', zh: '密码不正确。' },
+      busy: { en: 'Decrypting…', ja: '復号中…', zh: '正在解密…' },
+      fail: { en: 'Could not load the file. Please try again later.', ja: 'ファイルを読み込めませんでした。時間をおいて再度お試しください。', zh: '无法加载文件，请稍后再试。' },
     };
     const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const kb = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
