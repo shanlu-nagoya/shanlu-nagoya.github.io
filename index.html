@@ -259,22 +259,19 @@
     .badge-award { color: var(--accent); border: 1px solid currentColor; }
 
     /* ── lists with a year column ── */
-    .award-list, .service-list, .teaching-list, .talk-list { list-style: none; }
+    .award-list, .service-list, .talk-list { list-style: none; }
     .award-item, .service-list li {
       display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem;
       padding: .72rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem;
     }
     .award-year, .svc-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    .award-list > :first-child, .service-list > :first-child, .teaching-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
+    .award-list > :first-child, .service-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
     .sec-body > .pub-category-label + .service-list { margin-top: -.1rem; }
-    .teaching-item { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem; }
-    .teaching-level { justify-self: start; font-size: .75rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: .05rem .5rem; margin-top: .15rem; }
-    .teaching-item .sub, .talk-meta { font-size: .86rem; color: var(--muted); margin-top: .15rem; }
+    .talk-meta { font-size: .86rem; color: var(--muted); margin-top: .15rem; }
     .talk-item { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
     .talk-title { font-weight: 600; font-size: .98rem; }
     @media (max-width: 560px) {
-      .award-item, .service-list li, .teaching-item { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
-      .teaching-level { margin-bottom: .2rem; }
+      .award-item, .service-list li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
     }
 
     /* ── join us ── */
@@ -328,7 +325,6 @@
     <a href="#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
     <a href="#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
     <a href="#projects"><span lang-en>Grants</span><span lang-ja>研究資金</span></a>
-    <a href="#teaching"><span lang-en>Teaching</span><span lang-ja>教育</span></a>
     <a href="#group"><span lang-en>Join us</span><span lang-ja>募集</span></a>
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
     <a href="/conferences/" class="nav-tracker"><span lang-en>Conference tracker</span><span lang-ja>会議トラッカー</span></a>
@@ -815,10 +811,6 @@
         <span lang-en>Committee Member, IEICE Tokai Section</span>
         <span lang-ja>電子情報通信学会 東海支部 支部委員</span>
       </li>
-      <li><span class="svc-year">2026</span>
-        <span lang-en>Technical Program Committee Member, ISITA 2026</span>
-        <span lang-ja>ISITA 2026 プログラム委員</span>
-      </li>
       <li><span class="svc-year">2025–</span>
         <span lang-en>Assistant Secretary, IEICE Technical Committee on Wideband Systems (WBS)</span>
         <span lang-ja>電子情報通信学会 ワイドバンドシステム研究会 幹事補佐</span>
@@ -834,6 +826,10 @@
     </ul>
     <div class="pub-category-label"><span lang-en>Past</span><span lang-ja>過去</span></div>
     <ul class="service-list">
+      <li><span class="svc-year">2026</span>
+        <span lang-en>Technical Program Committee Member, ISITA 2026</span>
+        <span lang-ja>ISITA 2026 プログラム委員</span>
+      </li>
       <li><span class="svc-year">2020–2026</span>
         <span lang-en>Committee Member, IEICE Technical Committee on Information Theory</span>
         <span lang-ja>電子情報通信学会 情報理論研究専門委員会 委員</span>
@@ -851,37 +847,6 @@
         <span lang-ja>SITA2016 実行委員；IEEE Kansai Section Technical Program Committee 幹事</span>
       </li>
     </ul>
-    </div>
-  </section>
-
-  <!-- TEACHING -->
-  <section id="teaching">
-    <h2><span lang-en>Teaching</span><span lang-ja>担当授業</span></h2>
-    <div class="sec-body">
-    <ul class="teaching-list">
-      <li class="teaching-item">
-        <span class="teaching-level">M / D</span>
-        <div>
-          <div><span lang-en>Information Theory (Graduate)</span><span lang-ja>情報理論（大学院）</span></div>
-          <div class="sub"><span lang-en>Nagoya University, Graduate School of Engineering</span><span lang-ja>名古屋大学 大学院工学研究科</span></div>
-        </div>
-      </li>
-      <li class="teaching-item">
-        <span class="teaching-level">B</span>
-        <div>
-          <div><span lang-en>Communication Theory (Undergraduate)</span><span lang-ja>通信理論（学部）</span></div>
-          <div class="sub"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
-        </div>
-      </li>
-      <li class="teaching-item">
-        <span class="teaching-level">B</span>
-        <div>
-          <div><span lang-en>Signal Processing (Undergraduate)</span><span lang-ja>信号処理（学部）</span></div>
-          <div class="sub"><span lang-en>Nagoya University, School of Engineering</span><span lang-ja>名古屋大学 工学部</span></div>
-        </div>
-      </li>
-    </ul>
-    <p class="note"><span lang-en>* Please contact me for the latest course information.</span><span lang-ja>※ 最新の担当科目については直接お問い合わせください。</span></p>
     </div>
   </section>
 
