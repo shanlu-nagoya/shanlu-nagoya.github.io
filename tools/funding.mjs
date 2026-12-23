@@ -1,20 +1,24 @@
 #!/usr/bin/env node
-// Encrypt / decrypt the password-protected funding file offered for download on /phd/.
+// Encrypt / decrypt the password-protected files of /phd/.
 //
-// Keep the original file (e.g. an Excel workbook) in private/, which is git-ignored and
-// must never be committed (this repository is public). Only the encrypted file
-// phd/funding.enc.json is published. The page decrypts it in the browser with the
-// Web Crypto API — PBKDF2-SHA256 (600,000 iterations) -> AES-256-GCM — and downloads it
-// under its original file name.
+//   phd/funding.enc.json  the Ph.D. scholarship guide (Excel), downloaded after the password
+//   phd/postdoc.enc.json  the postdoc fellowship cards (an HTML fragment), shown after the password
+//
+// Keep the originals in private/, which is git-ignored and must never be committed
+// (this repository is public). Only the encrypted files are published. The page decrypts
+// them in the browser with the Web Crypto API — PBKDF2-SHA256 (600,000 iterations) ->
+// AES-256-GCM.
 //
 // Usage (Node 18+, no dependencies):
 //   node tools/funding.mjs encrypt private/Nagoya_University_PhD_Funding_2027.xlsx
-//   node tools/funding.mjs decrypt            # restore the original file into private/
-//   node tools/funding.mjs decrypt --force    # overwrite an existing file in private/
+//   node tools/funding.mjs encrypt private/postdoc-funding.html --to phd/postdoc.enc.json
+//   node tools/funding.mjs decrypt                               # restore the Excel into private/
+//   node tools/funding.mjs decrypt --from phd/postdoc.enc.json   # restore the postdoc fragment
+//   add --force to overwrite an existing file in private/
 //
 // The password is read from the FUNDING_PASSWORD environment variable if set,
-// otherwise it is asked for on the terminal (input hidden). Using a new password
-// in "encrypt" changes the password.
+// otherwise it is asked for on the terminal (input hidden). Both files use the same
+// password: when you change it, encrypt both again.
 
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { basename, dirname, extname, join, resolve } from 'node:path';
@@ -22,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import readline from 'node:readline';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ENC = join(ROOT, 'phd', 'funding.enc.json');
+const DEFAULT_ENC = join(ROOT, 'phd', 'funding.enc.json');
 const PRIVATE = join(ROOT, 'private');
 const ITERATIONS = 600000;
 const MIME = {
@@ -32,6 +36,7 @@ const MIME = {
   '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   '.csv': 'text/csv',
   '.zip': 'application/zip',
+  '.html': 'text/html',
 };
 const { subtle } = globalThis.crypto;
 
@@ -69,7 +74,7 @@ async function getPassword(confirm) {
   return p1;
 }
 
-async function decryptBytes(password) {
+async function decryptBytes(password, ENC) {
   const enc = JSON.parse(await readFile(ENC, 'utf8'));
   const key = await deriveKey(password, unb64(enc.salt), enc.iter);
   try {
@@ -80,7 +85,7 @@ async function decryptBytes(password) {
   }
 }
 
-async function encrypt(file) {
+async function encrypt(file, ENC) {
   if (!file) throw new Error('Give the file to encrypt, e.g. node tools/funding.mjs encrypt private/Funding.xlsx');
   const path = resolve(file);
   const bytes = new Uint8Array(await readFile(path));
@@ -97,13 +102,13 @@ async function encrypt(file) {
     salt: b64(salt), iv: b64(iv), ct: b64(ct),
   };
   await writeFile(ENC, JSON.stringify(out, null, 2) + '\n', 'utf8');
-  const back = await decryptBytes(password); // round-trip check
+  const back = await decryptBytes(password, ENC); // round-trip check
   if (Buffer.compare(Buffer.from(back.bytes), Buffer.from(bytes)) !== 0) throw new Error('Round-trip check failed.');
   console.log(`Encrypted ${name} (${bytes.length} bytes) -> ${ENC}`);
 }
 
-async function decrypt(force) {
-  const { enc, bytes } = await decryptBytes(await getPassword(false));
+async function decrypt(force, ENC) {
+  const { enc, bytes } = await decryptBytes(await getPassword(false), ENC);
   const out = join(PRIVATE, enc.name);
   const exists = await access(out).then(() => true, () => false);
   if (exists && !force) throw new Error(`${out} already exists. Use --force to overwrite it.`);
@@ -112,12 +117,14 @@ async function decrypt(force) {
   console.log(`Decrypted ${ENC} -> ${out}`);
 }
 
-const [cmd, arg] = process.argv.slice(2);
+const [cmd, ...rest] = process.argv.slice(2);
+const flag = (name) => { const i = rest.indexOf(name); return i >= 0 ? rest[i + 1] : undefined; };
+const positional = rest.filter((a, i) => !a.startsWith('--') && !['--to', '--from'].includes(rest[i - 1]));
 try {
-  if (cmd === 'encrypt') await encrypt(arg);
-  else if (cmd === 'decrypt') await decrypt(arg === '--force');
+  if (cmd === 'encrypt') await encrypt(positional[0], resolve(flag('--to') || DEFAULT_ENC));
+  else if (cmd === 'decrypt') await decrypt(rest.includes('--force'), resolve(flag('--from') || DEFAULT_ENC));
   else {
-    console.log('Usage: node tools/funding.mjs encrypt <file> | decrypt [--force]');
+    console.log('Usage: node tools/funding.mjs encrypt <file> [--to <enc.json>] | decrypt [--from <enc.json>] [--force]');
     process.exitCode = 1;
   }
 } catch (e) {
