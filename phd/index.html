@@ -201,7 +201,7 @@
     (function () {
       var q = new URLSearchParams(location.search).get('lang');
       var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-      var lang = ['en', 'ja', 'zh'].indexOf(q) >= 0 ? q : first.indexOf('zh') === 0 ? 'zh' : first.indexOf('ja') === 0 ? 'ja' : 'en';
+      var lang = ['en', 'ja', 'zh'].indexOf(q) >= 0 ? q : first.indexOf('zh') === 0 ? 'zh' : 'en';
       document.body.className = 'lang-' + lang;
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     })();
@@ -380,7 +380,8 @@
 
   <script>
     // Language switch: English, Japanese and Simplified Chinese.
-    // The script at the top of <body> picks the first language; a link can force one with ?lang=zh.
+    // The script at the top of <body> picks the first language: English, or Chinese for a Chinese browser.
+    // A link can force one with ?lang=en|ja|zh.
     const HTML_LANG = { en: 'en', ja: 'ja', zh: 'zh-CN' };
     const PW_PLACEHOLDER = { en: 'Password', ja: 'パスワード', zh: '密码' };
     function currentLang() {

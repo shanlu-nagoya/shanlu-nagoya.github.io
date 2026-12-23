@@ -8,7 +8,7 @@ Personal academic website for Shan Lu, Nagoya University.
 
 `phd/index.html` 是公开的博士留学生招生页。学生在页面下方输入密码后，浏览器会下载奖学金 Excel 文件。
 
-页面有英文、日文、简体中文三种语言（`lang-en`、`lang-ja`、`lang-zh`），改文字时三处都要改。默认按浏览器语言显示；链接加 `?lang=zh`（或 `en`、`ja`）可直接打开指定语言，例如 `https://shanlu-nagoya.github.io/phd/?lang=zh`。
+页面有英文、日文、简体中文三种语言（`lang-en`、`lang-ja`、`lang-zh`），改文字时三处都要改。默认显示英文，浏览器语言为中文时自动显示中文；链接加 `?lang=zh`（或 `en`、`ja`）可直接打开指定语言，例如 `https://shanlu-nagoya.github.io/phd/?lang=zh`。
 
 ### 文件结构
 
