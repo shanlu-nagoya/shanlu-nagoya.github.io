@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ph.D. Positions for International Students | Shan Lu</title>
+  <meta name="description" content="Ph.D. positions for international students in information theory, coding, and optical wireless communication at Nagoya University. Research topics, application steps, and scholarships. Shan Lu, Nagoya University." />
+  <link rel="canonical" href="https://shanlu-nagoya.github.io/phd/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Ph.D. Positions for International Students | Shan Lu" />
+  <meta property="og:description" content="Ph.D. positions in information theory, coding, and optical wireless communication at Nagoya University: research topics, application steps, and scholarships." />
+  <meta property="og:url" content="https://shanlu-nagoya.github.io/phd/" />
+  <meta property="og:image" content="https://shanlu-nagoya.github.io/photo.jpg" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+    :root {
+      --bg: #faf8f4;
+      --bg2: #f3efe8;
+      --card: #ffffff;
+      --border: #e5dfd5;
+      --cyan: #0284c7;
+      --purple: #7c3aed;
+      --green: #059669;
+      --text: #1a2332;
+      --muted: #7a8694;
+      --glow: 0 4px 24px rgba(2,132,199,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(2,132,199,0.08), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--cyan); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 60px; padding: 0 2.5rem;
+      background: rgba(250,248,244,0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan); letter-spacing: 0.1em;
+      text-decoration: none;
+    }
+    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-right a { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
+    .nav-right a:hover { color: var(--cyan); }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--cyan);
+      color: var(--cyan); padding: 5px 14px; border-radius: 4px;
+      cursor: pointer; font-size: 0.8rem; letter-spacing: 0.06em; font-family: inherit;
+    }
+    .lang-btn:hover { background: var(--cyan); color: #fff; }
+
+    /* LAYOUT */
+    main { width: min(980px, calc(100% - 44px)); margin: 0 auto; padding: 120px 0 80px; }
+    .breadcrumb { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.82rem; margin-bottom: 1.2rem; }
+    .breadcrumb a { text-decoration: none; }
+    .badge {
+      display: inline-block; margin-bottom: 1.4rem; padding: 4px 16px;
+      border: 1px solid var(--border); border-radius: 20px;
+      color: var(--cyan); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.1em;
+    }
+    h1 { max-width: 860px; font-size: clamp(2.3rem, 5.5vw, 4.2rem); line-height: 1.1; margin-bottom: 1.1rem; }
+    .hl {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .lead { max-width: 760px; color: var(--muted); font-size: 1.06rem; margin-bottom: 1.6rem; }
+    .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .btn {
+      display: inline-block; padding: 10px 22px; border-radius: 6px;
+      font-size: 0.88rem; text-decoration: none; font-weight: 600; letter-spacing: 0.03em;
+      transition: all 0.2s; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--cyan); color: #fff; }
+    .btn-primary:hover { box-shadow: 0 0 20px rgba(2,132,199,0.35); transform: translateY(-1px); }
+    .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    section { margin-top: 3.6rem; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan);
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    h2 { font-size: 1.45rem; margin-bottom: 1.2rem; }
+    p.desc { color: var(--muted); font-size: 0.95rem; max-width: 800px; margin-bottom: 1rem; }
+
+    /* TOPIC CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.2rem 1.3rem; color: var(--muted); font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { border-color: rgba(2,132,199,0.4); box-shadow: var(--glow); }
+    .card h3 { color: var(--text); font-size: 0.98rem; margin-bottom: 0.4rem; line-height: 1.45; }
+    .card .more { display: inline-block; margin-top: 0.5rem; font-size: 0.84rem; text-decoration: none; }
+
+    /* REQUIREMENTS */
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; max-width: 820px; }
+    .check-list li { display: flex; gap: 0.8rem; font-size: 0.93rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+    .check-list li:last-child { border-bottom: none; }
+    .check-list li::before { content: '›'; color: var(--cyan); font-size: 1.1rem; flex-shrink: 0; line-height: 1.5; }
+
+    /* STEPS */
+    .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.8rem; max-width: 860px; }
+    .steps li {
+      counter-increment: step; position: relative;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1rem 1.2rem 1rem 3.6rem; font-size: 0.92rem; color: var(--muted);
+    }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 1.1rem; top: 1rem;
+      width: 1.7rem; height: 1.7rem; border-radius: 50%;
+      background: rgba(2,132,199,0.1); color: var(--cyan); border: 1px solid rgba(2,132,199,0.3);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .steps strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
+    .note {
+      max-width: 860px; margin-top: 1rem; padding: 0.8rem 1.1rem;
+      border-left: 3px solid var(--cyan); background: rgba(2,132,199,0.05);
+      font-size: 0.9rem; color: var(--text); border-radius: 0 8px 8px 0;
+    }
+
+    /* LOCKED TABLE */
+    .lock-box {
+      max-width: 860px; margin-top: 1.4rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; box-shadow: var(--glow);
+    }
+    .lock-box h3 { font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+    .lock-box h3 svg { width: 20px; height: 20px; stroke: var(--cyan); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .lock-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .lock-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .lock-form input {
+      flex: 1 1 240px; padding: 10px 14px; font-size: 0.95rem; font-family: 'JetBrains Mono', monospace;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);
+    }
+    .lock-form input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
+    .lock-msg { min-height: 1.4em; margin-top: 0.6rem; font-size: 0.85rem; }
+    .lock-msg.err { color: #b91c1c; }
+
+    #sch-content { display: none; margin-top: 1.4rem; }
+    #sch-content.open { display: block; }
+    .sch-notice { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; max-width: 900px; }
+    .sch-tips { list-style: none; max-width: 900px; margin-bottom: 1.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .sch-tips li { font-size: 0.88rem; padding: 0.55rem 0.9rem; background: rgba(5,150,105,0.06); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; }
+    .sch-group-title { font-size: 1rem; font-weight: 600; color: var(--cyan); border-left: 3px solid var(--cyan); padding-left: 0.7rem; margin: 1.8rem 0 0.8rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+    table.sch { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 0.82rem; }
+    table.sch th {
+      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--cyan); background: var(--bg2);
+      padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    table.sch td { padding: 0.75rem; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.6; }
+    table.sch tr:last-child td { border-bottom: none; }
+    table.sch td.name { width: 19%; font-weight: 600; }
+    table.sch td.name .prov { display: block; font-weight: 400; color: var(--muted); font-size: 0.76rem; margin-top: 0.25rem; }
+    table.sch td.advice { background: rgba(124,58,237,0.04); }
+    table.sch td a { color: var(--text); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
+
+    /* CONTACT */
+    .contact-card {
+      max-width: 860px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+    }
+    .contact-card .mail { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--text); margin: 0.4rem 0 0.8rem; }
+    .back { margin-top: 2.4rem; font-size: 0.88rem; }
+    .back a { color: var(--text); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
+
+    footer { text-align: center; padding: 2rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; }
+
+    /* LANG TOGGLE */
+    [lang-en], [lang-ja] { display: none; }
+    body.lang-en [lang-en] { display: revert; }
+    body.lang-ja [lang-ja] { display: revert; }
+
+    @media (max-width: 720px) {
+      nav { padding: 0 1rem; }
+      .nav-right { gap: 0.9rem; }
+      .nav-right a.hide-sm { display: none; }
+      main { padding-top: 96px; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+  <nav>
+    <a href="../index.html" class="nav-logo">ShanLu<span style="color:var(--muted);">.research</span></a>
+    <div class="nav-right">
+      <a href="../index.html#research" class="hide-sm"><span lang-en>Research</span><span lang-ja>研究</span></a>
+      <a href="../index.html#publications" class="hide-sm"><span lang-en>Publications</span><span lang-ja>業績</span></a>
+      <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
+      <button class="lang-btn" onclick="toggleLang()">JA / EN</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="breadcrumb"><a href="../index.html">shanlu.research</a> › <a href="../index.html#group"><span lang-en>Join Us</span><span lang-ja>募集</span></a> › <span lang-en>Ph.D. Positions</span><span lang-ja>博士課程募集</span></div>
+    <div class="badge"><span lang-en>PH.D. RECRUITMENT · NAGOYA UNIVERSITY</span><span lang-ja>博士後期課程 学生募集 · 名古屋大学</span></div>
+    <h1>
+      <span lang-en>Ph.D. Positions for <span class="hl">International Students</span></span>
+      <span lang-ja>留学生の<span class="hl">博士課程</span>募集</span>
+    </h1>
+    <p class="lead">
+      <span lang-en>I am looking for motivated Ph.D. students who want to work on information theory, coding, and optical wireless communication at Nagoya University. This page explains the research topics, the application steps, and the scholarships you can apply for.</span>
+      <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む博士後期課程の学生（留学生）を募集しています。このページでは、研究テーマ、応募の流れ、応募できる奨学金を紹介します。</span>
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span></a>
+      <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span></a>
+    </div>
+
+    <!-- TOPICS -->
+    <section id="topics">
+      <div class="section-label">// 01 &nbsp;<span lang-en>RESEARCH TOPICS</span><span lang-ja>研究テーマ</span></div>
+      <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span></h2>
+      <p class="desc">
+        <span lang-en>Projects combine theory with experiments. Experimental work uses the testbeds of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">Yamazato Laboratory</a>. You can also propose your own topic within these areas.</span>
+        <span lang-ja>理論と実験を組み合わせた研究を行います。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>の実験基盤を用います。以下の分野の範囲で、自分のテーマを提案することもできます。</span>
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span></h3>
+          <span lang-en>Event cameras and image sensors as receivers for LED transmitters; latency, detection, and road experiments for V2X.</span>
+          <span lang-ja>イベントカメラ・イメージセンサを受信機とするLED通信。遅延解析、検出、V2Xに向けた実走行実験。</span>
+          <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Coding for multiple access</span><span lang-ja>多元接続のための符号設計</span></h3>
+          <span lang-en>Signature codes, uniquely decodable codes, and unsourced random access for massive numbers of devices.</span>
+          <span lang-ja>シグネチャ符号、一意復号可能符号、大規模端末のためのアンソースドランダムアクセス。</span>
+          <br><a class="more" href="../projects/signature-code/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span></h3>
+          <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
+          <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
+          <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span></h3>
+          <span lang-en>Semantic, safety-aware communication for intersections and cooperative driving, connecting information theory with human safety perception.</span>
+          <span lang-ja>交差点や協調運転のための、安全を意識したセマンティック通信。情報理論と人の安全知覚を結び付けます。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section id="who">
+      <div class="section-label">// 02 &nbsp;<span lang-en>REQUIREMENTS</span><span lang-ja>応募資格</span></div>
+      <h2><span lang-en>Who should apply</span><span lang-ja>求める人材</span></h2>
+      <ul class="check-list">
+        <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span></span></li>
+        <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span></span></li>
+        <li><span><span lang-en>Programming skills (Python, MATLAB, or C). Hands-on experience with hardware or experiments is a plus for the VLC topics.</span><span lang-ja>プログラミング能力（Python・MATLAB・Cなど）。可視光通信のテーマでは、ハードウェアや実験の経験があると望ましい。</span></span></li>
+        <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span></span></li>
+      </ul>
+    </section>
+
+    <!-- APPLY -->
+    <section id="apply">
+      <div class="section-label">// 03 &nbsp;<span lang-en>APPLICATION</span><span lang-ja>応募の流れ</span></div>
+      <h2><span lang-en>How to apply</span><span lang-ja>応募の流れ</span></h2>
+      <ol class="steps">
+        <li>
+          <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span></strong>
+          <span lang-en>Send your CV, transcripts (bachelor's and master's), a 1–2 page research statement, and your master's thesis or publications if available. Use the subject line "[PhD application] Your Name".</span>
+          <span lang-ja>CV、成績証明書（学士・修士）、1〜2ページの研究計画書、可能であれば修士論文または発表論文を送ってください。件名は「[PhD application] 氏名」としてください。</span>
+        </li>
+        <li>
+          <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span></strong>
+          <span lang-en>A short presentation of your master's research, followed by a discussion of possible topics.</span>
+          <span lang-ja>修士研究の簡単な発表と、研究テーマについての議論を行います。</span>
+        </li>
+        <li>
+          <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span></strong>
+          <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password for the detailed scholarship table below.</span>
+          <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金一覧表のパスワードをお送りします。</span>
+        </li>
+        <li>
+          <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span></strong>
+          <span lang-en>I help you refine your research plan and provide a letter of acceptance or invitation where required. You then take the entrance examination of the Graduate School of Engineering.</span>
+          <span lang-ja>研究計画のブラッシュアップを支援し、必要に応じて受入内諾書・招へい状を作成します。その後、工学研究科の入学試験を受験します。</span>
+        </li>
+        <li>
+          <strong><span lang-en>Start your Ph.D. in Nagoya</span><span lang-ja>名古屋で博士課程を開始</span></strong>
+          <span lang-en>Enrollment in April or October, depending on the scholarship and admission route.</span>
+          <span lang-ja>奨学金と入試のルートに応じて、4月または10月に入学します。</span>
+        </li>
+      </ol>
+      <div class="note">
+        <span lang-en><strong>Start early.</strong> Most scholarships close 6–17 months before enrollment. Please contact me at least one year before your intended start.</span>
+        <span lang-ja><strong>早めの準備を。</strong>多くの奨学金は入学の6〜17か月前に締め切られます。入学希望時期の1年以上前にご連絡ください。</span>
+      </div>
+    </section>
+
+    <!-- SCHOLARSHIPS -->
+    <section id="scholarships">
+      <div class="section-label">// 04 &nbsp;<span lang-en>FUNDING</span><span lang-ja>奨学金</span></div>
+      <h2><span lang-en>Scholarships</span><span lang-ja>応募できる奨学金</span></h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span lang-en>Japanese Government (MEXT) Scholarship</span><span lang-ja>国費外国人留学生（文部科学省奨学金）</span></h3>
+          <span lang-en>Through the Japanese embassy in your country or through university recommendation. Covers tuition, a monthly stipend, and airfare.</span>
+          <span lang-ja>自国の日本大使館経由、または大学推薦。授業料・月額奨学金・航空券を支給。</span>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Home-country scholarships</span><span lang-ja>自国政府等の奨学金</span></h3>
+          <span lang-en>Government programs such as the China Scholarship Council (CSC), and scholarships from your university or employer.</span>
+          <span lang-ja>中国国家留学基金委（CSC）などの政府奨学金や、所属大学・機関の奨学金。</span>
+        </div>
+        <div class="card">
+          <h3><span lang-en>After enrollment</span><span lang-ja>入学後の支援</span></h3>
+          <span lang-en>JASSO honors scholarship, private foundation scholarships, and RA/TA employment.</span>
+          <span lang-ja>JASSO学習奨励費、民間財団の奨学金、RA・TAとしての雇用。</span>
+        </div>
+      </div>
+
+      <div class="lock-box" id="lock-box">
+        <h3>
+          <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span lang-en>Detailed scholarship table</span><span lang-ja>奨学金一覧表（詳細）</span>
+        </h3>
+        <p>
+          <span lang-en>A table of scholarships with eligibility, amounts, deadlines, and my advice for each is available to applicants who have contacted me. After your first contact, I will send you the password.</span>
+          <span lang-ja>応募資格・支給額・締切と、各奨学金についての私のアドバイスをまとめた一覧表を、ご連絡いただいた応募希望者に公開しています。最初のご連絡の後、パスワードをお送りします。</span>
+        </p>
+        <form class="lock-form" id="lock-form" autocomplete="off">
+          <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
+          <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span></button>
+        </form>
+        <div class="lock-msg" id="lock-msg" role="status"></div>
+      </div>
+
+      <div id="sch-content" aria-live="polite"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">// 05 &nbsp;<span lang-en>CONTACT</span><span lang-ja>連絡先</span></div>
+      <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
+      <div class="contact-card">
+        <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span></div>
+        <div class="mail">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
+        <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me</span><span lang-ja>メールを送る</span></a>
+      </div>
+    </section>
+
+    <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span></a></p>
+  </main>
+
+  <footer>
+    <span lang-en>&copy; 2026 Shan Lu &nbsp;·&nbsp; Nagoya University</span>
+    <span lang-ja>&copy; 2026 路 姍 &nbsp;·&nbsp; 名古屋大学</span>
+  </footer>
+
+  <script>
+    // Language toggle (same convention as the homepage)
+    function currentLang() { return document.body.classList.contains('lang-ja') ? 'ja' : 'en'; }
+    function toggleLang() {
+      const body = document.body;
+      if (body.classList.contains('lang-en')) {
+        body.classList.replace('lang-en', 'lang-ja');
+        document.documentElement.lang = 'ja';
+      } else {
+        body.classList.replace('lang-ja', 'lang-en');
+        document.documentElement.lang = 'en';
+      }
+      if (schData) renderTable(schData);
+      document.getElementById('sch-pw').placeholder = currentLang() === 'ja' ? 'パスワード' : 'Password';
+    }
+
+    // ── Password-protected scholarship table ──
+    // phd/scholarships.enc.json holds the table encrypted with AES-256-GCM; the key is
+    // derived from the password with PBKDF2-SHA256. Generate it with tools/scholarships.mjs.
+    let schData = null;
+    const T = {
+      cols: { en: ['Scholarship', 'Eligibility', 'Support', 'How & when to apply', 'My advice'],
+              ja: ['奨学金', '応募資格', '支給内容', '応募方法・時期', 'アドバイス'] },
+      wrong: { en: 'Incorrect password.', ja: 'パスワードが正しくありません。' },
+      busy: { en: 'Decrypting…', ja: '復号中…' },
+      fail: { en: 'Could not load the table. Please try again later.', ja: '一覧表を読み込めませんでした。時間をおいて再度お試しください。' },
+      updated: { en: 'Last checked: ', ja: '最終確認日：' },
+      official: { en: 'Official page', ja: '公式ページ' },
+    };
+    const pick = (v) => (v && typeof v === 'object') ? (v[currentLang()] || v.en || '') : (v || '');
+
+    function el(tag, cls, text) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) {
+        String(text).split('\n').forEach((line, i) => {
+          if (i) e.appendChild(document.createElement('br'));
+          e.appendChild(document.createTextNode(line));
+        });
+      }
+      return e;
+    }
+
+    function renderTable(data) {
+      const root = document.getElementById('sch-content');
+      root.textContent = '';
+      const lang = currentLang();
+      root.appendChild(el('p', 'sch-notice', T.updated[lang] + data.updated + ' — ' + pick(data.notice)));
+      if (Array.isArray(data.tips) && data.tips.length) {
+        const ul = el('ul', 'sch-tips');
+        data.tips.forEach(t => ul.appendChild(el('li', '', pick(t))));
+        root.appendChild(ul);
+      }
+      (data.groups || []).forEach(g => {
+        root.appendChild(el('div', 'sch-group-title', pick(g.title)));
+        const wrap = el('div', 'table-wrap');
+        const table = el('table', 'sch');
+        const thead = el('thead');
+        const hr = el('tr');
+        T.cols[lang].forEach(c => hr.appendChild(el('th', '', c)));
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        const tbody = el('tbody');
+        (g.rows || []).forEach(r => {
+          const tr = el('tr');
+          const name = el('td', 'name');
+          if (r.url && /^https:\/\//.test(r.url)) {
+            const a = el('a', '', pick(r.name));
+            a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+            a.title = T.official[lang];
+            name.appendChild(a);
+          } else {
+            name.appendChild(document.createTextNode(pick(r.name)));
+          }
+          if (r.provider) name.appendChild(el('span', 'prov', pick(r.provider)));
+          tr.appendChild(name);
+          tr.appendChild(el('td', '', pick(r.eligibility)));
+          tr.appendChild(el('td', '', pick(r.support)));
+          tr.appendChild(el('td', '', pick(r.timing)));
+          tr.appendChild(el('td', 'advice', pick(r.advice)));
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        root.appendChild(wrap);
+      });
+      root.classList.add('open');
+    }
+
+    const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+    async function decryptTable(password) {
+      const res = await fetch('scholarships.enc.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('fetch');
+      const enc = await res.json();
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: b64(enc.salt), iterations: enc.iter },
+        base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      let pt;
+      try {
+        pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.ct));
+      } catch (e) {
+        throw new Error('wrong');
+      }
+      return JSON.parse(new TextDecoder().decode(pt));
+    }
+
+    document.getElementById('lock-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = document.getElementById('lock-msg');
+      const btn = document.getElementById('sch-btn');
+      const pw = document.getElementById('sch-pw').value;
+      const lang = currentLang();
+      msg.className = 'lock-msg';
+      msg.textContent = T.busy[lang];
+      btn.disabled = true;
+      try {
+        schData = await decryptTable(pw);
+        renderTable(schData);
+        document.getElementById('lock-box').style.display = 'none';
+        msg.textContent = '';
+      } catch (e) {
+        msg.className = 'lock-msg err';
+        msg.textContent = e.message === 'wrong' ? T.wrong[currentLang()] : T.fail[currentLang()];
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

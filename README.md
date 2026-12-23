@@ -4,6 +4,44 @@ Personal academic website for Shan Lu, Nagoya University.
 
 ---
 
+## 博士招生页与加密奖学金表（`/phd/`）
+
+`phd/index.html` 是公开的博士留学生招生页。页面下方的奖学金表经过加密，学生联系后拿到密码才能查看。
+
+### 文件结构
+
+```
+phd/index.html              ← 公开页面（研究方向、申请流程、解锁框）
+phd/scholarships.enc.json   ← 加密后的奖学金表（可以公开提交）
+tools/scholarships.mjs      ← 加密/解密脚本（Node 18+，无需安装依赖）
+private/scholarships.json   ← 奖学金表明文（已被 .gitignore 排除，绝对不要提交）
+```
+
+本仓库是公开的，所以**只提交加密文件**。浏览器用密码在本地解密（PBKDF2-SHA256 60 万次迭代 → AES-256-GCM），没有密码的人即使下载了 `scholarships.enc.json` 也读不到内容。
+
+### 修改表格内容
+
+```bash
+# 1. 如果本机没有明文（例如换了电脑），先从线上的加密文件恢复：
+node tools/scholarships.mjs decrypt
+
+# 2. 编辑 private/scholarships.json（中英文分别写在 "en" / "ja" 字段里，"\n" 表示换行）
+
+# 3. 重新加密（会询问两次密码；沿用旧密码，或者输入新密码即完成换密码）
+node tools/scholarships.mjs encrypt
+
+# 4. 只提交加密文件
+git add phd/scholarships.enc.json
+git commit -m "Update scholarship table"
+git push origin main
+```
+
+### 更换密码
+
+用新密码执行第 3 步即可，旧密码立即失效。建议每年更换一次，因为拿到密码的学生可以把它转告别人。
+
+---
+
 ## Conference Tracker 更新说明
 
 会议数据保存在 `update_conferences.py` 的 `CONFERENCES` 列表中，**纯手动维护，无爬虫**。
