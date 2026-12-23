@@ -140,7 +140,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 1.5rem; box-shadow: var(--glow);
     }
-    .lock-box h3 { font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+    .lock-box h3 { font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
     .lock-box h3 svg { width: 20px; height: 20px; stroke: var(--cyan); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .lock-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
     .lock-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -149,7 +149,8 @@
       border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);
     }
     .lock-form input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(2,132,199,0.12); }
-    .lock-msg { min-height: 1.4em; margin-top: 0.6rem; font-size: 0.85rem; }
+    .lock-msg { margin-top: 0.6rem; font-size: 0.85rem; }
+    .lock-msg:empty { display: none; }
     .lock-msg.err { color: #b91c1c; }
 
     #sch-content { display: none; margin-top: 1.4rem; }
@@ -239,12 +240,6 @@
           <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
         </div>
         <div class="card">
-          <h3><span lang-en>Coding for multiple access</span><span lang-ja>多元接続のための符号設計</span></h3>
-          <span lang-en>Signature codes, uniquely decodable codes, and unsourced random access for massive numbers of devices.</span>
-          <span lang-ja>シグネチャ符号、一意復号可能符号、大規模端末のためのアンソースドランダムアクセス。</span>
-          <br><a class="more" href="../projects/signature-code/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span></a>
-        </div>
-        <div class="card">
           <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span></h3>
           <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
           <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
@@ -311,33 +306,11 @@
     <section id="scholarships">
       <div class="section-label">// 04 &nbsp;<span lang-en>FUNDING</span><span lang-ja>奨学金</span></div>
       <h2><span lang-en>Scholarships</span><span lang-ja>応募できる奨学金</span></h2>
-      <div class="grid">
-        <div class="card">
-          <h3><span lang-en>Japanese Government (MEXT) Scholarship</span><span lang-ja>国費外国人留学生（文部科学省奨学金）</span></h3>
-          <span lang-en>Through the Japanese embassy in your country or through university recommendation. Covers tuition, a monthly stipend, and airfare.</span>
-          <span lang-ja>自国の日本大使館経由、または大学推薦。授業料・月額奨学金・航空券を支給。</span>
-        </div>
-        <div class="card">
-          <h3><span lang-en>Home-country scholarships</span><span lang-ja>自国政府等の奨学金</span></h3>
-          <span lang-en>Government programs such as the China Scholarship Council (CSC), and scholarships from your university or employer.</span>
-          <span lang-ja>中国国家留学基金委（CSC）などの政府奨学金や、所属大学・機関の奨学金。</span>
-        </div>
-        <div class="card">
-          <h3><span lang-en>After enrollment</span><span lang-ja>入学後の支援</span></h3>
-          <span lang-en>JASSO honors scholarship, private foundation scholarships, and RA/TA employment.</span>
-          <span lang-ja>JASSO学習奨励費、民間財団の奨学金、RA・TAとしての雇用。</span>
-        </div>
-      </div>
-
       <div class="lock-box" id="lock-box">
         <h3>
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span lang-en>Detailed scholarship table</span><span lang-ja>奨学金一覧表（詳細）</span>
+          <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span>
         </h3>
-        <p>
-          <span lang-en>A table of scholarships with eligibility, amounts, deadlines, and my advice for each is available to applicants who have contacted me. After your first contact, I will send you the password.</span>
-          <span lang-ja>応募資格・支給額・締切と、各奨学金についての私のアドバイスをまとめた一覧表を、ご連絡いただいた応募希望者に公開しています。最初のご連絡の後、パスワードをお送りします。</span>
-        </p>
         <form class="lock-form" id="lock-form" autocomplete="off">
           <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
           <button class="btn btn-primary" type="submit" id="sch-btn"><span lang-en>Unlock</span><span lang-ja>表示</span></button>
