@@ -14,22 +14,28 @@ Personal academic website for Shan Lu, Nagoya University.
 
 ---
 
-## 博士与博士后招聘页、加密奖学金文件（`/phd/`）
+## 博士与博士后招聘页、加密的资助信息（`/phd/`）
 
-`phd/index.html` 是公开的招聘页：博士留学生的研究方向和申请流程、博士生奖学金（加密 Excel）、博士后可申请的资助（JSPS 外国人特别研究员、JSPS PD、名古屋大学 YLC 特任助教）。学生在页面中输入密码后，浏览器会下载奖学金 Excel 文件。
+`phd/index.html` 是公开的招聘页：研究方向、博士生的申请流程、博士后的申请方式。资助信息有两处，都要输入密码才能看到，用的是同一个密码：
+
+- **博士生奖学金**：输入密码后，浏览器下载奖学金 Excel 文件。
+- **博士后资助**：输入密码后，页面上显示资助卡片（JSPS 外国人特别研究员、名古屋大学 YLC 特任助教）。
 
 页面有英文、日文、简体中文三种语言（`lang-en`、`lang-ja`、`lang-zh`），改文字时三处都要改。默认显示英文，浏览器语言为中文时自动显示中文；链接加 `?lang=zh`（或 `en`、`ja`）可直接打开指定语言，例如 `https://shanlu-nagoya.github.io/phd/?lang=zh`。
 
 ### 文件结构
 
 ```
-phd/index.html              ← 公开页面（研究方向、申请流程、密码框、博士后资助）
-phd/funding.enc.json        ← 加密后的奖学金文件（可以公开提交）
+phd/index.html              ← 公开页面（研究方向、申请流程、两个密码框）
+phd/funding.enc.json        ← 加密后的博士生奖学金 Excel（可以公开提交）
+phd/postdoc.enc.json        ← 加密后的博士后资助卡片（可以公开提交）
 tools/funding.mjs           ← 加密/解密脚本（Node 18+，无需安装依赖）
-private/Nagoya_University_PhD_Funding_2027.xlsx  ← 原件（已被 .gitignore 排除，绝对不要提交）
+private/Nagoya_University_PhD_Funding_2027.xlsx  ← 奖学金 Excel 原件（已被 .gitignore 排除，绝对不要提交）
+private/postdoc-funding.html                     ← 博士后资助卡片原件（同上）
+private/PASSWORD.txt                             ← 当前密码（同上）
 ```
 
-本仓库是公开的，所以**只提交加密文件**。浏览器用密码在本地解密（PBKDF2-SHA256 60 万次迭代 → AES-256-GCM），然后以原文件名下载。没有密码的人即使拿到 `funding.enc.json` 也读不到内容。
+本仓库是公开的，所以**只提交加密文件**。浏览器用密码在本地解密（PBKDF2-SHA256 60 万次迭代 → AES-256-GCM），然后以原文件名下载。没有密码的人即使拿到这两个 `.enc.json` 文件也读不到内容。
 
 ### 更新奖学金文件
 
@@ -47,17 +53,32 @@ git push origin main
 
 学生下载到的文件名就是第 2 步里文件的名字。
 
+### 更新博士后资助卡片
+
+```bash
+# 1. 编辑 private/postdoc-funding.html（每段文字有 lang-en / lang-ja / lang-zh 三种语言，三处都要改）
+
+# 2. 加密到 phd/postdoc.enc.json（必须用和奖学金文件相同的密码）
+node tools/funding.mjs encrypt private/postdoc-funding.html --to phd/postdoc.enc.json
+
+# 3. 只提交加密文件
+git add phd/postdoc.enc.json
+```
+
+### 从加密文件恢复原件
+
 如果本机没有原件（例如换了电脑），可以从线上的加密文件恢复到 `private/`：
 
 ```bash
-node tools/funding.mjs decrypt
+node tools/funding.mjs decrypt                               # 奖学金 Excel
+node tools/funding.mjs decrypt --from phd/postdoc.enc.json   # 博士后资助卡片
 ```
 
 ### 密码与更换密码
 
 当前密码记在 `private/PASSWORD.txt`（同样不会上传）。
 
-用新密码执行第 2 步即可，旧密码立即失效；换完后同时更新 `private/PASSWORD.txt`。建议每年更换一次，因为拿到密码的学生可以把它转告别人。
+两个文件都要用新密码重新加密（两处的第 2 步都执行一次），否则页面上会出现一个能打开、一个打不开的情况；旧密码随即失效。换完后同时更新 `private/PASSWORD.txt`。建议每年更换一次，因为拿到密码的学生可以把它转告别人。
 
 ---
 

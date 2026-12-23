@@ -145,13 +145,6 @@
     }
     .hero .btn-outline { color: var(--hero-ink); border: 1px solid rgba(255,255,255,.24); }
     .hero .btn-outline:hover { color: #fff; border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
-    .hero-note {
-      display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.5rem;
-      color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: .15rem;
-    }
-    .hero-note::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #ff3b2f; box-shadow: 0 0 0 4px rgba(255,59,47,.22); flex: none; }
-    .hero-note:hover { color: #fff; border-bottom-color: #fff; }
     .hero-photo { width: clamp(200px, 24vw, 280px); }
     .hero-photo img {
       width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 0;
@@ -203,7 +196,6 @@
       padding: 0 .45rem; border-radius: 3px; margin-right: .5rem; vertical-align: .08em;
       background: var(--bg2); color: var(--slate-deep);
     }
-    .tag-recruit { background: var(--accent); color: #fff; }
     .tag-grant { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
     .tag-award { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
     .news-more { margin-top: .2rem; }
@@ -410,10 +402,6 @@
         <a href="cv.pdf" target="_blank" class="btn btn-outline">CV (PDF)</a>
         -->
       </div>
-      <a class="hero-note" href="phd/">
-        <span lang-en>Recruiting international Ph.D. students and postdocs →</span>
-        <span lang-ja>博士課程の留学生とポスドク研究員を募集しています →</span>
-      </a>
     </div>
     <figure class="hero-photo">
       <img src="photo.jpg" alt="Shan Lu" width="768" height="1024" />
@@ -428,10 +416,6 @@
     <h2><span lang-en>News</span><span lang-ja>最新情報</span></h2>
     <div class="sec-body">
     <ul class="news-list">
-      <li class="news-item">
-        <span class="news-date">2026.12</span>
-        <span class="news-text"><span class="news-tag tag-recruit">Join us</span><span lang-en>Recruiting international Ph.D. students and postdoctoral researchers. The new <a href="phd/">positions page</a> explains research topics, application steps, scholarships, and postdoc fellowships.</span><span lang-ja>博士後期課程の留学生とポスドク研究員を募集しています。研究テーマ、応募の流れ、奨学金、ポスドク向けフェローシップを<a href="phd/">募集ページ</a>にまとめました。</span></span>
-      </li>
       <li class="news-item">
         <span class="news-date">2026.12</span>
         <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>IEEE GLOBECOM 2026 Workshops</em>: error-characteristic analysis and context-aware demodulation for event-camera-based VLC.</span><span lang-ja><em>IEEE GLOBECOM 2026 Workshops</em>に論文が採択されました。イベントカメラを用いた可視光通信の誤り特性解析と、文脈を考慮した復調。</span></span>
@@ -452,14 +436,14 @@
         <span class="news-date">2026.05</span>
         <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Our paper on ISI modeling and BER performance analysis for rotating light-trail image sensor communication has been published in <em>IEEE Communications Letters</em>.</span><span lang-ja><em>IEEE Communications Letters</em>に論文が掲載されました：ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication。本論文では、回転型可視光通信システムを対象として、通信路モデル化およびBER性能解析を行っています。</span></span>
       </li>
+      <li class="news-item">
+        <span class="news-date">2026.04</span>
+        <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
+      </li>
     </ul>
     <details class="news-more">
       <summary><span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span></summary>
       <ul class="news-list">
-        <li class="news-item">
-          <span class="news-date">2026.04</span>
-          <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
-        </li>
         <li class="news-item">
           <span class="news-date">2026.03</span>
           <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>IEICE Trans. Fundamentals</em>: "End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel."</span><span lang-ja>IEICE Trans. Fundamentalsに論文掲載：「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」</span></span>
@@ -495,6 +479,13 @@
         <td>
           <span lang-en>Graduate School of Engineering, Nagoya University — Lecturer</span>
           <span lang-ja>名古屋大学 大学院工学研究科 — 講師</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label"><span lang-en>2019–</span><span lang-ja>2019年〜</span></td>
+        <td>
+          <span lang-en>Intelligent Production Technology Research &amp; Development Center for Aerospace, Tokai National Higher Education and Research System — Concurrent appointment</span>
+          <span lang-ja>東海国立大学機構 航空宇宙生産技術開発センター — 兼任</span>
         </td>
       </tr>
       <tr>
@@ -645,7 +636,7 @@
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://www.jstage.jst.go.jp/article/transfun/E101.A/12/E101.A_2125/_article" target="_blank">Construction of parallel random I/O codes using coset coding with Hamming codes</a>," <em>IEICE Trans. Fundamentals</em>, vol. E101-A, no. 12, pp. 2125–2134, 2018.</li>
       <li><strong>S. Lu</strong>, H. Kamabe, J. Cheng, and A. Yamawaki, "<a href="https://www.jstage.jst.go.jp/article/transfun/E101.A/12/E101.A_2135/_article" target="_blank">Unrestricted-rate parallel random input-output codes for multilevel flash memory</a>," <em>IEICE Trans. Fundamentals</em>, vol. E101-A, no. 12, pp. 2135–2140, 2018.</li>
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://www.jstage.jst.go.jp/article/transfun/E100.A/12/E100.A_2662/_article" target="_blank">Worst-case performance of ILIFC with inversion cells</a>," <em>IEICE Trans. Fundamentals</em>, vol. E100-A, no. 12, pp. 2662–2670, 2017.</li>
-      <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1049/iet-com.2015.1031" target="_blank">Rate-compatible spatially coupled LDPC codes based repeat-accumulate extension</a>," <em>IET Communications</em>, vol. 10, no. 17, pp. 2422–2426, 2016.</li>
+      <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1049/iet-com.2015.1031" target="_blank">Rate-compatible spatially coupled LDPC code ensembles based on repeat-accumulate extensions</a>," <em>IET Communications</em>, vol. 10, no. 17, pp. 2422–2426, Nov. 2016.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1109/LCOMM.2015.2497242" target="_blank">Spatially coupled repeater-combiner-convolutional codes</a>," <em>IEEE Commun. Letters</em>, vol. 20, no. 1, pp. 21–24, Jan. 2016.</li>
       <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature code for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, Nov. 2015.</li>
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a>," <em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, Dec. 2013.</li>
@@ -683,6 +674,8 @@
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
       <li>H. Kamabe, T. Marumo, and <strong>S. Lu</strong>, "Balanced coding with Lehmer code," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/WSCE56210.2022.9916040" target="_blank">Loss Function Analysis for DNN Iterative Decoder on Rayleigh Fading Massive Random Access</a>," in <em>Proc. WSCE</em>, Sep. 2022. <span class="badge badge-award">Best Oral Presentation</span></li>
+      <li>Y. Narita, <strong>S. Lu</strong>, and H. Kamabe, "Access Point Placement for Indoor Wireless LAN," in <em>Proc. WMSCI</em>, 2021.</li>
+      <li>Y. Narita, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://doi.org/10.23919/ICACT51234.2021.9370400" target="_blank">Accuracy Evaluation of Indoor Positioning by Received Signal Strength using Deep Learning</a>," in <em>Proc. ICACT</em>, PyeongChang, Korea, 2021, pp. 132–136.</li>
       <li>L. Wei, <strong>S. Lu</strong>, H. Kamabe, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/9322258/" target="_blank">User identification and channel estimation by DNN-based decoder on multiple-access channel</a>," in <em>Proc. IEEE GLOBECOM Workshops</em>, Taipei, Taiwan, 2020, pp. 1–6.</li>
       <li>Y. Naruse, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/9366145/" target="_blank">Design of ZDF code using uniform shift enumerator</a>," in <em>Proc. ISITA</em>, Kapolei, HI, USA, 2020, pp. 126–130.</li>
       <li>H. Kamabe and <strong>S. Lu</strong>, "<a href="https://ieeexplore.ieee.org/document/9013593/" target="_blank">Burst Erasure Correction by 2D LDPC Codes</a>," in <em>Proc. IEEE GLOBECOM</em>, Waikoloa, HI, USA, 2019, pp. 1–7.</li>
@@ -692,15 +685,19 @@
       <li>K. Shibata, <strong>S. Lu</strong>, M. Yoshida, K. R. Narayanan, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/8664369/" target="_blank">Error floor estimation of spatially-coupled irregular LDPC code ensembles</a>," in <em>Proc. ISITA</em>, Singapore, 2018, pp. 379–383.</li>
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://ieeexplore.ieee.org/document/8664339/" target="_blank">An upper bound on the generalized Cayley distance</a>," in <em>Proc. ISITA</em>, Singapore, 2018, pp. 600–604.</li>
       <li>K.-H. Wang, W. Hou, <strong>S. Lu</strong>, P.-Y. Wu, Y.-L. Ueng, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/8664309/" target="_blank">Improving Polar codes by spatial coupling</a>," in <em>Proc. ISITA</em>, Singapore, 2018, pp. 432–436.</li>
+      <li>K.-H. Wang, W. Hou, <strong>S. Lu</strong>, P.-Y. Wu, Y.-L. Ueng, and J. Cheng, "A Study on Spatial Coupling of Polar Codes," in <em>Proc. IEEE VTS APWCS</em>, 2018.</li>
       <li><strong>S. Lu</strong>, H. Kamabe, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/8277982/" target="_blank">Codes for T-user asymmetric multiple-access channel with independent sources</a>," in <em>Proc. IEEE ITW</em>, Kaohsiung, Taiwan, 2017, pp. 359–363.</li>
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://ieeexplore.ieee.org/document/8277956/" target="_blank">Construction of parallel RIO codes using coset coding with Hamming codes</a>," in <em>Proc. IEEE ITW</em>, Kaohsiung, Taiwan, 2017, pp. 239–243.</li>
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://ieeexplore.ieee.org/document/8006976/" target="_blank">Lower bounds on the number of write operations by index-less indexed flash code with inversion cells</a>," in <em>Proc. IEEE ISIT</em>, Aachen, Germany, 2017, pp. 2483–2487.</li>
       <li><strong>S. Lu</strong>, H. Kamabe, J. Cheng, and A. Yamawaki, "<a href="https://ieeexplore.ieee.org/document/8006604/" target="_blank">Construction of unrestricted-rate parallel random input-output code</a>," in <em>Proc. IEEE ISIT</em>, Aachen, Germany, 2017, pp. 629–633. <span class="pub-links"><a href="https://arxiv.org/abs/1702.02716" target="_blank">arXiv</a></span></li>
       <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "Input-output weight distribution of terminated RSC codes with limited codelength," in <em>Proc. ISITA</em>, Monterey, CA, USA, 2016, pp. 493–497.</li>
+      <li>M. He, G. Song, J. Cheng, and <strong>S. Lu</strong>, "Optimal rate profile for multi-user multi-rate code with hybrid interference cancellation scheme," in <em>Proc. ISITA</em>, Monterey, CA, USA, 2016, p. 552.</li>
       <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "Coding scheme for T-user noisy multiple-access adder channel," in <em>Proc. ISITA</em>, Melbourne, Australia, 2014, pp. 536–540.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/6955091/" target="_blank">Rate-compatible spatially coupled LDPC codes via repeat-accumulation extension</a>," in <em>Proc. ISTC</em>, Bremen, Germany, 2014, pp. 87–91.</li>
-      <li><strong>S. Lu</strong>, J. Cheng, W. Hou, and Y. Watanabe, "<a href="https://ieeexplore.ieee.org/document/6620508/" target="_blank">Generalized construction of signature code for T-user multiple-access adder channel</a>," in <em>Proc. IEEE ISIT</em>, Istanbul, Turkey, 2013, pp. 1655–1659.</li>
+      <li><strong>S. Lu</strong>, J. Cheng, W. Hou, and Y. Watanabe, "<a href="https://ieeexplore.ieee.org/document/6620508/" target="_blank">Generalized construction of signature code for multiple-access adder channel</a>," in <em>Proc. IEEE ISIT</em>, Istanbul, Turkey, 2013, pp. 1655–1659.</li>
+      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "Construction of error-correcting signature code on Hadamard matrix," in <em>Proc. ISRSSP</em>, 2013, pp. 57–63.</li>
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "Decoding for non-binary signature code," in <em>Proc. ISITA</em>, Honolulu, HI, USA, 2012, pp. 382–386.</li>
+      <li>M. He, <strong>S. Lu</strong>, G. Song, J. Cheng, and Y. Watanabe, "<a href="https://doi.org/10.1109/ICICTA.2011.403" target="_blank">Channel capacity with superposed M-PAM modulation</a>," in <em>Proc. ICICTA</em>, Shenzhen, China, 2011, vol. 2, pp. 475–478.</li>
       <li><strong>S. Lu</strong>, Y. Li, and J. Cheng, "Low-complexity turbo decoding scheme for two-way relay network," in <em>Proc. WCSP</em>, Suzhou, China, 2010, pp. 1–5.</li>
     </ol>
 
@@ -934,7 +931,7 @@
       <div class="group-card">
         <div class="group-role">Postdoc</div>
         <div class="group-name"><span lang-en>Postdoctoral Researchers</span><span lang-ja>ポスドク研究員</span></div>
-        <div class="group-topic"><span lang-en>I can host applications to the JSPS International Fellowship (or JSPS PD for Japanese citizens and permanent residents) and the Nagoya University YLC program. See <a href="phd/#postdoc" style="color:var(--cyan);">postdoc funding</a>.</span><span lang-ja>JSPS外国人特別研究員（日本国籍・永住者は特別研究員-PD）や名古屋大学YLC（高等研究院 特任助教）への応募を受け入れ研究者として支援します。<a href="phd/#postdoc" style="color:var(--cyan);">ポスドク向け資金</a>をご覧ください。</span></div>
+        <div class="group-topic"><span lang-en>Postdoctoral researchers in the areas above are welcome. As your host, I can help you apply for fellowships. See the <a href="phd/#postdoc" style="color:var(--cyan);">positions page</a>.</span><span lang-ja>上記分野のポスドク研究員を歓迎します。受入研究者としてフェローシップへの応募を支援します。<a href="phd/#postdoc" style="color:var(--cyan);">募集ページ</a>をご覧ください。</span></div>
       </div>
       <div class="group-card">
         <div class="group-role">M.S.</div>
