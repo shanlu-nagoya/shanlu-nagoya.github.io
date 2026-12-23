@@ -1,0 +1,3 @@
+# Plaintext of the password-protected scholarship table (/phd/).
+# This repository is public: only phd/scholarships.enc.json may be committed.
+private/
