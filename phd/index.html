@@ -158,25 +158,11 @@
     .lock-msg:empty { display: none; }
     .lock-msg.err { color: #b91c1c; }
 
-    #sch-content { display: none; margin-top: 1.4rem; }
-    #sch-content.open { display: block; }
-    .sch-notice { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; max-width: 900px; }
-    .sch-tips { list-style: none; max-width: 900px; margin-bottom: 1.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
-    .sch-tips li { font-size: 0.88rem; padding: 0.55rem 0.9rem; background: rgba(5,150,105,0.06); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; }
-    .sch-group-title { font-size: 1rem; font-weight: 600; color: var(--cyan); border-left: 3px solid var(--cyan); padding-left: 0.7rem; margin: 1.8rem 0 0.8rem; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
-    table.sch { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 0.82rem; }
-    table.sch th {
-      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--cyan); background: var(--bg2);
-      padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap;
-    }
-    table.sch td { padding: 0.75rem; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.6; }
-    table.sch tr:last-child td { border-bottom: none; }
-    table.sch td.name { width: 19%; font-weight: 600; }
-    table.sch td.name .prov { display: block; font-weight: 400; color: var(--muted); font-size: 0.76rem; margin-top: 0.25rem; }
-    table.sch td.advice { background: rgba(124,58,237,0.04); }
-    table.sch td a { color: var(--text); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
+    .dl-box { display: none; }
+    .dl-box.open { display: block; }
+    .dl-box h3 svg { stroke: var(--green); }
+    .dl-box .dl-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text); margin-bottom: 1rem; word-break: break-all; }
+    .dl-box .dl-note { font-size: 0.82rem; color: var(--muted); margin: 0.9rem 0 0; }
 
     /* CONTACT */
     .contact-card {
@@ -291,8 +277,8 @@
         </li>
         <li>
           <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span></strong>
-          <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password for the detailed scholarship table below.</span>
-          <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金一覧表のパスワードをお送りします。</span>
+          <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password to download the scholarship guide (Excel) below.</span>
+          <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金ガイド（Excel）をダウンロードするためのパスワードをお送りします。</span>
         </li>
         <li>
           <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span></strong>
@@ -327,7 +313,15 @@
         <div class="lock-msg" id="lock-msg" role="status"></div>
       </div>
 
-      <div id="sch-content" aria-live="polite"></div>
+      <div class="lock-box dl-box" id="dl-box" aria-live="polite">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span lang-en>Your download has started.</span><span lang-ja>ダウンロードを開始しました。</span>
+        </h3>
+        <div class="dl-meta" id="dl-meta"></div>
+        <a class="btn btn-primary" id="dl-link" href="#"><span lang-en>Download again</span><span lang-ja>もう一度ダウンロード</span></a>
+        <p class="dl-note"><span lang-en>Please do not share this file or the password.</span><span lang-ja>このファイルとパスワードは共有しないでください。</span></p>
+      </div>
     </section>
 
     <!-- CONTACT -->
@@ -361,87 +355,22 @@
         body.classList.replace('lang-ja', 'lang-en');
         document.documentElement.lang = 'en';
       }
-      if (schData) renderTable(schData);
       document.getElementById('sch-pw').placeholder = currentLang() === 'ja' ? 'パスワード' : 'Password';
     }
 
-    // ── Password-protected scholarship table ──
-    // phd/scholarships.enc.json holds the table encrypted with AES-256-GCM; the key is
-    // derived from the password with PBKDF2-SHA256. Generate it with tools/scholarships.mjs.
-    let schData = null;
+    // ── Password-protected funding file ──
+    // phd/funding.enc.json holds the file encrypted with AES-256-GCM; the key is derived
+    // from the password with PBKDF2-SHA256. Generate it with tools/funding.mjs.
     const T = {
-      cols: { en: ['Scholarship', 'Eligibility', 'Support', 'How & when to apply', 'My advice'],
-              ja: ['奨学金', '応募資格', '支給内容', '応募方法・時期', 'アドバイス'] },
       wrong: { en: 'Incorrect password.', ja: 'パスワードが正しくありません。' },
       busy: { en: 'Decrypting…', ja: '復号中…' },
-      fail: { en: 'Could not load the table. Please try again later.', ja: '一覧表を読み込めませんでした。時間をおいて再度お試しください。' },
-      updated: { en: 'Last checked: ', ja: '最終確認日：' },
-      official: { en: 'Official page', ja: '公式ページ' },
+      fail: { en: 'Could not load the file. Please try again later.', ja: 'ファイルを読み込めませんでした。時間をおいて再度お試しください。' },
     };
-    const pick = (v) => (v && typeof v === 'object') ? (v[currentLang()] || v.en || '') : (v || '');
-
-    function el(tag, cls, text) {
-      const e = document.createElement(tag);
-      if (cls) e.className = cls;
-      if (text !== undefined) {
-        String(text).split('\n').forEach((line, i) => {
-          if (i) e.appendChild(document.createElement('br'));
-          e.appendChild(document.createTextNode(line));
-        });
-      }
-      return e;
-    }
-
-    function renderTable(data) {
-      const root = document.getElementById('sch-content');
-      root.textContent = '';
-      const lang = currentLang();
-      root.appendChild(el('p', 'sch-notice', T.updated[lang] + data.updated + ' — ' + pick(data.notice)));
-      if (Array.isArray(data.tips) && data.tips.length) {
-        const ul = el('ul', 'sch-tips');
-        data.tips.forEach(t => ul.appendChild(el('li', '', pick(t))));
-        root.appendChild(ul);
-      }
-      (data.groups || []).forEach(g => {
-        root.appendChild(el('div', 'sch-group-title', pick(g.title)));
-        const wrap = el('div', 'table-wrap');
-        const table = el('table', 'sch');
-        const thead = el('thead');
-        const hr = el('tr');
-        T.cols[lang].forEach(c => hr.appendChild(el('th', '', c)));
-        thead.appendChild(hr);
-        table.appendChild(thead);
-        const tbody = el('tbody');
-        (g.rows || []).forEach(r => {
-          const tr = el('tr');
-          const name = el('td', 'name');
-          if (r.url && /^https:\/\//.test(r.url)) {
-            const a = el('a', '', pick(r.name));
-            a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-            a.title = T.official[lang];
-            name.appendChild(a);
-          } else {
-            name.appendChild(document.createTextNode(pick(r.name)));
-          }
-          if (r.provider) name.appendChild(el('span', 'prov', pick(r.provider)));
-          tr.appendChild(name);
-          tr.appendChild(el('td', '', pick(r.eligibility)));
-          tr.appendChild(el('td', '', pick(r.support)));
-          tr.appendChild(el('td', '', pick(r.timing)));
-          tr.appendChild(el('td', 'advice', pick(r.advice)));
-          tbody.appendChild(tr);
-        });
-        table.appendChild(tbody);
-        wrap.appendChild(table);
-        root.appendChild(wrap);
-      });
-      root.classList.add('open');
-    }
-
     const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const kb = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 
-    async function decryptTable(password) {
-      const res = await fetch('scholarships.enc.json', { cache: 'no-store' });
+    async function decryptFile(password) {
+      const res = await fetch('funding.enc.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('fetch');
       const enc = await res.json();
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
@@ -454,7 +383,18 @@
       } catch (e) {
         throw new Error('wrong');
       }
-      return JSON.parse(new TextDecoder().decode(pt));
+      return { name: enc.name, type: enc.type || 'application/octet-stream', bytes: pt };
+    }
+
+    function offerDownload(file) {
+      const url = URL.createObjectURL(new Blob([file.bytes], { type: file.type }));
+      const link = document.getElementById('dl-link');
+      link.href = url;
+      link.download = file.name;
+      document.getElementById('dl-meta').textContent = file.name + ' (' + kb(file.bytes.byteLength) + ')';
+      document.getElementById('lock-box').style.display = 'none';
+      document.getElementById('dl-box').classList.add('open');
+      link.click();
     }
 
     document.getElementById('lock-form').addEventListener('submit', async (ev) => {
@@ -462,14 +402,11 @@
       const msg = document.getElementById('lock-msg');
       const btn = document.getElementById('sch-btn');
       const pw = document.getElementById('sch-pw').value;
-      const lang = currentLang();
       msg.className = 'lock-msg';
-      msg.textContent = T.busy[lang];
+      msg.textContent = T.busy[currentLang()];
       btn.disabled = true;
       try {
-        schData = await decryptTable(pw);
-        renderTable(schData);
-        document.getElementById('lock-box').style.display = 'none';
+        offerDownload(await decryptFile(pw));
         msg.textContent = '';
       } catch (e) {
         msg.className = 'lock-msg err';
