@@ -41,9 +41,11 @@ git push origin main
 node tools/funding.mjs decrypt
 ```
 
-### 更换密码
+### 密码与更换密码
 
-用新密码执行第 2 步即可，旧密码立即失效。建议每年更换一次，因为拿到密码的学生可以把它转告别人。
+当前密码记在 `private/PASSWORD.txt`（同样不会上传）。
+
+用新密码执行第 2 步即可，旧密码立即失效；换完后同时更新 `private/PASSWORD.txt`。建议每年更换一次，因为拿到密码的学生可以把它转告别人。
 
 ---
 
