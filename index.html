@@ -74,15 +74,15 @@
     /* ── top bar ── */
     .topbar {
       position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; gap: 1.6rem;
-      min-height: 60px; padding: 0 clamp(1rem, 4vw, 2.5rem);
+      display: flex; align-items: center; gap: clamp(.85rem, 1.5vw, 1.3rem);
+      min-height: 60px; padding: 0 clamp(1.25rem, 5vw - 1.75rem, 2.5rem);
       background: var(--bg);
       background: color-mix(in srgb, var(--bg) 94%, transparent);
       backdrop-filter: saturate(1.4) blur(10px);
       -webkit-backdrop-filter: saturate(1.4) blur(10px);
     }
     .topbar .nav-logo { margin-right: auto; white-space: nowrap; }
-    .nav-links { display: flex; align-items: center; gap: 1.35rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(.7rem, 3vw - 1.1rem, 1.2rem); }
     .nav-links a {
       color: var(--muted); text-decoration: none; white-space: nowrap;
       font-size: .9rem; padding: 1.15rem 0 1.05rem;
@@ -92,7 +92,7 @@
     .nav-links a.active { color: var(--ink); border-bottom-color: var(--accent); }
     .nav-links a.nav-tracker { color: var(--slate); font-weight: 600; }
     .nav-lab {
-      display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem;
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem;
       white-space: nowrap; font-size: .9rem; font-weight: 600; text-decoration: none;
     }
     .nav-lab:hover, .nav-lab:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
@@ -101,25 +101,46 @@
       background: transparent; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink);
       white-space: nowrap;
     }
-    @media (max-width: 78rem) {
-      html { scroll-padding-top: 108px; }
-      .topbar { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; padding-top: .55rem; }
-      .nav-links {
-        order: 3; flex: 0 0 100%; gap: 1.25rem;
-        overflow-x: auto; scrollbar-width: none;
-        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
-        mask-image: linear-gradient(90deg, #000 88%, transparent);
-      }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { padding: .55rem 0 .6rem; font-size: .88rem; }
-      .nav-links a:last-child { margin-right: 2.5rem; }
+    .menu-btn {
+      display: none; place-items: center; width: 44px; height: 44px; flex: none;
+      border: 0; border-radius: .5rem; background: transparent; color: var(--ink); cursor: pointer;
     }
+    .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--bg2); }
+    .menu-btn[aria-expanded="false"] .close-icon, .menu-btn[aria-expanded="true"] .open-icon { display: none; }
 
-    @media (max-width: 25rem) {
-      .topbar { column-gap: .5rem; padding-inline: .75rem; }
+    /* The menu follows its button in keyboard order on narrow screens. */
+    .topbar.compact { gap: .75rem; min-height: 56px; padding-right: .75rem; }
+    .compact .lang-btn { min-height: 2.5rem; }
+    .compact .menu-btn { display: grid; }
+    .compact .nav-links {
+      display: none; position: absolute; top: 100%; right: .75rem;
+      width: min(21rem, 100%); max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px);
+      overflow-y: auto; overscroll-behavior: contain; padding: .5rem;
+      background: var(--bg); border: 1px solid var(--rule); border-radius: 0 0 .75rem .75rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .14);
+    }
+    .compact .menu-btn[aria-expanded="true"] + .nav-links { display: block; }
+    .compact .nav-links a {
+      display: flex; align-items: center; min-height: 46px; padding: .55rem .85rem;
+      font-size: 1rem; color: var(--ink); border: 0; border-radius: .35rem;
+    }
+    .compact .nav-links a:hover, .compact .nav-links a.active { background: var(--bg2); }
+    .compact .nav-links a.active { box-shadow: inset 3px 0 var(--accent); }
+    .compact .nav-links a.nav-tracker { color: var(--slate); }
+    @media (max-width: 30rem) {
+      .topbar.compact { gap: .5rem; padding-inline: .875rem .5rem; }
+      .compact .nav-links { width: 100%; right: 0; }
+      .compact .lang-btn { padding-inline: .65rem; }
+    }
+    @media (max-width: 22.5rem) {
+      .topbar.compact { gap: .3rem; padding-inline: .625rem .25rem; }
       .topbar .nav-logo { font-size: 1rem; gap: .3rem; }
-      .nav-lab { font-size: .8rem; gap: .2rem; }
-      .lang-btn { padding-inline: .55rem; }
+      .nav-lab { font-size: .82rem; gap: .2rem; }
+      .compact .lang-btn { padding-inline: .45rem; }
+    }
+    @media (scripting: none) {
+      .topbar, .nav-links { flex-wrap: wrap; }
+      .lang-btn { display: none; }
     }
 
     /* ── hero: name over a field of light trails ── */
@@ -329,25 +350,69 @@
 <!-- NAV -->
 <nav class="topbar" aria-label="Main">
   <a class="nav-logo" href="#top">Shan Lu</a>
-  <div class="nav-links">
+  <div class="nav-links" id="main-links">
     <a href="#news"><span lang-en>News</span><span lang-ja>最新情報</span></a>
     <a href="#about"><span lang-en>Biography</span><span lang-ja>略歴</span></a>
     <a href="#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
     <a href="#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
     <a href="#projects"><span lang-en>Grants</span><span lang-ja>研究資金</span></a>
-    <a href="#group"><span lang-en>Join us</span><span lang-ja>募集</span></a>
+    <a href="#group"><span lang-en>Join Us</span><span lang-ja>募集</span></a>
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
-    <a href="/conferences/" class="nav-tracker"><span lang-en>Conference tracker</span><span lang-ja>会議トラッカー</span></a>
+    <a href="/conferences/" class="nav-tracker"><span lang-en>Conferences</span><span lang-ja>国際会議</span></a>
   </div>
   <a class="nav-lab" href="/lab/">
     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <rect x="4" y="10" width="16" height="12" rx="2"/>
       <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
     </svg>
-    <span lang-en title="Password required">Lab Members</span><span lang-ja title="要パスワード">研究室内専用</span>
+    <span lang-en title="Password required">Internal</span><span lang-ja title="要パスワード">内部資料</span>
   </a>
   <button class="lang-btn" type="button" onclick="toggleLang()" aria-label="Switch language / 言語を切り替える"><span lang-en>日本語</span><span lang-ja>English</span></button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-links" aria-label="Menu">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path class="open-icon" d="M3 5h18M3 12h18M3 19h18"/>
+      <path class="close-icon" d="M5 5l14 14M19 5L5 19"/>
+    </svg>
+  </button>
 </nav>
+<script>
+  (function () {
+    const nav = document.querySelector('.topbar');
+    const menu = nav.querySelector('.nav-links');
+    const button = nav.querySelector('.menu-btn');
+    const narrow = matchMedia('(max-width: 60rem)');
+
+    function closeMenu() {
+      button.setAttribute('aria-expanded', 'false');
+    }
+    function arrangeNav() {
+      closeMenu();
+      nav.classList.toggle('compact', narrow.matches);
+      if (narrow.matches) button.after(menu);
+      else nav.querySelector('.nav-logo').after(menu);
+    }
+    arrangeNav();
+    narrow.addEventListener('change', arrangeNav);
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', e => {
+      if (e.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('click', e => {
+      if (!nav.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('focusin', e => {
+      if (!nav.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        button.focus();
+      }
+    });
+  })();
+</script>
 
 <!-- HERO -->
 <header class="hero" id="top">
@@ -979,6 +1044,9 @@
       body.classList.replace('lang-ja', 'lang-en');
       document.documentElement.lang = 'en';
     }
+    const japanese = body.classList.contains('lang-ja');
+    document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
+    document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
   }
 
   // Mark the section in view in the top bar.
@@ -989,10 +1057,13 @@
     let current = null;
     function mark(a) {
       if (!a || a === current) return;
-      if (current) current.classList.remove('active');
+      if (current) {
+        current.classList.remove('active');
+        current.removeAttribute('aria-current');
+      }
+      a.setAttribute('aria-current', 'location');
       a.classList.add('active');
       current = a;
-      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - bar.offsetLeft - 16, behavior: 'smooth' });
     }
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) mark(links.get(e.target.id)); });
