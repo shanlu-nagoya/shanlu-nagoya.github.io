@@ -310,6 +310,14 @@
     .badge { display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .45rem; border-radius: 3px; margin-left: .35rem; vertical-align: .05em; }
     .badge-award { color: var(--accent); border: 1px solid currentColor; }
 
+    #student-presentations summary { text-wrap: balance; }
+    .student-intro { font-size: .9rem; color: var(--muted); max-width: 46rem; }
+    .student-year { font-size: 1.1rem; color: var(--slate-deep); margin: 1rem 0 .2rem; }
+    #student-presentations time, .student-venue { font-size: .86rem; color: var(--muted); }
+    .student-title { display: block; margin: .12rem 0; }
+    .ref-list li a.badge-award { display: block; width: fit-content; margin: .35rem 0 0; color: var(--accent); text-decoration: none; }
+    .ref-list li a.badge-award:hover { text-decoration: underline; }
+
     /* ── lists with a year column ── */
     .service-list, .talk-list { list-style: none; }
     .service-list li {
@@ -764,6 +772,109 @@
     </ol>
     </details>
 
+    <!-- Presentations by students, grouped by calendar year -->
+    <details class="pub-list" id="student-presentations">
+      <summary>
+        <span lang-en>Student presentations in Japan</span><span lang-ja>学生の国内学会・研究会発表</span>
+        <span class="pub-count"></span>
+      </summary>
+      <p class="student-intro">
+        <span lang-en>Conference and technical meeting presentations by students I have supervised or co-supervised at Nagoya University since October 2023. Some titles are translated from Japanese.</span>
+        <span lang-ja>2023年10月に名古屋大学に着任して以来、指導・共同指導した学生による国内学会・研究会での口頭発表とポスター発表です。</span>
+      </p>
+      <h3 class="student-year">2026<span lang-ja>年</span></h3>
+      <ol class="ref-list">
+        <li>
+          <strong><span lang-en>Masataka Kobayashi</span><span lang-ja>小林正尚</span></strong> · <time datetime="2026-12-11"><span lang-en>Dec 11</span><span lang-ja>12月11日</span></time>
+          <a class="student-title" href="https://ken.ieice.org/ken/paper/20261211Y2aI/" target="_blank" rel="noopener"><span lang-en>LDPC Codeword Bit Placement Design for LED Visible Light Communication under Occlusion</span><span lang-ja>遮蔽環境下のLED可視光通信におけるLDPC符号語ビット配置設計</span></a>
+          <span class="student-venue"><span lang-en>IEICE WBS Technical Meeting</span><span lang-ja>電子情報通信学会 ワイドバンドシステム研究会</span> · WBS2026-59</span>
+          <a class="badge badge-award" href="https://www.ieice.org/~wbs/award.html" target="_blank" rel="noopener"><span lang-en>WBS Young Researcher Encouragement Award (Oral Session)</span><span lang-ja>WBSオーラルセッション若手奨励賞</span></a>
+        </li>
+        <li>
+          <strong><span lang-en>Eisuke Abe</span><span lang-ja>阿邊瑛佑</span></strong> · <time datetime="2026-12-11"><span lang-en>Dec 11</span><span lang-ja>12月11日</span></time>
+          <a class="student-title" href="https://ken.ieice.org/ken/paper/20261211r2aI/" target="_blank" rel="noopener"><span lang-en>Modeling Human Response Distributions for Pedestrian Crossing Intent — Comparing Majority and Distribution Supervision with the Same Tree Model</span><span lang-ja>歩行者横断意図に対する人間の回答分布のモデル化 ～ 同一の木モデルを用いた多数決教師と分布教師の比較 ～</span></a>
+          <span class="student-venue"><span lang-en>IEICE WBS Technical Meeting</span><span lang-ja>電子情報通信学会 ワイドバンドシステム研究会</span> · WBS2026-58</span>
+        </li>
+        <li>
+          <strong><span lang-en>Masataka Kobayashi</span><span lang-ja>小林正尚</span></strong> · <time datetime="2026-09-24"><span lang-en>Sep 24</span><span lang-ja>9月24日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000153894&amp;expandable=1&amp;ConfCd=2026S&amp;session_num=A-9&amp;lecture_number=A-9-04&amp;year=2026&amp;conf_type=S" target="_blank" rel="noopener"><span lang-en>Codeword placement for LED visible light communication under dynamic occlusion</span><span lang-ja>動的遮蔽に対するLED可視光通信の符号語配置設計</span></a>
+          <span class="student-venue"><span lang-en>IEICE Society Conference</span><span lang-ja>電子情報通信学会 ソサイエティ大会</span> · A-9-04</span>
+        </li>
+        <li>
+          <strong><span lang-en>Qiming Lu</span><span lang-ja>陸啓明</span></strong> · <time datetime="2026-03-17"><span lang-en>Mar 17</span><span lang-ja>3月17日</span></time>
+          <a class="student-title" href="https://ken.ieice.org/ken/paper/20260317Uct4/" target="_blank" rel="noopener"><span lang-en>Layered Construction of Message-Level Unequal Error Protection Codes</span><span lang-ja>メッセージレベル不等誤り訂正符号の逐層構成法</span></a>
+          <span class="student-venue"><span lang-en>IEICE Information Theory Technical Meeting</span><span lang-ja>電子情報通信学会 情報理論研究会</span> · IT2025-130</span>
+        </li>
+        <li>
+          <strong><span lang-en>Qiming Lu</span><span lang-ja>陸啓明</span></strong> · <time datetime="2026-03-10"><span lang-en>Mar 10</span><span lang-ja>3月10日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000150992&amp;expandable=0&amp;ConfCd=2026G&amp;session_num=A-2&amp;lecture_number=A-2-02&amp;year=2026&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>Constructing message-wise unequal error protection codes based on the importance of intent</span><span lang-ja>意図重要度に基づくメッセージレベル不等誤り訂正符号の構成法</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-2-02</span>
+        </li>
+        <li>
+          <strong><span lang-en>Moyu Fujisawa</span><span lang-ja>藤澤萌夢</span></strong> · <time datetime="2026-03-10"><span lang-en>Mar 10</span><span lang-ja>3月10日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000151308&amp;expandable=0&amp;ConfCd=2026G&amp;session_num=A-9&amp;lecture_number=A-9-02&amp;year=2026&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>Superposition coding of critical and detailed data for image sensor communication with a propeller LED transmitter</span><span lang-ja>プロペラ型LED送信機を用いたイメージセンサ通信のための重要データと詳細データの重畳符号化</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-9-02</span>
+        </li>
+        <li>
+          <strong><span lang-en>Masataka Kobayashi</span><span lang-ja>小林正尚</span></strong> · <time datetime="2026-03-10"><span lang-en>Mar 10</span><span lang-ja>3月10日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000151309&amp;expandable=0&amp;ConfCd=2026G&amp;session_num=A-9&amp;lecture_number=A-9-03&amp;year=2026&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>Joint design of time-series learning and error correction for indoor visible light communication under occlusion</span><span lang-ja>室内可視光通信における遮蔽耐性向上に向けた時系列学習と誤り訂正符号の統合設計</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-9-03</span>
+        </li>
+        <li>
+          <strong><span lang-en>Haoran Yang</span><span lang-ja>楊皓冉</span></strong> · <time datetime="2026-03-09"><span lang-en>Mar 9</span><span lang-ja>3月9日</span></time>
+          <a class="student-title" href="https://www.ieice.org/jpn_r/activities/taikai/general/2026/en/assets/pdf/GNW202603programs.pdf#page=1" target="_blank" rel="noopener"><span lang="en">Design and Evaluation of Low-Latency V2X Visible Light Communications Based on Semantic Information Processing</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference · GlobalNet Workshop</span><span lang-ja>電子情報通信学会 総合大会・GlobalNet Workshop</span> · GNW-11</span>
+        </li>
+      </ol>
+      <h3 class="student-year">2025<span lang-ja>年</span></h3>
+      <ol class="ref-list">
+        <li>
+          <strong><span lang-en>Shin Asaoka</span><span lang-ja>浅岡新</span></strong> · <time datetime="2025-10-08"><span lang-en>Oct 8</span><span lang-ja>10月8日</span></time>
+          <a class="student-title" href="https://ken.ieice.org/ken/paper/202510087cNk/" target="_blank" rel="noopener"><span lang="en">BER Performance Analysis for Image Sensor Communication using a Propeller LED Transmitter</span></a>
+          <span class="student-venue"><span lang-en>IEICE WBS Technical Meeting</span><span lang-ja>電子情報通信学会 ワイドバンドシステム研究会</span> · WBS2025-21</span>
+          <a class="badge badge-award" href="https://www.nagoya-u.ac.jp/info/upload_images/award202512.pdf#page=1" target="_blank" rel="noopener"><span lang-en>WBS Young Researcher Encouragement Award (Oral Session)</span><span lang-ja>WBSオーラルセッション若手奨励賞</span></a>
+        </li>
+        <li>
+          <strong><span lang-en>Tianhao Shi</span><span lang-ja>石天昊</span></strong> · <time datetime="2025-10-08"><span lang-en>Oct 8</span><span lang-ja>10月8日</span></time>
+          <a class="student-title" href="https://ken.ieice.org/ken/paper/202510089cN6/" target="_blank" rel="noopener"><span lang="en">Robust Pilot-Aided Recognition of Overlapping LED Spots in High-Density VLC Systems</span></a>
+          <span class="student-venue"><span lang-en>IEICE WBS Technical Meeting</span><span lang-ja>電子情報通信学会 ワイドバンドシステム研究会</span> · WBS2025-20</span>
+        </li>
+        <li>
+          <strong><span lang-en>Masataka Kobayashi</span><span lang-ja>小林正尚</span></strong> · <time datetime="2025-03-28"><span lang-en>Mar 28</span><span lang-ja>3月28日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000150307&amp;expandable=0&amp;ConfCd=2025G&amp;session_num=A-9&amp;lecture_number=A-9-03&amp;year=2025&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>Distance estimation using an LED light bar and an event camera in a stationary outdoor setting</span><span lang-ja>屋外静止環境におけるLEDバーライトとイベントカメラを用いた距離推定</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-9-03</span>
+        </li>
+        <li>
+          <strong><span lang-en>Eisuke Abe</span><span lang-ja>阿邊瑛佑</span></strong> · <time datetime="2025-03-28"><span lang-en>Mar 28</span><span lang-ja>3月28日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000150313&amp;expandable=0&amp;ConfCd=2025G&amp;session_num=A-9&amp;lecture_number=A-9-09&amp;year=2025&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>A coding method for short-range light-trail image sensor communication</span><span lang-ja>短距離の光跡型イメージセンサ通信のための符号化手法</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-9-09</span>
+        </li>
+        <li>
+          <strong><span lang-en>Tianhao Shi</span><span lang-ja>石天昊</span></strong> · <time datetime="2025-03-28"><span lang-en>Mar 28</span><span lang-ja>3月28日</span></time>
+          <a class="student-title" href="https://www.ieice.org/publications/conferences/summary.php?id=CONF0000150315&amp;expandable=0&amp;ConfCd=2025G&amp;session_num=A-9&amp;lecture_number=A-9-11&amp;year=2025&amp;conf_type=G" target="_blank" rel="noopener"><span lang-en>Detecting circles of confusion in image sensor communication with high-density LED arrays</span><span lang-ja>高密度 LEDアレイのイメージセンサ通信におけるボケ円検出方法</span></a>
+          <span class="student-venue"><span lang-en>IEICE General Conference</span><span lang-ja>電子情報通信学会 総合大会</span> · A-9-11</span>
+        </li>
+        <li>
+          <strong><span lang-en>Masataka Kobayashi</span><span lang-ja>小林正尚</span></strong> · <time datetime="2025-02-28"><span lang-en>Feb 28</span><span lang-ja>2月28日</span></time>
+          <a class="student-title" href="https://okadalab.org/dbase/detail.php?idnum=2909" target="_blank" rel="noopener"><span lang-en>Roadside-to-vehicle distance estimation with an event camera and an LED light bar in outdoor driving tests</span><span lang-ja>イベントカメラとLEDバーライトを用いた屋外走行環境下における路車間距離推定</span></a>
+          <span class="student-venue"><span lang-en>IEICE Tokai Section · Undergraduate Research Presentations</span><span lang-ja>電子情報通信学会 東海支部 卒業研究発表会</span> · B-24</span>
+        </li>
+        <li>
+          <strong><span lang-en>Eisuke Abe</span><span lang-ja>阿邊瑛佑</span></strong> · <time datetime="2025-02-28"><span lang-en>Feb 28</span><span lang-ja>2月28日</span></time>
+          <a class="student-title" href="https://okadalab.org/dbase/detail.php?idnum=2902" target="_blank" rel="noopener"><span lang-en>A coding method for short-range light-trail image sensor communication</span><span lang-ja>短距離の光跡型イメージセンサ通信のための符号化手法</span></a>
+          <span class="student-venue"><span lang-en>IEICE Tokai Section · Undergraduate Research Presentations</span><span lang-ja>電子情報通信学会 東海支部 卒業研究発表会</span> · C-19</span>
+        </li>
+      </ol>
+      <h3 class="student-year">2024<span lang-ja>年</span></h3>
+      <ol class="ref-list">
+        <li>
+          <strong><span lang-en>Shin Asaoka</span><span lang-ja>浅岡新</span></strong> · <time datetime="2024-12-11"><span lang-en>Dec 11</span><span lang-ja>12月11日</span></time>
+          <a class="student-title" href="https://www.ieice.org/ess/sita/SITA2024/program/index.html" target="_blank" rel="noopener"><span lang-en>Rate-Compatible Polar Codes for LED-Propeller Based Image Sensor Communication</span><span lang-ja>プロペラ型LED送信機を用いたイメージセンサ通信のためのRate-Compatible Polar符号</span></a>
+          <span class="student-venue"><span lang-en>47th Symposium on Information Theory and its Applications</span><span lang-ja>第47回 情報理論とその応用シンポジウム</span> · 2.3.4</span>
+        </li>
+      </ol>
+    </details>
+
     <p class="more-link">
       <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
       <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>arXiv author page →</span><span lang-ja>arXiv 著者ページ →</span></a>
@@ -970,6 +1081,15 @@
 <script>
   // Language toggle
   function toggleLang() {
+    // Keep the current presentation in view as translated content above it reflows.
+    const navBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
+    const studentList = document.querySelector('#student-presentations[open]');
+    const anchor = studentList && [...studentList.querySelectorAll('summary, p, h3, li')].find(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > navBottom && rect.top < innerHeight;
+    });
+    const anchorTop = anchor?.getBoundingClientRect().top;
+
     const body = document.body;
     if (body.classList.contains('lang-en')) {
       body.classList.replace('lang-en', 'lang-ja');
@@ -988,6 +1108,12 @@
       else target.searchParams.delete('lang');
       a.href = target.href;
     });
+    if (anchor) {
+      requestAnimationFrame(() => {
+        const top = anchor.getBoundingClientRect().top + window.scrollY - anchorTop;
+        window.scrollTo({ top, behavior: 'instant' });
+      });
+    }
   }
 
   if (new URLSearchParams(location.search).get('lang') === 'ja') toggleLang();
@@ -1001,8 +1127,17 @@
 
   // Count the entries directly so new papers never require a second edit.
   document.querySelectorAll('.pub-list').forEach(list => {
-    list.querySelector('.pub-count').textContent = list.querySelector('ol').children.length;
+    list.querySelector('.pub-count').textContent = list.querySelectorAll('.ref-list > li').length;
   });
+
+  // Open the student list when following a direct link to it.
+  function showStudentPresentations() {
+    if (location.hash === '#student-presentations') {
+      document.getElementById('student-presentations').open = true;
+    }
+  }
+  showStudentPresentations();
+  addEventListener('hashchange', showStudentPresentations);
 
   // Mark the section in view in the top bar.
   (function () {
