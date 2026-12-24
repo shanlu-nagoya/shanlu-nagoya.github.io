@@ -25,7 +25,7 @@ header { background: var(--hero); color: var(--hero-ink); }
 .kicker::before { content: ""; width: 1.7rem; height: 2px; background: #fb6857; }
 h1 { color: inherit; font-size: clamp(2.1rem,3.85vw,3.45rem); line-height: 1.1; letter-spacing: -.025em; margin: 1.1rem 0; text-wrap: balance; }
 :lang(ja) h1 { font-size: clamp(1.95rem,3.2vw,3rem); line-height: 1.4; letter-spacing: .01em; }
-.question { font-size: clamp(1.05rem,1.55vw,1.21rem); line-height: 1.6; color: #dde8ed; max-width: 33em; }
+.question { text-wrap: balance; font-size: clamp(1.05rem,1.55vw,1.21rem); line-height: 1.6; color: #dde8ed; max-width: 33em; }
 .actions { flex-wrap: wrap; gap: .65rem 1.25rem; margin-top: 1.6rem; }
 .actions a { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-size: .92rem; font-weight: 600; }
 header .actions a, .join .actions a { color: #d1ecf8; }
@@ -78,7 +78,8 @@ h3 { font-size: 1.27rem; line-height: 1.33; }
 .related:hover, .related:focus-visible { border-color: var(--slate); box-shadow: var(--shadow); transform: translateY(-2px); }
 .flow { list-style: none; padding: 0; text-align: center; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 1rem; }
 .flow li { position: relative; grid-column: 1/-1; padding: .85rem 1rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--card); }
-.flow strong { font-size: 1rem; color: var(--slate-deep); }
+.flow p, .flow strong, .art figcaption, .record cite { text-wrap: balance; }
+.flow strong { display: block; font-size: 1rem; color: var(--slate-deep); }
 .flow p { margin: .25rem auto 0; max-width: 37rem; }
 .flow li:not(:first-child)::before { content: "↓"; position: absolute; top: -2.06rem; left: 50%; transform: translateX(-50%); line-height: 2rem; font-size: 1.3rem; color: var(--slate); }
 .flow li:last-child { background: var(--bg2); border-color: transparent; }
@@ -89,7 +90,7 @@ h3 { font-size: 1.27rem; line-height: 1.33; }
 .group h3 { color: var(--slate-deep); font-family: var(--sans); font-size: 1rem; padding-bottom: .7rem; border-bottom: 2px solid var(--rule); }
 .group:target h3 { border-color: var(--slate); }
 .group ul { list-style: none; padding: 0; }
-.record { border-bottom: 1px solid var(--rule); padding: 1.15rem 0; }
+.record { text-wrap: pretty; border-bottom: 1px solid var(--rule); padding: 1.15rem 0; }
 .record cite { display: block; font-size: 1.02rem; line-height: 1.5; font-style: normal; font-weight: 600; margin-bottom: .4rem; }
 .record cite a { color: var(--ink); text-decoration: none; }
 .record cite a:hover { color: var(--slate); text-decoration: underline; }
@@ -136,6 +137,8 @@ dt { font-weight: 600; font-size: .92rem; color: var(--slate-deep); }
   .flow p { font-size: .88rem; line-height: 1.6; }
   .eras div { grid-template-columns: auto; gap: .25rem; }
   .actions { gap: .45rem .9rem; }
+  .meta a { display: inline-flex; align-items: center; min-height: 40px; }
+  .meta { margin-top: .2rem; row-gap: 0; }
   .actions a { font-size: .87rem; }
   .actions a.primary { padding-inline: .75rem; }
 }
@@ -147,4 +150,9 @@ dt { font-weight: 600; font-size: .92rem; color: var(--slate-deep); }
 
 .eras summary { cursor: pointer; color: var(--slate); padding: .75rem 0; font-weight: 600; }
 .eras summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 23rem) {
+  .intro .actions { flex-direction: column; align-items: stretch; gap: .2rem; }
+  .intro .actions a { justify-content: center; }
+  .fork li:nth-child(3) strong, .fork li:nth-child(4) strong { font-size: .94rem; }
+}
 @media (scripting: none) { .logo-mark path { animation: none; } }
