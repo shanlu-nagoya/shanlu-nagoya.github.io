@@ -216,32 +216,19 @@
     .note { font-size: .86rem; color: var(--muted); margin-top: .9rem; }
 
     /* ── news ── */
+    main > #news { padding-block: 2rem; }
     .news-list { list-style: none; }
     .news-item {
-      display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem;
-      padding: .8rem 0; border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .85rem;
+      padding: .6rem 0; border-bottom: 1px solid var(--rule);
     }
     .news-list > .news-item:first-child { padding-top: .1rem; }
-    .news-date { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; padding-top: .12rem; }
-    .news-text { font-size: .98rem; line-height: 1.6; }
-    .news-tag {
-      display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.5;
-      padding: 0 .45rem; border-radius: 3px; margin-right: .5rem; vertical-align: .08em;
-      background: var(--bg2); color: var(--slate-deep);
-    }
-    .tag-grant { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
-    .tag-award { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-    .news-more { margin-top: .2rem; }
-    .news-more > summary {
-      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem;
-      margin-top: .9rem; font-size: .92rem; font-weight: 600; color: var(--slate);
-    }
-    .news-more > summary::-webkit-details-marker { display: none; }
-    .news-more > summary::before { content: "+"; font-size: 1.05rem; line-height: 1; }
-    .news-more[open] > summary::before { content: "−"; }
-    .news-more[open] > summary { margin-bottom: .2rem; }
+    .pub-list .news-item:last-child { border-bottom: 0; padding-bottom: 1rem; }
+    .news-date { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .news-text { font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .news-text strong { font-weight: 600; }
     @media (max-width: 560px) {
-      .news-item { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+      .news-item { grid-template-columns: minmax(0, 1fr); gap: .08rem; }
     }
 
     /* ── profile ── */
@@ -302,6 +289,8 @@
     .pub-en { display: block; font-size: .85rem; color: var(--muted); }
     .pub-links { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin-left: .35rem; vertical-align: .05em; }
     .rep-card .pub-links { margin-left: 0; }
+    .rep-card .pub-links a { display: inline-flex; align-items: center; gap: .25rem; min-height: 1.7rem; padding-inline: .5rem; }
+    @media (pointer: coarse) { .rep-card .pub-links a { min-height: 2.25rem; } }
     .pub-links a, .ref-list li .pub-links a {
       font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .42rem;
       color: var(--slate); text-decoration: none; border: 1px solid var(--rule); border-radius: 3px;
@@ -326,7 +315,18 @@
     }
     .svc-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
     .service-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
-    .sec-body > .pub-category-label + .service-list { margin-top: -.1rem; }
+    .service-list li:last-child, .talk-item:last-child { border-bottom: 0; }
+    .pub-list > .note { margin: .2rem 0 1rem; }
+
+    /* Compact lists below Publications */
+    main > .compact-section { padding: 1.75rem 0; }
+    main > .compact-section + section { padding-top: .75rem; border-top: 0; }
+    .compact-section > h2 { margin-top: .7rem; }
+    .compact-section .pub-list:first-child { border-top: 1px solid var(--rule); }
+    .compact-section .more-link { margin-top: .8rem; }
+    @media (max-width: 900px) {
+      .compact-section > h2 { margin: 0 0 .75rem; }
+    }
     .talk-meta { font-size: .86rem; color: var(--muted); margin-top: .15rem; }
     .talk-item { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
     .talk-title { font-weight: 600; font-size: .98rem; }
@@ -336,7 +336,12 @@
 
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-    .contact-tile:first-child { grid-column: 1 / -1; }
+    .contact-primary { grid-column: 1 / -1; display: flex; align-items: center; gap: .8rem; }
+    .contact-primary .contact-tile { flex: 1; min-width: 0; }
+    .contact-join { justify-content: center; min-height: 44px; }
+    @media (max-width: 560px) {
+      .contact-primary { flex-direction: column; align-items: stretch; }
+    }
     @media (max-width: 640px) { .rep-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
     .contact-tile {
       display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
@@ -506,57 +511,93 @@
   <section id="news">
     <h2><span lang-en>News</span><span lang-ja>最新情報</span></h2>
     <div class="sec-body">
-    <ul class="news-list">
-      <li class="news-item">
-        <span class="news-date">2026.12</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>IEEE GLOBECOM 2026 Workshops</em>: error-characteristic analysis and context-aware demodulation for event-camera-based VLC.</span><span lang-ja><em>IEEE GLOBECOM 2026 Workshops</em>に論文が採択されました。イベントカメラを用いた可視光通信の誤り特性解析と、文脈を考慮した復調。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.11</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>APCC 2026</em>: a semantic extraction framework for goal-oriented V2X communication that supports safe intersection passage.</span><span lang-ja><em>APCC 2026</em>に論文が採択されました。安全な交差点通過を支援する目的指向型V2X通信のためのセマンティック抽出フレームワーク。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.06</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers accepted at <em>IEEE VTC2026-Spring</em>: real-world latency analysis of vehicular VLC with multiple LEDs and event camera, and iterative detection-decoding receiver design for LDPC-coded VLC.</span><span lang-ja><em>IEEE VTC2026-Spring</em>に2件の論文が採択されました。複数LED送信機とイベントカメラを用いた車両用可視光通信の実環境遅延解析，LDPC符号化可視光通信向け反復検出復号受信機の設計。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.05</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>IEEE ICC 2026</em>: feasibility study of VLC-based collective perception for vehicular communication.</span><span lang-ja><em>IEEE ICC 2026</em>に論文が採択されました。車両通信における可視光通信ベースの協調認識の実現可能性検討。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.05</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Our paper on ISI modeling and BER performance analysis for rotating light-trail image sensor communication has been published in <em>IEEE Communications Letters</em>.</span><span lang-ja><em>IEEE Communications Letters</em>に論文が掲載されました：ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication。本論文では、回転型可視光通信システムを対象として、通信路モデル化およびBER性能解析を行っています。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.04</span>
-        <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
-      </li>
-    </ul>
-    <details class="news-more">
-      <summary><span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span></summary>
       <ul class="news-list">
         <li class="news-item">
-          <span class="news-date">2026.03</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>IEICE Trans. Fundamentals</em>: "End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel."</span><span lang-ja>IEICE Trans. Fundamentalsに論文掲載：「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」</span></span>
+          <time class="news-date" datetime="2026-12">2026.12</time>
+          <span class="news-text">
+            <span lang-en><strong>IEEE GLOBECOM 2026 Workshops</strong> accepted our paper on demodulation for event-camera VLC.</span>
+            <span lang-ja><strong>IEEE GLOBECOM 2026 Workshops</strong> にイベントカメラを用いた可視光通信の復調に関する論文が採択されました。</span>
+          </span>
         </li>
         <li class="news-item">
-          <span class="news-date">2026.02</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>電子情報通信学会論文誌</em>: V2X and visible light communication platform for autonomous driving.</span><span lang-ja>電子情報通信学会論文誌に論文掲載：自動運転に向けたV2X・可視光通信連携の展望。</span></span>
+          <time class="news-date" datetime="2026-11">2026.11</time>
+          <span class="news-text">
+            <span lang-en><strong>APCC 2026</strong> accepted our paper on semantic V2X communication for safer intersection crossings.</span>
+            <span lang-ja><strong>APCC 2026</strong> に交差点の安全な通行を支援するV2X通信の論文が採択されました。</span>
+          </span>
         </li>
         <li class="news-item">
-          <span class="news-date">2025.10</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE VTC2025-Fall</em>: deep learning-aided polar coded modulation and eBCH-polar codes decoding.</span><span lang-ja>IEEE VTC2025-Fallにて2件の論文を発表。深層学習支援極性符号変調，eBCH-polar符号復号。</span></span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">2025.06</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE Intelligent Vehicles Symposium (IV 2025)</em>: vehicular VLC with event cameras and distance estimation.</span><span lang-ja>IEEE Intelligent Vehicles Symposium 2025にて2件の論文を発表。イベントカメラを用いた車両用可視光通信と距離推定。</span></span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">2025.04</span>
-          <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>JSPS Grant-in-Aid (C) awarded: "Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum" (2025–2029).</span><span lang-ja>科研費 基盤研究(C) 採択：「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」（2025–2029年）。</span></span>
+          <time class="news-date" datetime="2026-06">2026.06</time>
+          <span class="news-text">
+            <span lang-en><strong>IEEE VTC2026-Spring</strong> accepted two papers on vehicular VLC latency and LDPC receiver design.</span>
+            <span lang-ja><strong>IEEE VTC2026-Spring</strong> に車両用VLCの遅延解析とLDPC受信機設計に関する論文2件が採択されました。</span>
+          </span>
         </li>
       </ul>
-    </details>
+      <details class="pub-list">
+        <summary>
+          <span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ul class="news-list">
+          <li class="news-item">
+            <time class="news-date" datetime="2026-05">2026.05</time>
+            <span class="news-text">
+              <span lang-en><strong>IEEE ICC 2026</strong> accepted our paper on the feasibility of collective perception via visible light communication.</span>
+              <span lang-ja><strong>IEEE ICC 2026</strong> に、可視光通信を用いた車両間の協調認識に関する論文が採択されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-05">2026.05</time>
+            <span class="news-text">
+              <span lang-en><strong>IEEE Communications Letters</strong> published our paper on ISI modeling and BER analysis for rotating light-trail image sensor communication.</span>
+              <span lang-ja><strong>IEEE Communications Letters</strong> に、回転LEDの光跡を利用したイメージセンサ通信の符号間干渉モデルとBER解析に関する論文が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-04">2026.04</time>
+            <span class="news-text">
+              <span lang-en>Selected as a <strong>Toyota Riken Scholar</strong> for 2026 to study how perceptions of safety can inform V2X design.</span>
+              <span lang-ja><strong>2026年度豊田理研スカラー</strong>に採択されました。人の安全知覚を取り入れた次世代V2X通信を研究します。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-03">2026.03</time>
+            <span class="news-text">
+              <span lang-en><strong>IEICE Trans. Fundamentals</strong> published “End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel.”</span>
+              <span lang-ja><strong>IEICE Trans. Fundamentals</strong> に「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-02">2026.02</time>
+            <span class="news-text">
+              <span lang-en><strong>電子情報通信学会論文誌</strong> published our paper on integrating V2X and visible light communication for autonomous driving.</span>
+              <span lang-ja><strong>電子情報通信学会論文誌</strong>に、自動運転に向けたV2Xと可視光通信の連携に関する論文が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-10">2025.10</time>
+            <span class="news-text">
+              <span lang-en>Two papers on deep learning for polar coded modulation and eBCH-polar decoding were presented at <strong>IEEE VTC2025-Fall</strong>.</span>
+              <span lang-ja><strong>IEEE VTC2025-Fall</strong> で、深層学習を用いたポーラ符号化変調とeBCH-polar符号の復号に関する論文2件を発表しました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-06">2025.06</time>
+            <span class="news-text">
+              <span lang-en>Two papers on vehicular VLC and distance estimation with event cameras were presented at the <strong>IEEE Intelligent Vehicles Symposium (IV 2025)</strong>.</span>
+              <span lang-ja><strong>IEEE Intelligent Vehicles Symposium 2025</strong> で、イベントカメラを用いた車両用可視光通信と距離推定に関する論文2件を発表しました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-04">2025.04</time>
+            <span class="news-text">
+              <span lang-en>Received a <strong>JSPS Grant-in-Aid (C)</strong> for “Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum” (2025–2029).</span>
+              <span lang-ja><strong>科研費 基盤研究(C)</strong> に「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」が採択されました（2025–2029年）。</span>
+            </span>
+          </li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -635,7 +676,10 @@
           <span lang-en>Error-correcting multiary signature codes that let many users share one adder channel and still be uniquely identified under noise.</span>
           <span lang-ja>雑音のある加算型多元接続通信路で多数ユーザを一意に識別できる誤り訂正多元シグネチャ符号の構成。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">IEEE</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">IEEE</a>
+          <a href="assets/bibtex/lu-2015-signature-codes.bib" download aria-label="BibTeX (Lu et al., 2015)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">ISITA 2022 · <span class="award-mark">Young Researcher Best Paper Award</span></div>
@@ -644,7 +688,10 @@
           <span lang-en>Raises the probability that messages survive tree decoding in coded compressed sensing, the backbone scheme for massive unsourced random access. Extended at ISIT 2024.</span>
           <span lang-ja>大規模アンソースドランダムアクセスの代表的方式である符号化圧縮センシングにおいて、メッセージの生存確率を改善。ISIT 2024 で拡張。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">IEEE</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">IEEE</a>
+          <a href="assets/bibtex/lu-2022-survival-probability.bib" download aria-label="BibTeX (Lu and Kamabe, 2022)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">IEEE Trans. Cognitive Commun. Netw. · 2024</div>
@@ -653,7 +700,11 @@
           <span lang-en>Stacked LSTM models predict which bits to flip and when to stop, reducing the average number of decoding attempts.</span>
           <span lang-ja>多層LSTMで誤りビットの位置を予測し、反転を続けるかどうかを判断することで、復号の平均試行回数を削減。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/10288478/" target="_blank">IEEE</a><a href="https://arxiv.org/abs/2605.23124" target="_blank">arXiv</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/10288478/" target="_blank">IEEE</a>
+          <a href="https://arxiv.org/abs/2605.23124" target="_blank">arXiv</a>
+          <a href="assets/bibtex/liang-2024-polar-codes.bib" download aria-label="BibTeX (Liang et al., 2024)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">IEEE Commun. Letters · 2026</div>
@@ -662,7 +713,11 @@
           <span lang-en>A channel model and BER analysis for image sensor communication with a rotating LED transmitter, where light trails cause inter-symbol interference.</span>
           <span lang-ja>回転LED送信機による光跡が符号間干渉を生むイメージセンサ通信の通信路モデルとBER解析。</span>
         </div>
-        <div class="pub-links"><a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">DOI</a><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></div>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">DOI</a>
+          <a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a>
+          <a href="assets/bibtex/asaoka-2026-light-trail.bib" download aria-label="BibTeX (Asaoka et al., 2026)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
 
@@ -685,7 +740,7 @@
         <span class="pub-count"></span>
       </summary>
     <ol class="ref-list">
-      <li>S. Asaoka, <strong>S. Lu</strong>, T. Yamazato, and Z. Tang, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
+      <li>S. Asaoka, <strong>S. Lu</strong>, Z. Tang, and T. Yamazato, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, vol. 30, pp. 1984–1988, May 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
       <li>R. Kondo, T. Shimizu, S. Shiba, K. Nakano, R. Soga, A. Sawada, <strong>S. Lu</strong>, and T. Yamazato, "V2X Visible Light Communication Using an LED Bar and a Rolling Shutter Image Sensor: A Demodulation Method with Complementary Use of Raw and Processed Images for Long-Range and High-Speed Mobile Environments," <em>IEICE Commun. Express</em>, vol. 15, no. 4, pp. 109–113, Apr. 2026. <span class="pub-links"><a href="https://doi.org/10.23919/comex.2025XBL0168" target="_blank">DOI</a></span></li>
       <li>小林正尚, 清水司, 芝慎太朗, <strong>路姍</strong>, 山里敬也, "イベントベース視覚センサを用いた自動運転向け路車間距離推定の屋外実験," <em>電子情報通信学会論文誌 B</em>, vol. J109-B, no. 3, pp. 292–293, 2026.<span class="pub-en">[In Japanese] Outdoor experiments on road-to-vehicle distance estimation for autonomous driving using event-based vision sensors</span></li>
       <li>曽我亮太, 清水司, 芝慎太朗, 小堀訓成, <strong>路姍</strong>, 山里敬也, "イベントカメラと複数光源を用いた車両用可視光通信システムの車載環境性能評価," <em>電子情報通信学会論文誌 B</em>, 2026.<span class="pub-en">[In Japanese] In-vehicle performance evaluation of a vehicular visible light communication system using an event camera and multiple light sources</span></li>
@@ -705,7 +760,7 @@
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://www.jstage.jst.go.jp/article/transfun/E100.A/12/E100.A_2662/_article" target="_blank">Worst-case performance of ILIFC with inversion cells</a>," <em>IEICE Trans. Fundamentals</em>, vol. E100-A, no. 12, pp. 2662–2670, 2017.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1049/iet-com.2015.1031" target="_blank">Rate-compatible spatially coupled LDPC code ensembles based on repeat-accumulate extensions</a>," <em>IET Communications</em>, vol. 10, no. 17, pp. 2422–2426, Nov. 2016.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1109/LCOMM.2015.2497242" target="_blank">Spatially coupled repeater-combiner-convolutional codes</a>," <em>IEEE Commun. Letters</em>, vol. 20, no. 1, pp. 21–24, Jan. 2016.</li>
-      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature code for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, Nov. 2015.</li>
+      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature codes for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, Nov. 2015.</li>
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a>," <em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, Dec. 2013.</li>
       <li><strong>S. Lu</strong>, Y. Li, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transcom/E96.B/1/E96.B_73/_article" target="_blank">Two-user turbo decoding with simplified sum trellis in two-way relay</a>," <em>IEICE Trans. Communications</em>, vol. E96-B, no. 1, pp. 73–80, Jan. 2013.</li>
     </ol>
@@ -741,7 +796,7 @@
       <li>I. Novid, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://doi.org/10.1109/ISITDI62380.2024.10796049" target="_blank">Performance of CA-Polar Codes Serial Concatenated with RLL Code Using SCL-SGRAND on VLC</a>," in <em>Proc. ISITDI</em>, pp. 11–16, Jul. 2024.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank">Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access</a>," in <em>Proc. IEEE ISIT</em>, Athens, Greece, pp. 3195–3200, Jul. 2024.</li>
       <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank">BNNs- and TISTA-Based Signature Code Design for User Identification and Channel Estimation over Multiple-Access Channel with Rayleigh Fading</a>," in <em>Proc. IEEE ITW</em>, Saint-Malo, France, 2023.</li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
+      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, pp. 169–173, Oct. 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
       <li>H. Kamabe, T. Marumo, and <strong>S. Lu</strong>, "Balanced coding with Lehmer code," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/WSCE56210.2022.9916040" target="_blank">Loss Function Analysis for DNN Iterative Decoder on Rayleigh Fading Massive Random Access</a>," in <em>Proc. WSCE</em>, Sep. 2022. <span class="badge badge-award">Best Oral Presentation</span></li>
       <li>Y. Narita, <strong>S. Lu</strong>, and H. Kamabe, "Access Point Placement for Indoor Wireless LAN," in <em>Proc. WMSCI</em>, 2021.</li>
@@ -876,6 +931,7 @@
     </details>
 
     <p class="more-link">
+      <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener">Google Scholar →</a>
       <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
       <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>arXiv author page →</span><span lang-ja>arXiv 著者ページ →</span></a>
     </p>
@@ -883,12 +939,14 @@
   </section>
 
   <!-- GRANTS -->
-  <section id="projects">
+  <section class="compact-section" id="projects">
     <h2><span lang-en>Grants</span><span lang-ja>外部研究資金</span></h2>
     <div class="sec-body">
-    <p class="more-link" style="margin:0 0 1rem;">
-      <a href="https://nrid.nii.ac.jp/ja/nrid/1000030755385" target="_blank" rel="noopener"><span lang-en>Full KAKENHI record on NRID (NII Research ID) →</span><span lang-ja>NRID（国立情報学研究所）で科研費の全記録を見る →</span></a>
-    </p>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Research grants</span><span lang-ja>研究助成</span>
+        <span class="pub-count"></span>
+      </summary>
     <ol class="ref-list">
       <li>
         <span lang-en>"Design of Next-Generation V2X Communications Integrating Human Safety Perception and Trust," <a href="https://www.toyotariken.jp/research-grant/scholar/" target="_blank"><em>Toyota Physical &amp; Chemical Research Institute, Toyota Riken Scholar 2026</em></a>, Apr. 2026 – Mar. 2028. <strong>S. Lu</strong> (PI).</span>
@@ -903,10 +961,6 @@
         <span lang-ja>AIを活用した多光源IoT可視光通信システムの最適化と制御に関する研究，<em>電気通信普及財団 研究調査助成</em>，2025年4月 – 2026年3月．<strong>路 姍</strong>（研究代表者）．</span>
       </li>
       <li>
-        <span lang-en>"Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access," <em>Telecommunications Advancement Foundation, Overseas Travel Grant</em>, Jul. 2024. <strong>S. Lu</strong> (PI).</span>
-        <span lang-ja>Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access，<em>電気通信普及財団 海外渡航旅費援助</em>，2024年7月．<strong>路 姍</strong>（研究代表者）．</span>
-      </li>
-      <li>
         <span lang-en>"Performance Optimization of Large-Scale Random Access Communications via Deep Learning and Information Theory," <em>Institute of Mathematics for Industry, Kyushu University</em>, Apr. 2023 – Mar. 2024. <strong>S. Lu</strong> (PI).</span>
         <span lang-ja>大規模ランダムアクセス通信に対する深層学習と情報理論による性能最適化，<em>九州大学マス・フォア・インダストリ研究所</em>，2023年4月 – 2024年3月．<strong>路 姍</strong>（研究代表者）．</span>
       </li>
@@ -919,30 +973,50 @@
         <span lang-ja>強化学習を利用して大規模マシンタイプ通信におけるマルチユーザー検出に関する研究，<em>豊田理化研究所</em>，2021年4月 – 2022年3月．<strong>路 姍</strong>（研究代表者）．</span>
       </li>
       <li>
-        <span lang-en><em>Gifu University, Faculty of Engineering, Overseas Travel Grant for Young Researchers</em>, Jan. 2020. <strong>S. Lu</strong>.</span>
-        <span lang-ja><em>岐阜大学 工学部 若手海外渡航援助経費</em>，2020年1月．<strong>路 姍</strong>．</span>
-      </li>
-      <li>
         <span lang-en>"Research on Coding Methods for Large-Scale Sensor Networks," <em>JSPS Grant-in-Aid for Scientific Research (C)</em>, Apr. 2018 – Mar. 2021. <strong>S. Lu</strong> (PI), J. Cheng.</span>
         <span lang-ja>大規模センサネットワークのための符号化法の研究，<em>日本学術振興会 科学研究費助成事業 基盤研究(C)</em>，2018年4月 – 2021年3月．<strong>路 姍</strong>（研究代表者），程 俊．</span>
-      </li>
-      <li>
-        <span lang-en>"Construction of Error Correction Codes for Flash Memory," <em>Murata Science and Education Foundation, Overseas Dispatch Grant</em>, Aug. 2017 (UC Davis, USA). <strong>S. Lu</strong> (PI).</span>
-        <span lang-ja>フラッシュメモリための誤り訂正符号の構成，<em>村田学術振興財団 研究者 海外派遣助成</em>，2017年8月（アメリカ・UC Davis派遣）．<strong>路 姍</strong>（研究代表者）．</span>
       </li>
       <li>
         <span lang-en>"Analysis and Construction of Combinatorial Structures with Sparse Coupling Matrices," <em>JSPS Grant-in-Aid for Scientific Research (B)</em>, Apr. 2018 – Mar. 2023. <strong>S. Lu</strong> (Co-I).</span>
         <span lang-ja>スパースな結合行列を持つ組合せ的構造の分析と構成，<em>日本学術振興会 科学研究費助成事業 基盤研究(B)</em>，2018年4月 – 2023年3月．繆 いん，三嶋 美和子，盧 暁南，古賀 弘樹，<strong>路 姍</strong>（研究分担者），神保 雅一，澤 正憲，鎌部 浩．</span>
       </li>
     </ol>
+    </details>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Travel grants</span><span lang-ja>渡航助成</span>
+        <span class="pub-count"></span>
+      </summary>
+    <ol class="ref-list">
+      <li>
+        <span lang-en>"Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access," <em>Telecommunications Advancement Foundation, Overseas Travel Grant</em>, Jul. 2024. <strong>S. Lu</strong> (PI).</span>
+        <span lang-ja>Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access，<em>電気通信普及財団 海外渡航旅費援助</em>，2024年7月．<strong>路 姍</strong>（研究代表者）．</span>
+      </li>
+      <li>
+        <span lang-en><em>Gifu University, Faculty of Engineering, Overseas Travel Grant for Young Researchers</em>, Jan. 2020. <strong>S. Lu</strong>.</span>
+        <span lang-ja><em>岐阜大学 工学部 若手海外渡航援助経費</em>，2020年1月．<strong>路 姍</strong>．</span>
+      </li>
+      <li>
+        <span lang-en>"Construction of Error Correction Codes for Flash Memory," <em>Murata Science and Education Foundation, Overseas Dispatch Grant</em>, Aug. 2017 (UC Davis, USA). <strong>S. Lu</strong> (PI).</span>
+        <span lang-ja>フラッシュメモリための誤り訂正符号の構成，<em>村田学術振興財団 研究者 海外派遣助成</em>，2017年8月（アメリカ・UC Davis派遣）．<strong>路 姍</strong>（研究代表者）．</span>
+      </li>
+    </ol>
+    </details>
+    <p class="more-link">
+      <a href="https://nrid.nii.ac.jp/ja/nrid/1000030755385" target="_blank" rel="noopener"><span lang-en>KAKENHI records on NRID →</span><span lang-ja>科研費の全記録を見る（NRID） →</span></a>
+    </p>
     </div>
   </section>
 
   <!-- SERVICE -->
-  <section id="service">
+  <section class="compact-section" id="service">
     <h2><span lang-en>Service</span><span lang-ja>学会活動</span></h2>
     <div class="sec-body">
-    <div class="pub-category-label"><span lang-en>Current</span><span lang-ja>現在</span></div>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Current roles</span><span lang-ja>現在の活動</span>
+        <span class="pub-count"></span>
+      </summary>
     <ul class="service-list">
       <li><span class="svc-year">2026–</span>
         <span lang-en>Vice Chair, IEEE ComSoc Tokyo Joint Chapter (Secretary, 2024–2025)</span>
@@ -965,7 +1039,12 @@
         <span lang-ja>査読委員 — IEEE Transactions on Communications・IEICE Transactions・主要IEEE国際会議</span>
       </li>
     </ul>
-    <div class="pub-category-label"><span lang-en>Past</span><span lang-ja>過去</span></div>
+    </details>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Past roles</span><span lang-ja>過去の活動</span>
+        <span class="pub-count"></span>
+      </summary>
     <ul class="service-list">
       <li><span class="svc-year">2026</span>
         <span lang-en>Technical Program Committee Member, ISITA 2026</span>
@@ -988,13 +1067,19 @@
         <span lang-ja>SITA2016 実行委員；IEEE Kansai Section Technical Program Committee 幹事</span>
       </li>
     </ul>
+    </details>
     </div>
   </section>
 
   <!-- INVITED TALKS -->
-  <section id="talks">
+  <section class="compact-section" id="talks">
     <h2><span lang-en>Invited talks</span><span lang-ja>招待講演</span></h2>
     <div class="sec-body">
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Selected talks</span><span lang-ja>主な講演</span>
+        <span class="pub-count"></span>
+      </summary>
     <ul class="talk-list">
       <li class="talk-item">
         <div class="talk-title"><span lang-en>Large-Scale Random Access: From Information Theory to Deep Learning</span><span lang-ja>大規模ランダムアクセス：情報理論から深層学習へ</span></div>
@@ -1010,6 +1095,7 @@
       </li>
     </ul>
     <p class="note"><span lang-en>* This list may be incomplete. Please contact for full information.</span><span lang-ja>※ 記載が不完全な場合があります。詳細はお問い合わせください。</span></p>
+    </details>
     </div>
   </section>
 
@@ -1019,15 +1105,21 @@
     <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
     <div class="sec-body">
     <div class="contact-grid">
-        <a class="contact-tile" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-          </div>
-          <div>
-            <div class="contact-label">Email</div>
-            <div class="contact-value">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
-          </div>
-        </a>
+        <div class="contact-primary">
+          <a class="contact-tile" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
+            </div>
+          </a>
+          <a class="btn btn-primary contact-join" href="phd/">
+            <span lang-en>Join Us</span><span lang-ja>募集案内</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
         <a class="contact-tile" href="https://www.nuee.nagoya-u.ac.jp/communications/index.html" target="_blank">
           <div class="contact-icon">
             <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>
@@ -1081,10 +1173,14 @@
 <script>
   // Language toggle
   function toggleLang() {
-    // Keep the current presentation in view as translated content above it reflows.
+    // Keep the visible entry in view when translated content above it reflows.
     const navBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
-    const studentList = document.querySelector('#student-presentations[open]');
-    const anchor = studentList && [...studentList.querySelectorAll('summary, p, h3, li')].find(el => {
+    const entries = document.querySelectorAll(
+      '#news .sec-body > .news-list li, #news details[open] li, ' +
+      '#student-presentations[open] :is(summary, p, h3, li), .compact-section summary, ' +
+      '.compact-section details[open] li, #contact .contact-primary, #contact .contact-tile'
+    );
+    const anchor = [...entries].find(el => {
       const rect = el.getBoundingClientRect();
       return rect.bottom > navBottom && rect.top < innerHeight;
     });
@@ -1102,7 +1198,7 @@
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
     // Carry the selected language to the research and recruitment pages.
-    document.querySelectorAll('#research .project-item a, .nav-join').forEach(a => {
+    document.querySelectorAll('#research .project-item a, .nav-join, .contact-join').forEach(a => {
       const target = new URL(a.href);
       if (japanese) target.searchParams.set('lang', 'ja');
       else target.searchParams.delete('lang');
@@ -1125,9 +1221,9 @@
   followGroupLink();
   addEventListener('hashchange', followGroupLink);
 
-  // Count the entries directly so new papers never require a second edit.
+  // Count entries in each disclosure, including lists grouped by year.
   document.querySelectorAll('.pub-list').forEach(list => {
-    list.querySelector('.pub-count').textContent = list.querySelectorAll('.ref-list > li').length;
+    list.querySelector('.pub-count').textContent = list.querySelectorAll(':scope > :is(ol, ul) > li').length;
   });
 
   // Open the student list when following a direct link to it.
