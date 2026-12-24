@@ -576,26 +576,32 @@
   <section id="research">
     <h2><span lang-en>Research</span><span lang-ja>研究</span></h2>
     <div class="sec-body">
-    <p class="desc">
-      <span lang-en>I study how receivers recover messages when signals overlap. My work brings together information theory, code design, and experiments with cameras and LEDs.</span>
-      <span lang-ja>複数の信号が重なるとき、受信機はそれぞれのメッセージをどう読み取れるのか。この問いを、情報理論と符号設計、そしてカメラとLEDを用いた実験から研究しています。</span>
-    </p>
-    <div class="project-grid">
-      <div class="project-item">
-        <div>
-          <div class="project-name"><span lang-en>Visible light communication for vehicles</span><span lang-ja>車両向けの可視光通信</span></div>
-          <p><span lang-en>How can a camera read data from several LEDs at once? I study camera receivers, including event cameras, and measure how quickly they can recover data for vehicle communication.</span><span lang-ja>カメラは複数のLEDが同時に送るデータをどう読み取れるのか。イベントカメラを含むカメラ受信機を研究し、車両通信でデータを読み取るまでの遅延を実験で調べています。</span></p>
-          <a href="projects/physical-ai-communication/index.html"><span lang-en>Physical AI Communication project</span><span lang-ja>光通信とPhysical AIの研究</span></a>
+      <p class="desc">
+        <span lang-en>How can we ensure that critical information reaches its destination reliably and on time, even under severe physical and resource constraints? My research addresses this question through information-theoretic analysis, code design, physical channel modeling, and machine learning-assisted communication systems.</span>
+        <span lang-ja>厳しい物理的・資源的制約のもとで、重要な情報を必要なときに確実に届けるにはどうすればよいか。この問いに対して、情報理論的解析、符号設計、物理通信路のモデル化、機械学習を活用した通信システムの研究に取り組んでいます。</span>
+      </p>
+      <div class="project-grid">
+        <div class="project-item">
+          <div>
+            <h3 class="project-name" id="research-theory">01. <span lang-en>Information Theory and Coding for Reliable Communications</span><span lang-ja>高信頼通信のための情報理論と符号理論</span></h3>
+            <p>
+              <span lang-en>I investigate the fundamental limits of reliable communication under interference, short blocklengths, and limited resources. My research focuses on signature codes, multiple access, unsourced random access, and unequal error protection, with particular emphasis on protecting critical information.</span>
+              <span lang-ja>干渉や短い符号長、限られた通信資源のもとで、高信頼通信の理論的限界を探究しています。シグネチャ符号、多元接続、非個別ランダムアクセス（Unsourced Random Access）、不均一誤り保護を中心に、重要な情報を優先的に保護する符号設計に取り組んでいます。</span>
+            </p>
+            <a href="projects/signature-code/index.html" aria-describedby="research-theory"><span lang-en>Explore research</span><span lang-ja>研究の詳細を見る</span></a>
+          </div>
+        </div>
+        <div class="project-item">
+          <div>
+            <h3 class="project-name" id="research-optical">02. <span lang-en>Optical Wireless Communications and Physical AI</span><span lang-ja>光無線通信とフィジカルAI</span></h3>
+            <p>
+              <span lang-en>I develop physically grounded communication systems that integrate optical channel modeling, image sensors, event cameras, and machine learning. My research explores how vehicles and intelligent agents can exchange critical information reliably and with low latency in dynamic environments.</span>
+              <span lang-ja>光通信路のモデル化、イメージセンサ、イベントカメラ、機械学習を融合し、物理モデルに基づく通信システムを開発しています。動的な環境において、車両や知能エージェントが重要な情報を低遅延かつ高信頼に共有するための通信技術を研究しています。</span>
+            </p>
+            <a href="projects/physical-ai-communication/index.html" aria-describedby="research-optical"><span lang-en>Explore research</span><span lang-ja>研究の詳細を見る</span></a>
+          </div>
         </div>
       </div>
-      <div class="project-item">
-        <div>
-          <div class="project-name"><span lang-en>Coding for multiple access</span><span lang-ja>多元接続のための符号設計</span></div>
-          <p><span lang-en>When many devices transmit on the same channel, how many messages can a receiver distinguish? I design signature codes and study when overlapping transmissions can be decoded uniquely.</span><span lang-ja>多数の端末が同じ通信路で同時に送信するとき、受信機はいくつのメッセージを識別できるのか。シグネチャ符号を設計し、重なった信号から各メッセージを一意に復号できる条件を調べています。</span></p>
-          <a href="projects/signature-code/index.html"><span lang-en>Signature code theory project</span><span lang-ja>シグネチャ符号理論の研究</span></a>
-        </div>
-      </div>
-    </div>
     </div>
   </section>
 
