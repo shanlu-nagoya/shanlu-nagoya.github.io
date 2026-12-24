@@ -170,6 +170,12 @@
     .hero-role a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
     .hero-role a:hover { text-decoration-color: #fff; }
     .hero-thesis { max-width: 41rem; margin: 1.4rem 0 1.75rem; font-size: 1.04rem; line-height: 1.7; color: #d3dde3; }
+    .hero-join {
+      max-width: 100%; min-height: 44px; margin-bottom: 1rem;
+      justify-content: center; text-align: center; text-wrap: balance;
+      background: var(--hero-ink); color: var(--hero);
+    }
+    .hero-join:hover { background: #fff; color: #10191e; }
     .hero-links { display: flex; flex-wrap: wrap; gap: .5rem; }
     .btn {
       display: inline-flex; align-items: center; gap: .4rem;
@@ -193,6 +199,9 @@
       .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 9.5rem; }
       .hero-photo { order: -1; width: 124px; }
       .hero-photo img { box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    }
+    @media (max-width: 480px) {
+      .hero .hero-join { width: 100%; padding-inline: .75rem; }
     }
 
     /* ── sections: title on the left, content on the right ── */
@@ -497,6 +506,10 @@
         <span lang-en>I study how to reliably deliver critical information under physical and resource constraints. My research integrates information theory, coding theory, optical wireless communications, and machine learning, with applications in intelligent mobility and next-generation communication systems.</span>
         <span lang-ja>物理的・資源的制約のもとで、重要な情報をいかに確実に届けるかを研究しています。情報理論、符号理論、光無線通信、機械学習を融合し、知能化モビリティや次世代通信システムへの応用を目指しています。</span>
       </p>
+      <a class="btn hero-join" href="phd/">
+        <span lang-en>Ph.D. &amp; Postdoctoral Opportunities</span><span lang-ja>博士課程・ポスドク募集</span>
+        <span aria-hidden="true">→</span>
+      </a>
       <div class="hero-links">
         <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener" class="btn btn-outline">Google Scholar</a>
         <a href="https://orcid.org/0000-0002-9837-5606" target="_blank" rel="noopener" class="btn btn-outline">ORCID</a>
@@ -1210,7 +1223,7 @@
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
     // Carry the selected language to the research and recruitment pages.
-    document.querySelectorAll('#research .project-item a, .nav-join, .contact-join').forEach(a => {
+    document.querySelectorAll('#research .project-item a, .nav-join, .hero-join, .contact-join').forEach(a => {
       const target = new URL(a.href);
       if (japanese) target.searchParams.set('lang', 'ja');
       else target.searchParams.delete('lang');

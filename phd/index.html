@@ -117,7 +117,14 @@
     @media (max-width: 640px) {
       .opportunities { grid-template-columns: minmax(0, 1fr); }
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid .card:first-child { grid-column: 1 / -1; border-top: 3px solid var(--slate); }
+    .grid .card:first-child h3 { font-size: 1.24rem; }
+    .grid .card { display: flex; flex-direction: column; }
+    .topic-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: auto; }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .card { background: var(--bg2); border-radius: 6px; padding: 1.3rem 1.35rem 1.25rem; color: var(--muted); font-size: .93rem; line-height: 1.65; }
     .card h3 { color: var(--ink); font-size: 1.1rem; line-height: 1.3; margin-bottom: .55rem; }
     .card .more { display: inline-block; margin-top: .75rem; font-weight: 600; font-size: .9rem; text-decoration: none; }
@@ -145,7 +152,11 @@
     }
     .steps li:first-child::before { top: .15rem; }
     .steps strong { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: .2rem; }
-    .note { margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--bg2); border-left: 3px solid var(--slate); border-radius: 0 6px 6px 0; font-size: .95rem; }
+    .inquiry { padding: 1.2rem 1.35rem; background: var(--bg2); border-left: 3px solid var(--slate); border-radius: 0 6px 6px 0; }
+    .inquiry h3 { font-size: 1.22rem; line-height: 1.3; margin-bottom: .55rem; }
+    .inquiry p + p { margin-top: .8rem; }
+    .inquiry + h3.sub { margin-top: 1.8rem; }
+    .inquiry a, .steps a, .desc a { text-underline-offset: 3px; }
 
     /* password box and download */
     .lock-box { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.4rem 1.5rem; }
@@ -257,9 +268,9 @@
         <span lang-zh>招生、博士后招聘与科研合作</span>
       </h1>
       <p class="lead">
-        <span lang-en>I welcome students, postdoctoral researchers and collaborators interested in information theory, coding theory and optical wireless communication at Nagoya University.</span>
-        <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む学生・ポスドク研究員を募集しています。国内外の研究者からの共同研究のご相談も歓迎します。</span>
-        <span lang-zh>欢迎有志于研究信息论、编码理论和光无线通信的同学和博士后加入名古屋大学，也欢迎海内外研究者与我开展合作。</span>
+        <span lang-en>How can communication help a system complete a task on time? At Nagoya University, I welcome students, postdoctoral researchers and collaborators working on mission-level reliability, information theory, coding theory, optical wireless communications and Physical AI.</span>
+        <span lang-ja>限られた時間内にミッションを達成するために、通信はどのような役割を果たすのでしょうか。名古屋大学で、ミッションの信頼性、情報理論・符号理論、光無線通信、フィジカルAIに取り組む学生・ポスドク研究員を募集しています。共同研究のご相談も歓迎します。</span>
+        <span lang-zh>通信如何帮助系统在有限时间内完成任务？欢迎对任务可靠性、信息论、编码理论、光无线通信和物理人工智能（Physical AI）感兴趣的同学和博士后加入名古屋大学，也欢迎海内外研究者与我开展合作。</span>
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#opportunities"><span lang-en>Opportunities</span><span lang-ja>募集対象</span><span lang-zh>招生与合作对象</span></a>
@@ -276,15 +287,15 @@
       <div class="sec-body opportunities">
         <div class="card">
           <h3><span lang-en>Ph.D. applicants</span><span lang-ja>博士課程志望者</span><span lang-zh>博士申请者</span></h3>
-          <p lang-en>I welcome applicants with a strong foundation in communication theory, coding theory or signal processing. International applicants should review the <a href="#apply">application steps</a> and <a href="#scholarships">scholarships</a> and contact me at least one year before their intended start date.</p>
-          <p lang-ja>通信理論・符号理論・信号処理の基礎を有する方を募集しています。留学希望者は、<a href="#apply">応募の流れ</a>と<a href="#scholarships">奨学金</a>をご確認のうえ、入学希望時期の1年以上前にご連絡ください。</p>
-          <p lang-zh>欢迎具备通信理论、编码理论或信号处理基础的同学申请博士课程。国际申请者请先了解<a href="#apply">申请流程</a>和<a href="#scholarships">奖学金</a>，并至少在计划入学前一年与我联系。</p>
+          <p lang-en>Read the <a href="#who">applicant profile</a> or <a href="#apply">send an inquiry</a> while you explore possible topics. For <a href="#scholarships">scholarships</a>, a year’s lead time is helpful, but you are welcome to contact me later too.</p>
+          <p lang-ja><a href="#who">博士課程で求める人材</a>をご覧ください。研究テーマがまだ決まっていない方も<a href="#apply">ご相談ください</a>。<a href="#scholarships">奨学金</a>を希望する場合は入学の1年前が目安ですが、それ以降のご相談も歓迎します。</p>
+          <p lang-zh>欢迎查看<a href="#who">博士申请条件</a>。如果你计划申请<a href="#scholarships">奖学金</a>，建议尽可能提前一年联系。即使距离入学不足一年，或还没确定研究课题，也欢迎<a href="#apply">来信咨询</a>。</p>
         </div>
         <div class="card">
           <h3><span lang-en>Postdoctoral researchers</span><span lang-ja>ポスドク研究員</span><span lang-zh>博士后研究员</span></h3>
-          <p lang-en>I welcome postdoctoral researchers working in these fields. As your host at Nagoya University, I can help you prepare your <a href="#postdoc">fellowship application</a>.</p>
-          <p lang-ja>上記分野のポスドク研究員を歓迎します。名古屋大学の受入研究者として、<a href="#postdoc">フェローシップへの応募</a>を支援します。</p>
-          <p lang-zh>欢迎从事上述方向研究的博士后加入。我可以作为名古屋大学的接收导师，协助你<a href="#postdoc">申请博士后资助</a>。</p>
+          <p lang-en>I welcome postdoctoral researchers interested in these <a href="#topics">research topics</a>. As your host at Nagoya University, I can help you prepare your <a href="#postdoc">fellowship application</a>.</p>
+          <p lang-ja>以下の<a href="#topics">研究テーマ</a>に関心のあるポスドク研究員を歓迎します。名古屋大学の受入研究者として、<a href="#postdoc">フェローシップへの応募</a>を支援します。</p>
+          <p lang-zh>欢迎对这些<a href="#topics">研究方向</a>感兴趣的博士后加入。我可以作为名古屋大学的接收导师，协助你<a href="#postdoc">申请博士后资助</a>。</p>
         </div>
         <div class="card">
           <h3><span lang-en>Master’s and research students</span><span lang-ja>修士課程・研究生</span><span lang-zh>硕士生与研究生（非学位）</span></h3>
@@ -303,33 +314,38 @@
 
     <!-- TOPICS -->
     <section id="topics">
-      <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span><span lang-zh>可以做的研究</span></h2>
+      <h2><span lang-en>Research topics</span><span lang-ja>研究テーマ</span><span lang-zh>研究方向</span></h2>
       <div class="sec-body">
         <p class="desc">
-          <span lang-en>Projects combine theory with experiments. Experimental work uses the testbeds of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">Yamazato Laboratory</a>. You can also propose your own topic within these areas.</span>
-          <span lang-ja>理論と実験を組み合わせた研究を行います。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>の実験基盤を用います。以下の分野の範囲で、自分のテーマを提案することもできます。</span>
-          <span lang-zh>研究将理论与实验相结合，实验使用<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">山里研究室</a>的实验平台。你也可以在以下领域内提出自己的课题。</span>
+          <span lang-en>You can propose your own research question in any of these areas. Projects can be theoretical, experimental or both. For experiments, we use the facilities of the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">Yamazato Laboratory</a>.</span>
+          <span lang-ja>以下の分野で、自分で考えた研究課題を提案できます。理論研究、実験研究、両者を組み合わせた研究が可能です。実験には<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">山里研究室</a>の設備を利用します。</span>
+          <span lang-zh>欢迎在以下方向提出自己的研究问题。你可以专注于理论研究，也可以开展实验或将两者结合。实验使用<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" rel="noopener">山里研究室</a>的平台。</span>
         </p>
         <div class="grid">
           <div class="card">
-            <h3><span lang-en>Vehicular visible light communication with cameras</span><span lang-ja>カメラを用いた車両用可視光通信</span><span lang-zh>基于摄像头的车载可见光通信</span></h3>
-            <span lang-en>Event cameras and image sensors as receivers for LED transmitters; latency, detection, and road experiments for V2X.</span>
-            <span lang-ja>イベントカメラ・イメージセンサを受信機とするLED通信。遅延解析、検出、V2Xに向けた実走行実験。</span>
-            <span lang-zh>以事件相机和图像传感器作为 LED 信号的接收机；面向 V2X 的时延分析、信号检测和实车道路实验。</span>
-            <br><a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
+            <h3><span lang-en>Mission-Level Reliability and Information Theory</span><span lang-ja>ミッションレベルの信頼性と情報理論</span><span lang-zh>任务级可靠性与信息论</span></h3>
+            <p lang-en>Which predictions are worth transmitting before a decision deadline? In mission-oriented communications, we study the value of predictive information and the optimal decisions that maximize the probability of completing a task on time.</p>
+            <p lang-ja>判断までの時間が限られているとき、どの予測情報を送る価値があるでしょうか。ミッション指向通信における予測情報の価値を評価し、期限内にミッションを達成する確率を高めるための最適な意思決定を研究します。</p>
+            <p lang-zh>当决策有时间限制时，哪些预测信息值得传输？在任务导向通信中，研究如何衡量预测信息的价值，并通过最优决策提高任务在规定时限内成功完成的概率。</p>
           </div>
           <div class="card">
-            <h3><span lang-en>Information theory for image sensor communication</span><span lang-ja>イメージセンサ通信の情報理論</span><span lang-zh>图像传感器通信的信息论</span></h3>
-            <span lang-en>Channel models, inter-symbol interference, and performance limits of camera-based optical links.</span>
-            <span lang-ja>カメラを用いた光通信の通信路モデル、符号間干渉、性能限界の解析。</span>
-            <span lang-zh>基于摄像头的光通信的信道模型、码间干扰与性能极限分析。</span>
-            <br><a class="more" href="../projects/light-trail/index.html"><span lang-en>Project page →</span><span lang-ja>プロジェクト →</span><span lang-zh>项目页面 →</span></a>
+            <h3><span lang-en>Coding Theory and Reliable Communications</span><span lang-ja>符号理論と高信頼通信</span><span lang-zh>编码理论与可靠通信</span></h3>
+            <p lang-en>How can short codes protect the most important bits when many users transmit at once? Explore unequal error protection, short-blocklength communication, multiple access and AI-assisted encoding and decoding.</p>
+            <p lang-ja>多くのユーザが同時に送信するとき、短い符号で重要なビットをどう守れるでしょうか。不均一誤り保護、短符号長通信、多元接続、AIを用いた符号化・復号を研究します。</p>
+            <p lang-zh>当多个用户同时发送信息时，如何用短码优先保护关键比特？研究不等错误保护、短码长通信、多址接入，以及 AI 辅助的编码与译码。</p>
+            <div class="topic-links">
+              <a class="more" href="../projects/signature-code/index.html"><span lang-en>Explore coding research →</span><span lang-ja>符号理論の研究を見る →</span><span lang-zh>查看编码理论研究 →</span></a>
+            </div>
           </div>
           <div class="card">
-            <h3><span lang-en>Goal-oriented V2X communication</span><span lang-ja>目的指向型V2X通信</span><span lang-zh>目标导向的 V2X 通信</span></h3>
-            <span lang-en>Semantic, safety-aware communication for intersections and cooperative driving, connecting information theory with human safety perception.</span>
-            <span lang-ja>交差点や協調運転のための、安全を意識したセマンティック通信。情報理論と人の安全知覚を結び付けます。</span>
-            <span lang-zh>面向交叉路口和协同驾驶、考虑安全的语义通信，把信息论与人对安全的感知联系起来。</span>
+            <h3><span lang-en>Optical Wireless Communications and Physical AI</span><span lang-ja>光無線通信とフィジカルAI</span><span lang-zh>光无线通信与物理人工智能（Physical AI）</span></h3>
+            <p lang-en>How can vehicles share information through light as they move? Model the physical channel, build visible light communication links with event cameras and study how these links support intelligent transportation systems.</p>
+            <p lang-ja>走行中の車両は光を使ってどのように情報を共有できるでしょうか。光通信路の物理モデルを構築し、イベントカメラを用いた可視光通信と高度道路交通システムへの応用を研究します。</p>
+            <p lang-zh>行驶中的车辆如何通过光信号共享信息？从物理信道建模出发，研究基于事件相机的可见光通信及其在智能交通系统中的应用。</p>
+            <div class="topic-links">
+              <a class="more" href="../projects/physical-ai-communication/index.html"><span lang-en>Explore optical research →</span><span lang-ja>光無線通信の研究を見る →</span><span lang-zh>查看光通信研究 →</span></a>
+              <a class="more" href="../projects/light-trail/index.html"><span lang-en>Light Trail →</span><span lang-ja>光跡通信 →</span><span lang-zh>光迹通信 →</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -346,8 +362,7 @@
         </p>
         <ul class="check-list">
           <li><span><span lang-en>A master's degree (or expected by enrollment) in electrical engineering, communications, computer science, applied mathematics, or a related field.</span><span lang-ja>電気電子工学・通信工学・情報科学・応用数学などの修士号（入学時までに取得見込みを含む）。</span><span lang-zh>电气电子工程、通信工程、计算机科学、应用数学或相关领域的硕士学位（含入学前预计取得）。</span></span></li>
-          <li><span><span lang-en>A solid background in at least one of: communication theory, information or coding theory, signal processing, probability.</span><span lang-ja>通信理論・情報理論／符号理論・信号処理・確率論のいずれかの確かな基礎。</span><span lang-zh>在通信理论、信息论／编码理论、信号处理、概率论中，至少在一个方向上有扎实的基础。</span></span></li>
-          <li><span><span lang-en>Applicants with a basic understanding of communication theory are preferred.</span><span lang-ja>通信理論の基礎知識がある方を優先します。</span><span lang-zh>有一定通信理论基础者优先。</span></span></li>
+          <li><span><span lang-en>A solid foundation in communication theory, information theory, coding theory, signal processing, or probability, with preference given to applicants with a background in communication theory.</span><span lang-ja>通信理論・情報理論・符号理論・信号処理・確率論のいずれかに関する十分な基礎知識を有すること。特に、通信理論の素養がある方を歓迎します。</span><span lang-zh>在通信理论、信息论、编码理论、信号处理或概率论中的至少一个领域具备扎实基础，具有通信理论背景者优先。</span></span></li>
           <li><span><span lang-en>English good enough for research discussion and paper writing. Publications are a plus.</span><span lang-ja>研究の議論と論文執筆ができる英語力。論文発表の実績があれば尚可。</span><span lang-zh>能用英语进行研究讨论和论文写作。有论文发表者优先。</span></span></li>
         </ul>
       </div>
@@ -357,12 +372,22 @@
     <section id="apply">
       <h2><span lang-en>How to apply for a Ph.D.</span><span lang-ja>博士課程への応募の流れ</span><span lang-zh>博士申请流程</span></h2>
       <div class="sec-body">
+        <div class="inquiry">
+          <h3><span lang-en>Initial inquiry</span><span lang-ja>まずはご相談ください</span><span lang-zh>初次咨询</span></h3>
+          <p lang-en>If a topic interests you, <a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20inquiry%5D%20">email me</a> with a short introduction to your research background, what you would like to study and when you hope to start. You may attach a CV if you wish. We can discuss your ideas first. Transcripts and a research plan are only needed when you apply.</p>
+          <p lang-ja>興味のある研究テーマがあれば、これまでの研究内容、関心のある分野、入学希望時期を簡単に<a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20inquiry%5D%20">メールでお知らせください</a>。履歴書の添付は任意です。成績証明書や研究計画書を準備する前に、研究テーマや応募について相談できます。</p>
+          <p lang-zh>如果你对我的研究方向感兴趣，欢迎<a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20inquiry%5D%20">给我发邮件</a>。初次联系时，简单介绍你的研究背景、感兴趣的方向和预计入学时间即可，也可以附上简历。我们可以先讨论研究课题和申请事宜，正式申请时再准备成绩单和研究计划。</p>
+          <p lang-en>To allow time for scholarship applications, I recommend contacting me about a year before you hope to enroll. If you plan to start sooner, you are still welcome to write.</p>
+          <p lang-ja>奨学金の申請時期を考慮し、できれば入学希望時期の1年前を目安にご連絡ください。入学まで1年を切っている方からのご相談も歓迎します。</p>
+          <p lang-zh>考虑到奖学金的申请周期，建议尽可能提前一年联系。距离计划入学时间不足一年的同学，也欢迎来信咨询。</p>
+        </div>
+        <h3 class="sub"><span lang-en>Formal application</span><span lang-ja>正式な応募の流れ</span><span lang-zh>正式申请</span></h3>
         <ol class="steps">
           <li>
-            <strong><span lang-en>Contact me by email</span><span lang-ja>メールで連絡</span><span lang-zh>通过邮件联系我</span></strong>
-            <span lang-en>Send your CV, transcripts (bachelor's and master's), a 1–2 page research statement that describes a problem you want to solve and why it matters, and your master's thesis or publications if available. Use the subject line <span style="white-space:nowrap;">"[PhD application] Your Name"</span>.</span>
-            <span lang-ja>CV、成績証明書（学士・修士）、解きたい問題とその重要性を書いた研究計画書（1〜2ページ）、可能であれば修士論文または発表論文を送ってください。件名は「[PhD application] 氏名」としてください。</span>
-            <span lang-zh>请发送简历（CV）、本科和硕士成绩单、1～2 页的研究计划（写清楚你想解决的一个问题，以及它为什么重要）；如有硕士论文或已发表的论文，也请一并发送。邮件标题请写<span style="white-space:nowrap;">“[PhD application] 姓名”</span>。</span>
+            <strong><span lang-en>Send your application materials</span><span lang-ja>応募書類の送付</span><span lang-zh>提交申请材料</span></strong>
+            <span lang-en>When you are ready to apply, <a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20">email me</a> your CV, undergraduate and master’s transcripts, and a 1–2 page research plan describing the problem you want to solve and why it matters. Include your master’s thesis or publications if available. Use the subject line “[PhD application] Your Name”.</span>
+            <span lang-ja>応募を希望する場合は、件名を「[PhD application] 氏名」とし、履歴書、学部・修士課程の成績証明書、研究計画書（1〜2ページ）を<a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20">メールでお送りください</a>。研究計画書には、解きたい問題とその重要性を記してください。修士論文や発表論文があれば、併せてお送りください。</span>
+            <span lang-zh>决定申请后，请<a href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20">发邮件</a>提交简历、本科和硕士成绩单，以及 1～2 页的研究计划，说明你想解决的问题及其重要性。如有硕士论文或已发表的论文，也请一并附上。邮件标题请写“[PhD application] 姓名”。</span>
           </li>
           <li>
             <strong><span lang-en>Online interview</span><span lang-ja>オンライン面談</span><span lang-zh>在线面谈</span></strong>
@@ -371,10 +396,10 @@
             <span lang-zh>请简要介绍你的硕士研究，然后我们讨论可能的研究课题。</span>
           </li>
           <li>
-            <strong><span lang-en>Choose a funding route</span><span lang-ja>奨学金ルートの決定</span><span lang-zh>确定奖学金路线</span></strong>
-            <span lang-en>We decide which scholarships fit your nationality and timing. I will send you the password to download the scholarship guide (Excel) below.</span>
-            <span lang-ja>国籍と時期に合う奨学金を一緒に決めます。下の奨学金ガイド（Excel）をダウンロードするためのパスワードをお送りします。</span>
-            <span lang-zh>我们一起确定适合你国籍和入学时间的奖学金。我会把下载下方奖学金指南（Excel）的密码发给你。</span>
+            <strong><span lang-en>Discuss funding options</span><span lang-ja>奨学金の相談</span><span lang-zh>讨论资助方案</span></strong>
+            <span lang-en>We can review <a href="#scholarships">scholarship options</a> together, taking into account eligibility criteria, your nationality and when you plan to enroll.</span>
+            <span lang-ja>国籍や入学希望時期に応じて<a href="#scholarships">奨学金</a>の応募資格を確認し、応募先を一緒に検討します。</span>
+            <span lang-zh>我们会结合你的国籍和计划入学时间，对照<a href="#scholarships">奖学金</a>的申请条件，一起讨论合适的资助方案。</span>
           </li>
           <li>
             <strong><span lang-en>Scholarship and admission</span><span lang-ja>奨学金応募と入学試験</span><span lang-zh>申请奖学金与入学考试</span></strong>
@@ -389,11 +414,6 @@
             <span lang-zh>根据奖学金和入学考试的路线，在 4 月或 10 月入学。</span>
           </li>
         </ol>
-        <div class="note">
-          <span lang-en><strong>Start early.</strong> Most scholarships close 6–17 months before enrollment. Please contact me at least one year before your intended start.</span>
-          <span lang-ja><strong>早めの準備を。</strong>多くの奨学金は入学の6〜17か月前に締め切られます。入学希望時期の1年以上前にご連絡ください。</span>
-          <span lang-zh><strong>请尽早准备。</strong>大多数奖学金在入学前 6～17 个月截止，请至少在希望入学时间的一年前联系我。</span>
-        </div>
       </div>
     </section>
 
@@ -401,11 +421,16 @@
     <section id="scholarships">
       <h2><span lang-en>Scholarships and fellowships</span><span lang-ja>奨学金とフェローシップ</span><span lang-zh>奖学金与博士后资助</span></h2>
       <div class="sec-body">
-        <h3 class="sub"><span lang-en>Ph.D. students: scholarship guide</span><span lang-ja>博士課程の学生：奨学金ガイド</span><span lang-zh>博士生：奖学金指南</span></h3>
+        <h3 class="sub"><span lang-en>Ph.D. scholarship guide</span><span lang-ja>博士課程の奨学金ガイド</span><span lang-zh>博士生奖学金指南</span></h3>
+        <p class="desc">
+          <span lang-en>I have compiled application information on scholarships and research funding for students planning to pursue a Ph.D. in Japan. You are welcome to <a href="#contact">contact me</a> to discuss which programs fit your circumstances and intended start date. I share the password for the detailed guide separately.</span>
+          <span lang-ja>日本で博士号の取得を目指す方に向けて、奨学金や研究助成の応募情報をまとめました。ご自身の状況や入学希望時期に合った制度を一緒に検討できますので、お気軽に<a href="#contact">ご相談ください</a>。詳しい資料のパスワードは個別にお知らせします。</span>
+          <span lang-zh>我为有意赴日攻读博士学位的同学整理了多种奖学金及研究资助项目的申请信息。欢迎<a href="#contact">联系我</a>，我们可以根据你的个人情况和计划入学时间，讨论合适的申请方案。详细资料的访问密码会单独提供。</span>
+        </p>
         <div class="lock-box" id="lock-box">
           <h3>
             <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span lang-en>Please <a href="#contact">contact me</a> for the password.</span><span lang-ja>パスワードは<a href="#contact">お問い合わせ</a>ください。</span><span lang-zh>请<a href="#contact">联系我</a>获取密码。</span>
+            <span lang-en>Download the scholarship guide (Excel)</span><span lang-ja>奨学金ガイド（Excel）のダウンロード</span><span lang-zh>下载奖学金指南（Excel）</span>
           </h3>
           <form class="lock-form" id="lock-form" autocomplete="off">
             <input type="password" id="sch-pw" aria-label="Password" placeholder="Password" required />
@@ -453,7 +478,7 @@
           <div><span lang-en>Shan Lu, Lecturer, Graduate School of Engineering, Nagoya University</span><span lang-ja>路 姍（名古屋大学 大学院工学研究科 講師）</span><span lang-zh>路姗（名古屋大学 大学院工学研究科 讲师）</span></div>
           <div class="mail">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me (Ph.D.)</span><span lang-ja>メールを送る（博士課程）</span><span lang-zh>发送邮件（博士）</span></a>
+            <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20inquiry%5D%20"><span lang-en>Ph.D. inquiry</span><span lang-ja>博士課程の事前相談</span><span lang-zh>博士申请咨询</span></a>
             <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPostdoc%20application%5D%20"><span lang-en>Email me (postdoc)</span><span lang-ja>メールを送る（ポスドク）</span><span lang-zh>发送邮件（博士后）</span></a>
             <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp"><span lang-en>Other inquiries</span><span lang-ja>その他のお問い合わせ</span><span lang-zh>其他咨询</span></a>
           </div>
@@ -486,8 +511,9 @@
       document.documentElement.lang = HTML_LANG[lang];
       document.querySelectorAll('.lock-form input').forEach((i) => { i.placeholder = PW_PLACEHOLDER[lang]; });
       document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-      document.querySelectorAll('a[href^="../index.html"]').forEach(a => {
-        a.setAttribute('href', '../index.html' + (lang === 'ja' ? '?lang=ja' : '') + a.hash);
+      document.querySelectorAll('a[href^="../index.html"], .topic-links a').forEach(a => {
+        const path = a.getAttribute('href').split(/[?#]/)[0];
+        a.setAttribute('href', path + (lang === 'ja' ? '?lang=ja' : '') + a.hash);
       });
       if (updateUrl) {
         try {
