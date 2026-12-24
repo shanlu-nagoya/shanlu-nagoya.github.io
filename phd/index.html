@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ph.D. and Postdoc Positions | Shan Lu</title>
-  <meta name="description" content="Ph.D. and postdoctoral positions in information theory, coding, and optical wireless communication at Nagoya University: research topics, application steps, scholarships for Ph.D. students, and fellowships for postdocs. Shan Lu, Nagoya University." />
+  <title>Join Us | Shan Lu, Nagoya University</title>
+  <meta name="description" content="Ph.D. and master’s programs, research students, postdoctoral fellowships and collaboration with Shan Lu at Nagoya University. Explore research topics, application steps and scholarships." />
   <link rel="canonical" href="https://shanlu-nagoya.github.io/phd/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Ph.D. and Postdoc Positions | Shan Lu" />
-  <meta property="og:description" content="Ph.D. and postdoctoral positions in information theory, coding, and optical wireless communication at Nagoya University: research topics, application steps, scholarships, and postdoc fellowships." />
+  <meta property="og:title" content="Join Us | Shan Lu, Nagoya University" />
+  <meta property="og:description" content="Explore opportunities for graduate students, research students, postdoctoral researchers and collaborators in information theory, coding and optical wireless communication." />
   <meta property="og:url" content="https://shanlu-nagoya.github.io/phd/" />
   <meta property="og:image" content="https://shanlu-nagoya.github.io/photo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,6 +71,16 @@
       transition: background-color .15s, border-color .15s, color .15s;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+    @media (max-width: 540px) {
+      .hero .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero .btn { justify-content: center; min-height: 44px; padding: .5rem .35rem; text-align: center; text-wrap: balance; }
+    }
+    @media (max-width: 360px) {
+      .topbar { padding-inline: .6rem; gap: .5rem; }
+      .nav-right { gap: .5rem; }
+      .lang-switch button { padding-inline: .35rem; }
+      .hero .btn { font-size: .82rem; }
+    }
     .hero .btn-primary { background: #fff; border-color: #fff; color: #10191e; }
     .hero .btn-primary:hover { background: #e3ecf0; border-color: #e3ecf0; color: #10191e; }
     .hero .btn-outline { color: var(--hero-ink); border-color: rgba(255,255,255,.26); }
@@ -100,7 +110,13 @@
     h3.sub { font-size: 1.22rem; line-height: 1.3; margin: 3rem 0 .9rem; }
     .sec-body > h3.sub:first-child { margin-top: 0; }
 
-    /* topics */
+    /* opportunities and research topics */
+    .opportunities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .opportunities .card { background: var(--card); border: 1px solid var(--rule); }
+    .opportunities a { display: inline-block; max-width: 100%; text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      .opportunities { grid-template-columns: minmax(0, 1fr); }
+    }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: 1rem; }
     .card { background: var(--bg2); border-radius: 6px; padding: 1.3rem 1.35rem 1.25rem; color: var(--muted); font-size: .93rem; line-height: 1.65; }
     .card h3 { color: var(--ink); font-size: 1.1rem; line-height: 1.3; margin-bottom: .55rem; }
@@ -233,20 +249,21 @@
       </g>
     </svg>
     <div class="hero-inner">
-      <div class="breadcrumb"><a href="../index.html">Shan Lu</a> › <a href="../index.html#group"><span lang-en>Join us</span><span lang-ja>募集</span><span lang-zh>招生</span></a> › <span lang-en>Ph.D. &amp; Postdoc Positions</span><span lang-ja>博士課程・ポスドク募集</span><span lang-zh>博士与博士后招聘</span></div>
-      <p class="kicker"><span lang-en>Ph.D. and postdoc recruitment · Nagoya University</span><span lang-ja>博士後期課程・ポスドク募集 · 名古屋大学</span><span lang-zh>博士研究生与博士后招聘 · 名古屋大学</span></p>
+      <div class="breadcrumb"><a href="../index.html">Shan Lu</a> › <span lang-en>Join us</span><span lang-ja>募集</span><span lang-zh>招生与合作</span></div>
+      <p class="kicker"><span lang-en>Graduate School of Engineering · Nagoya University</span><span lang-ja>名古屋大学 大学院工学研究科</span><span lang-zh>名古屋大学工学研究科</span></p>
       <h1>
-        <span lang-en>Ph.D. and Postdoc Positions for International Researchers</span>
-        <span lang-ja>留学生の博士課程・ポスドク募集</span>
-        <span lang-zh>招收博士留学生与博士后</span>
+        <span lang-en>Join us</span>
+        <span lang-ja>学生・研究員募集と共同研究</span>
+        <span lang-zh>招生、博士后招聘与科研合作</span>
       </h1>
       <p class="lead">
-        <span lang-en>I am looking for motivated Ph.D. students and postdoctoral researchers who want to work on information theory, coding, and optical wireless communication at Nagoya University. This page explains the research topics, the application steps, the scholarships for Ph.D. students, and the fellowships for postdocs.</span>
-        <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む博士後期課程の学生（留学生）とポスドク研究員を募集しています。このページでは、研究テーマ、応募の流れ、博士課程向けの奨学金、ポスドク向けのフェローシップを紹介します。</span>
-        <span lang-zh>我正在招收有志于在名古屋大学从事信息论、编码理论和光无线通信研究的博士留学生和博士后研究员。本页介绍研究方向、申请流程、博士生可申请的奖学金以及博士后可申请的资助。</span>
+        <span lang-en>I welcome students, postdoctoral researchers and collaborators interested in information theory, coding theory and optical wireless communication at Nagoya University.</span>
+        <span lang-ja>名古屋大学で情報理論・符号理論・光無線通信の研究に取り組む学生・ポスドク研究員を募集しています。国内外の研究者からの共同研究のご相談も歓迎します。</span>
+        <span lang-zh>欢迎有志于研究信息论、编码理论和光无线通信的同学和博士后加入名古屋大学，也欢迎海内外研究者与我开展合作。</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#apply"><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></a>
+        <a class="btn btn-primary" href="#opportunities"><span lang-en>Opportunities</span><span lang-ja>募集対象</span><span lang-zh>招生与合作对象</span></a>
+        <a class="btn btn-outline" href="#apply"><span lang-en>Ph.D. applications</span><span lang-ja>博士課程の応募方法</span><span lang-zh>博士申请流程</span></a>
         <a class="btn btn-outline" href="#scholarships"><span lang-en>Scholarships</span><span lang-ja>奨学金</span><span lang-zh>奖学金</span></a>
         <a class="btn btn-outline" href="#postdoc"><span lang-en>Postdoc funding</span><span lang-ja>ポスドク向け資金</span><span lang-zh>博士后资助</span></a>
       </div>
@@ -254,6 +271,36 @@
   </header>
 
   <main>
+    <section id="opportunities">
+      <h2><span lang-en>Opportunities</span><span lang-ja>募集対象</span><span lang-zh>招生与合作对象</span></h2>
+      <div class="sec-body opportunities">
+        <div class="card">
+          <h3><span lang-en>Ph.D. applicants</span><span lang-ja>博士課程志望者</span><span lang-zh>博士申请者</span></h3>
+          <p lang-en>I welcome applicants with a strong foundation in communication theory, coding theory or signal processing. International applicants should review the <a href="#apply">application steps</a> and <a href="#scholarships">scholarships</a> and contact me at least one year before their intended start date.</p>
+          <p lang-ja>通信理論・符号理論・信号処理の基礎を有する方を募集しています。留学希望者は、<a href="#apply">応募の流れ</a>と<a href="#scholarships">奨学金</a>をご確認のうえ、入学希望時期の1年以上前にご連絡ください。</p>
+          <p lang-zh>欢迎具备通信理论、编码理论或信号处理基础的同学申请博士课程。国际申请者请先了解<a href="#apply">申请流程</a>和<a href="#scholarships">奖学金</a>，并至少在计划入学前一年与我联系。</p>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Postdoctoral researchers</span><span lang-ja>ポスドク研究員</span><span lang-zh>博士后研究员</span></h3>
+          <p lang-en>I welcome postdoctoral researchers working in these fields. As your host at Nagoya University, I can help you prepare your <a href="#postdoc">fellowship application</a>.</p>
+          <p lang-ja>上記分野のポスドク研究員を歓迎します。名古屋大学の受入研究者として、<a href="#postdoc">フェローシップへの応募</a>を支援します。</p>
+          <p lang-zh>欢迎从事上述方向研究的博士后加入。我可以作为名古屋大学的接收导师，协助你<a href="#postdoc">申请博士后资助</a>。</p>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Master’s and research students</span><span lang-ja>修士課程・研究生</span><span lang-zh>硕士生与研究生（非学位）</span></h3>
+          <p lang-en>Admission to the master’s program is through the entrance examination of Nagoya University’s Graduate School of Engineering. Please <a href="#contact">contact me</a> before applying for the master’s program or as a research student.</p>
+          <p lang-ja>修士課程への入学には、名古屋大学大学院工学研究科の入学試験を受ける必要があります。修士課程・研究生のいずれを希望する場合も、出願前に<a href="#contact">ご相談ください</a>。</p>
+          <p lang-zh>攻读硕士学位需参加名古屋大学工学研究科的入学考试。申请硕士课程或非学位研究生，请在提交申请前<a href="#contact">与我联系</a>。</p>
+        </div>
+        <div class="card">
+          <h3><span lang-en>Research collaborators</span><span lang-ja>共同研究者</span><span lang-zh>科研合作</span></h3>
+          <p lang-en>I welcome collaborations with researchers in Japan and abroad. See my <a href="../index.html#publications">publications</a> for examples of joint work.</p>
+          <p lang-ja>国内外の研究者との共同研究を歓迎します。これまでの共同研究については、<a href="../index.html#publications">論文リスト</a>をご覧ください。</p>
+          <p lang-zh>欢迎日本及海外的研究者与我开展合作。以往的合作成果可参阅<a href="../index.html#publications">论文列表</a>。</p>
+        </div>
+      </div>
+    </section>
+
     <!-- TOPICS -->
     <section id="topics">
       <h2><span lang-en>What you can work on</span><span lang-ja>研究テーマ</span><span lang-zh>可以做的研究</span></h2>
@@ -290,7 +337,7 @@
 
     <!-- WHO -->
     <section id="who">
-      <h2><span lang-en>Who should apply</span><span lang-ja>求める人材</span><span lang-zh>招收对象</span></h2>
+      <h2><span lang-en>Ph.D. applicant profile</span><span lang-ja>博士課程で求める人材</span><span lang-zh>博士申请条件</span></h2>
       <div class="sec-body">
         <p class="motto">
           <span lang-en>Above all, I look for students who want to find a problem they truly care about and solve it themselves — and who want to develop that problem into a question that matters beyond their own case, sharing the results with academia and society.</span>
@@ -308,7 +355,7 @@
 
     <!-- APPLY -->
     <section id="apply">
-      <h2><span lang-en>How to apply</span><span lang-ja>応募の流れ</span><span lang-zh>申请流程</span></h2>
+      <h2><span lang-en>How to apply for a Ph.D.</span><span lang-ja>博士課程への応募の流れ</span><span lang-zh>博士申请流程</span></h2>
       <div class="sec-body">
         <ol class="steps">
           <li>
@@ -408,9 +455,10 @@
           <div class="cta-row">
             <a class="btn btn-primary" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPhD%20application%5D%20"><span lang-en>Email me (Ph.D.)</span><span lang-ja>メールを送る（博士課程）</span><span lang-zh>发送邮件（博士）</span></a>
             <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp?subject=%5BPostdoc%20application%5D%20"><span lang-en>Email me (postdoc)</span><span lang-ja>メールを送る（ポスドク）</span><span lang-zh>发送邮件（博士后）</span></a>
+            <a class="btn btn-outline" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp"><span lang-en>Other inquiries</span><span lang-ja>その他のお問い合わせ</span><span lang-zh>其他咨询</span></a>
           </div>
         </div>
-        <p class="back"><a href="../index.html#group"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span><span lang-zh>← 返回主页</span></a></p>
+        <p class="back"><a href="../index.html"><span lang-en>← Back to the homepage</span><span lang-ja>← ホームページに戻る</span><span lang-zh>← 返回主页</span></a></p>
       </div>
     </section>
   </main>
@@ -438,6 +486,9 @@
       document.documentElement.lang = HTML_LANG[lang];
       document.querySelectorAll('.lock-form input').forEach((i) => { i.placeholder = PW_PLACEHOLDER[lang]; });
       document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      document.querySelectorAll('a[href^="../index.html"]').forEach(a => {
+        a.setAttribute('href', '../index.html' + (lang === 'ja' ? '?lang=ja' : '') + a.hash);
+      });
       if (updateUrl) {
         try {
           const url = new URL(location.href);
