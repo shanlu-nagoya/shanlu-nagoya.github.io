@@ -91,12 +91,17 @@
     .nav-links a:hover { color: var(--ink); }
     .nav-links a.active { color: var(--ink); border-bottom-color: var(--accent); }
     .nav-links a.nav-tracker { color: var(--slate); font-weight: 600; }
+    .nav-lab {
+      display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem;
+      white-space: nowrap; font-size: .9rem; font-weight: 600; text-decoration: none;
+    }
+    .nav-lab:hover, .nav-lab:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
     .lang-btn {
       font: 500 .82rem/1 var(--sans); padding: .5rem .85rem; cursor: pointer;
       background: transparent; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink);
       white-space: nowrap;
     }
-    @media (max-width: 1080px) {
+    @media (max-width: 78rem) {
       html { scroll-padding-top: 108px; }
       .topbar { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; padding-top: .55rem; }
       .nav-links {
@@ -108,6 +113,13 @@
       .nav-links::-webkit-scrollbar { display: none; }
       .nav-links a { padding: .55rem 0 .6rem; font-size: .88rem; }
       .nav-links a:last-child { margin-right: 2.5rem; }
+    }
+
+    @media (max-width: 25rem) {
+      .topbar { column-gap: .5rem; padding-inline: .75rem; }
+      .topbar .nav-logo { font-size: 1rem; gap: .3rem; }
+      .nav-lab { font-size: .8rem; gap: .2rem; }
+      .lang-btn { padding-inline: .55rem; }
     }
 
     /* ── hero: name over a field of light trails ── */
@@ -287,8 +299,6 @@
     .group-role { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: 0 .45rem; margin-bottom: .45rem; }
     .group-name { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
     .group-topic { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .35rem; }
-    .members-link { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); }
-    .members-link a { color: var(--cyan); font-weight: 600; }
 
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
@@ -329,6 +339,13 @@
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
     <a href="/conferences/" class="nav-tracker"><span lang-en>Conference tracker</span><span lang-ja>会議トラッカー</span></a>
   </div>
+  <a class="nav-lab" href="/lab/">
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="4" y="10" width="16" height="12" rx="2"/>
+      <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
+    </svg>
+    <span lang-en title="Password required">Lab Members</span><span lang-ja title="要パスワード">研究室内専用</span>
+  </a>
   <button class="lang-btn" type="button" onclick="toggleLang()" aria-label="Switch language / 言語を切り替える"><span lang-en>日本語</span><span lang-ja>English</span></button>
 </nav>
 
@@ -883,10 +900,6 @@
         <div class="group-topic"><span lang-en>National and international collaborations. See publications for details.</span><span lang-ja>国内外の共同研究者。詳細は論文リストをご参照ください。</span></div>
       </div>
     </div>
-    <p class="members-link">
-      <span lang-en>Current students: <a href="lab/">internal notes for lab members →</a> (password required)</span>
-      <span lang-ja>在籍学生の方へ：<a href="lab/">路チーム 内部資料 →</a>（要パスワード）</span>
-    </p>
     </div>
   </section>
 
