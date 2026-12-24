@@ -90,7 +90,8 @@ async function encrypt(file, ENC) {
   const path = resolve(file);
   const bytes = new Uint8Array(await readFile(path));
   const password = await getPassword(true);
-  if (password.length < 10) throw new Error('Use a password of at least 10 characters.');
+  if (password.length < 6) throw new Error('Use a password of at least 6 characters.');
+  if (password.length < 10) console.warn('Warning: a password under 10 characters is easy to guess; the encrypted file is public.');
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await deriveKey(password, salt, ITERATIONS);
