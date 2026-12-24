@@ -271,6 +271,27 @@
     .rep-venue .award-mark { color: var(--accent); }
     .rep-title { font-family: var(--serif); font-weight: 600; font-size: 1.04rem; line-height: 1.35; }
     .rep-desc { flex: 1; font-size: .88rem; line-height: 1.6; color: var(--muted); }
+    .pub-list { border-bottom: 1px solid var(--rule); }
+    .rep-grid + .pub-list { margin-top: 1.8rem; border-top: 1px solid var(--rule); }
+    .pub-list > summary {
+      display: flex; align-items: center; gap: .75rem; cursor: pointer; list-style: none;
+      padding: .9rem .25rem; font: 600 1.1rem/1.35 var(--serif);
+    }
+    .pub-list > summary::-webkit-details-marker { display: none; }
+    .pub-list > summary:hover, .pub-list[open] > summary { color: var(--slate-deep); }
+    .pub-count {
+      margin-left: auto; padding: .15rem .6rem; border-radius: 1rem; background: var(--bg2);
+      color: var(--slate-deep); font: 600 .85rem/1.4 var(--sans); font-variant-numeric: tabular-nums;
+    }
+    .pub-count:empty { display: none; }
+    .pub-list > summary::after { content: "+"; color: var(--slate); font: 500 1.35rem/1 var(--sans); }
+    .pub-list[open] > summary::after { content: "−"; }
+    .pub-list .ref-list { overflow-wrap: anywhere; }
+    .pub-list .ref-list li:last-child { border: 0; padding-bottom: 1.2rem; }
+    @media print {
+      .pub-list::details-content { display: block; content-visibility: visible; }
+      .pub-list > summary::after { display: none; }
+    }
     .ref-list { padding-left: 2.2rem; }
     .ref-list li { font-size: .94rem; line-height: 1.62; padding: .62rem 0 .62rem .25rem; border-bottom: 1px solid var(--rule); }
     .ref-list li::marker { color: var(--muted); font-size: .84rem; font-variant-numeric: tabular-nums; }
@@ -305,26 +326,10 @@
       .service-list li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
     }
 
-    /* ── join us ── */
-    .recruit {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
-      background: var(--hero); color: var(--hero-ink); border-radius: 6px;
-      padding: 1.35rem 1.5rem; margin: 0 0 1.4rem;
-    }
-    .recruit-title { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: #fff; line-height: 1.3; }
-    .recruit-sub { font-size: .9rem; color: var(--hero-muted); margin-top: .25rem; }
-    .recruit .btn { background: #fff; color: #10191e; border: 1px solid #fff; }
-    .recruit .btn:hover { background: #e3ecf0; color: #10191e; }
-    .group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .group-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.15rem 1.1rem; background: var(--card); }
-    .group-role { display: inline-block; font-size: .72rem; font-weight: 600; color: var(--slate-deep); background: var(--bg2); border-radius: 3px; padding: 0 .45rem; margin-bottom: .45rem; }
-    .group-name { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
-    .group-topic { font-size: .9rem; line-height: 1.6; color: var(--muted); margin-top: .35rem; }
-
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
     .contact-tile:first-child { grid-column: 1 / -1; }
-    @media (max-width: 640px) { .group-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
     .contact-tile {
       display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
       border: 1px solid var(--rule); border-radius: 6px; color: inherit; text-decoration: none;
@@ -356,7 +361,7 @@
     <a href="#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
     <a href="#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
     <a href="#projects"><span lang-en>Grants</span><span lang-ja>研究資金</span></a>
-    <a href="#group"><span lang-en>Join Us</span><span lang-ja>募集</span></a>
+    <a class="nav-join" href="phd/"><span lang-en>Join Us</span><span lang-ja>募集</span></a>
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
     <a href="/conferences/" class="nav-tracker"><span lang-en>Conferences</span><span lang-ja>国際会議</span></a>
   </div>
@@ -663,18 +668,23 @@
     </div>
 
     <!-- Preprints -->
-    <div class="pub-category-label">
-      <span lang-en>Preprints</span><span lang-ja>プレプリント</span>
-    </div>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Preprints</span><span lang-ja>プレプリント</span>
+        <span class="pub-count"></span>
+      </summary>
     <ol class="ref-list">
       <li>Q. Lu, <strong>S. Lu</strong>, and T. Yamazato, "Layered Construction of Message-Wise Unequal Error Protection Codes," <em>arXiv:2605.23390</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.23390" target="_blank">arXiv</a></span></li>
       <li>T. Shi, <strong>S. Lu</strong>, and T. Yamazato, "Channel Modeling and LED Spot Detection for Dense Image-Sensor Visible Light Communication," <em>arXiv:2605.17375</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17375" target="_blank">arXiv</a></span></li>
     </ol>
+    </details>
 
     <!-- Journal Papers -->
-    <div class="pub-category-label">
-      <span lang-en>Journal papers</span><span lang-ja>学術雑誌論文</span>
-    </div>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>Journal papers</span><span lang-ja>学術雑誌論文</span>
+        <span class="pub-count"></span>
+      </summary>
     <ol class="ref-list">
       <li>S. Asaoka, <strong>S. Lu</strong>, T. Yamazato, and Z. Tang, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
       <li>R. Kondo, T. Shimizu, S. Shiba, K. Nakano, R. Soga, A. Sawada, <strong>S. Lu</strong>, and T. Yamazato, "V2X Visible Light Communication Using an LED Bar and a Rolling Shutter Image Sensor: A Demodulation Method with Complementary Use of Raw and Processed Images for Long-Range and High-Speed Mobile Environments," <em>IEICE Commun. Express</em>, vol. 15, no. 4, pp. 109–113, Apr. 2026. <span class="pub-links"><a href="https://doi.org/10.23919/comex.2025XBL0168" target="_blank">DOI</a></span></li>
@@ -700,11 +710,14 @@
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a>," <em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, Dec. 2013.</li>
       <li><strong>S. Lu</strong>, Y. Li, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transcom/E96.B/1/E96.B_73/_article" target="_blank">Two-user turbo decoding with simplified sum trellis in two-way relay</a>," <em>IEICE Trans. Communications</em>, vol. E96-B, no. 1, pp. 73–80, Jan. 2013.</li>
     </ol>
+    </details>
 
     <!-- Conference Papers -->
-    <div class="pub-category-label">
-      <span lang-en>International conference papers</span><span lang-ja>国際会議論文</span>
-    </div>
+    <details class="pub-list">
+      <summary>
+        <span lang-en>International conference papers</span><span lang-ja>国際会議論文</span>
+        <span class="pub-count"></span>
+      </summary>
     <ol class="ref-list">
       <li>R. Soga, T. Shimizu, S. Shiba, Q. Kong, <strong>S. Lu</strong>, and T. Yamazato, "Error-Characteristic Analysis and Context-Aware Demodulation for Event-Camera-Based VLC," in <em>Proc. IEEE GLOBECOM Workshops</em>, Dec. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2611.37350" target="_blank">arXiv</a></span></li>
       <li>H. Yang, <strong>S. Lu</strong>, and T. Yamazato, "Semantic Extraction Framework for Goal-Oriented V2X Communication Supporting Safe Intersection Passage," in <em>Proc. APCC</em>, Nov. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2611.09118" target="_blank">arXiv</a></span></li>
@@ -758,6 +771,7 @@
       <li>M. He, <strong>S. Lu</strong>, G. Song, J. Cheng, and Y. Watanabe, "<a href="https://doi.org/10.1109/ICICTA.2011.403" target="_blank">Channel capacity with superposed M-PAM modulation</a>," in <em>Proc. ICICTA</em>, Shenzhen, China, 2011, vol. 2, pp. 475–478.</li>
       <li><strong>S. Lu</strong>, Y. Li, and J. Cheng, "Low-complexity turbo decoding scheme for two-way relay network," in <em>Proc. WCSP</em>, Suzhou, China, 2010, pp. 1–5.</li>
     </ol>
+    </details>
 
     <p class="more-link">
       <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
@@ -897,46 +911,6 @@
     </div>
   </section>
 
-  <!-- RESEARCH GROUP -->
-  <section id="group">
-    <h2><span lang-en>Join us</span><span lang-ja>メンバー募集</span></h2>
-    <div class="sec-body">
-    <p class="desc">
-      <span lang-en>I welcome motivated students and collaborators who want to work at the intersection of information theory, coding, and optical wireless systems — image sensor and event-camera communication, V2X, and multiple access for 6G. Experimental work is carried out with the <a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" style="color:var(--cyan);">Yamazato Laboratory</a> testbeds. Please email me with your CV and a short statement of interests.</span>
-      <span lang-ja>情報理論・符号理論と光無線システム（イメージセンサ／イベントカメラ通信、V2X、6G多元接続）の融合領域に挑戦したい学生・研究者を歓迎します。実験は<a href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank" style="color:var(--cyan);">山里研究室</a>の実験基盤を用いて行います。CVと興味のある研究テーマを添えてメールでご連絡ください。</span>
-    </p>
-    <div class="recruit">
-      <div>
-        <p class="recruit-title"><span lang-en>Recruiting international Ph.D. students and postdocs</span><span lang-ja>博士後期課程の留学生とポスドク研究員を募集しています</span></p>
-        <p class="recruit-sub"><span lang-en>Research topics · application steps · scholarships · postdoc fellowships</span><span lang-ja>研究テーマ · 応募の流れ · 奨学金 · ポスドク向けフェローシップ</span></p>
-      </div>
-      <a href="phd/" class="btn"><span lang-en>Open positions →</span><span lang-ja>募集ページ →</span></a>
-    </div>
-    <div class="group-grid">
-      <div class="group-card">
-        <div class="group-role">Ph.D.</div>
-        <div class="group-name"><span lang-en>Ph.D. Applicants</span><span lang-ja>博士課程志望者</span></div>
-        <div class="group-topic"><span lang-en>Strong background in communication theory, coding, or signal processing. International applicants: see the <a href="phd/" style="color:var(--cyan);">Ph.D. positions page</a> for application steps and scholarships, and contact me at least one year in advance.</span><span lang-ja>通信理論・符号理論・信号処理の基礎を有する方。留学希望者は、応募の流れと奨学金を<a href="phd/" style="color:var(--cyan);">博士課程募集ページ</a>でご確認のうえ、入学希望時期の1年以上前にご連絡ください。</span></div>
-      </div>
-      <div class="group-card">
-        <div class="group-role">Postdoc</div>
-        <div class="group-name"><span lang-en>Postdoctoral Researchers</span><span lang-ja>ポスドク研究員</span></div>
-        <div class="group-topic"><span lang-en>Postdoctoral researchers in the areas above are welcome. As your host, I can help you apply for fellowships. See the <a href="phd/#postdoc" style="color:var(--cyan);">positions page</a>.</span><span lang-ja>上記分野のポスドク研究員を歓迎します。受入研究者としてフェローシップへの応募を支援します。<a href="phd/#postdoc" style="color:var(--cyan);">募集ページ</a>をご覧ください。</span></div>
-      </div>
-      <div class="group-card">
-        <div class="group-role">M.S.</div>
-        <div class="group-name"><span lang-en>Master's &amp; Research Students</span><span lang-ja>修士課程・研究生</span></div>
-        <div class="group-topic"><span lang-en>Admission through the Nagoya University Graduate School of Engineering entrance examination. Please contact me before applying.</span><span lang-ja>名古屋大学大学院工学研究科の入試を経て入学。出願前にご相談ください。</span></div>
-      </div>
-      <div class="group-card">
-        <div class="group-role">Collab.</div>
-        <div class="group-name"><span lang-en>Collaborators</span><span lang-ja>共同研究者</span></div>
-        <div class="group-topic"><span lang-en>National and international collaborations. See publications for details.</span><span lang-ja>国内外の共同研究者。詳細は論文リストをご参照ください。</span></div>
-      </div>
-    </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
 
   <section id="contact">
@@ -1016,8 +990,8 @@
     const japanese = body.classList.contains('lang-ja');
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
-    // Keep the selected language when entering either research area.
-    document.querySelectorAll('#research .project-item a').forEach(a => {
+    // Carry the selected language to the research and recruitment pages.
+    document.querySelectorAll('#research .project-item a, .nav-join').forEach(a => {
       const target = new URL(a.href);
       if (japanese) target.searchParams.set('lang', 'ja');
       else target.searchParams.delete('lang');
@@ -1026,6 +1000,18 @@
   }
 
   if (new URLSearchParams(location.search).get('lang') === 'ja') toggleLang();
+
+  // Keep older links to the former Join Us section working.
+  function followGroupLink() {
+    if (location.hash === '#group') location.replace(document.querySelector('.nav-join').href);
+  }
+  followGroupLink();
+  addEventListener('hashchange', followGroupLink);
+
+  // Count the entries directly so new papers never require a second edit.
+  document.querySelectorAll('.pub-list').forEach(list => {
+    list.querySelector('.pub-count').textContent = list.querySelector('ol').children.length;
+  });
 
   // Mark the section in view in the top bar.
   (function () {
