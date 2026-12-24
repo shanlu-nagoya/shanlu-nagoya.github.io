@@ -290,19 +290,19 @@
     .badge-award { color: var(--accent); border: 1px solid currentColor; }
 
     /* ── lists with a year column ── */
-    .award-list, .service-list, .talk-list { list-style: none; }
-    .award-item, .service-list li {
+    .service-list, .talk-list { list-style: none; }
+    .service-list li {
       display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem;
       padding: .72rem 0; border-bottom: 1px solid var(--rule); font-size: .97rem;
     }
-    .award-year, .svc-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    .award-list > :first-child, .service-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
+    .svc-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .service-list > :first-child, .talk-list > :first-child { padding-top: .1rem; }
     .sec-body > .pub-category-label + .service-list { margin-top: -.1rem; }
     .talk-meta { font-size: .86rem; color: var(--muted); margin-top: .15rem; }
     .talk-item { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
     .talk-title { font-weight: 600; font-size: .98rem; }
     @media (max-width: 560px) {
-      .award-item, .service-list li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+      .service-list li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
     }
 
     /* ── join us ── */
@@ -819,43 +819,6 @@
         <span lang-ja>スパースな結合行列を持つ組合せ的構造の分析と構成，<em>日本学術振興会 科学研究費助成事業 基盤研究(B)</em>，2018年4月 – 2023年3月．繆 いん，三嶋 美和子，盧 暁南，古賀 弘樹，<strong>路 姍</strong>（研究分担者），神保 雅一，澤 正憲，鎌部 浩．</span>
       </li>
     </ol>
-    </div>
-  </section>
-
-  <!-- AWARDS -->
-  <section id="awards">
-    <h2><span lang-en>Awards</span><span lang-ja>受賞歴</span></h2>
-    <div class="sec-body">
-    <ul class="award-list">
-      <li class="award-item">
-        <span class="award-year">2022</span>
-        <span class="award-name">
-          <span lang-en>Young Researcher Best Paper Award — ISITA 2022</span>
-          <span lang-ja>若手研究者最優秀論文賞 — ISITA 2022</span>
-        </span>
-      </li>
-      <li class="award-item">
-        <span class="award-year">2022</span>
-        <span class="award-name">
-          <span lang-en>Best Oral Presentation — 5th World Symposium on Communication Engineering</span>
-          <span lang-ja>最優秀口頭発表賞 — 第5回世界通信工学シンポジウム</span>
-        </span>
-      </li>
-      <li class="award-item">
-        <span class="award-year">2013</span>
-        <span class="award-name">
-          <span lang-en>Iwatani Naoji Foundation Scholarship for International Students</span>
-          <span lang-ja>岩谷直治記念財団 国際留学生奨学生</span>
-        </span>
-      </li>
-      <li class="award-item">
-        <span class="award-year">2010</span>
-        <span class="award-name">
-          <span lang-en>Japanese Government (MEXT) Scholarship</span>
-          <span lang-ja>日本政府（文部科学省）国費留学生奨学金</span>
-        </span>
-      </li>
-    </ul>
     </div>
   </section>
 
