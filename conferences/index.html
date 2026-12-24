@@ -4,379 +4,309 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Conference Tracker | Shan Lu</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
-    :root {
-      --bg: #faf8f4;
-      --bg2: #f3efe8;
-      --card: #ffffff;
-      --border: #e5dfd5;
-      --cyan: #0284c7;
-      --purple: #7c3aed;
-      --green: #059669;
-      --red: #dc2626;
-      --orange: #ea580c;
-      --text: #1a2332;
-      --muted: #7a8694;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg2); }
-    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.5rem; height: 60px;
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem; color: var(--cyan); letter-spacing: 0.1em;
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.85rem; letter-spacing: 0.04em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
-
-    .page-header {
-      padding: 100px 2.5rem 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .page-header h1 {
-      font-size: 2rem; font-weight: 700;
-      color: var(--text); margin-bottom: 0.5rem;
-    }
-    .page-header p {
-      color: var(--muted); font-size: 0.95rem;
-    }
-    .updated-tag {
-      display: inline-block;
-      margin-top: 0.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      background: rgba(2,132,199,0.08);
-      padding: 2px 10px;
-      border-radius: 4px;
-    }
-
-    .controls {
-      max-width: 1200px;
-      margin: 0 auto 1.5rem;
-      padding: 0 2.5rem;
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .filter-btn {
-      padding: 5px 16px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-    .filter-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .filter-btn.active {
-      background: var(--cyan);
-      border-color: var(--cyan);
-      color: #fff;
-    }
-
-    .legend {
-      max-width: 1200px;
-      margin: 0 auto 1.5rem;
-      padding: 0 2.5rem;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--muted);
-      align-items: center;
-    }
-    .dot {
-      display: inline-block;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-
-    .table-wrap {
-      max-width: 1200px;
-      margin: 0 auto 4rem;
-      padding: 0 2.5rem;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--card);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-    }
-    thead tr {
-      background: var(--bg2);
-    }
-    th {
-      padding: 12px 16px;
-      text-align: left;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    td {
-      padding: 12px 16px;
-      font-size: 0.87rem;
-      border-top: 1px solid var(--border);
-      vertical-align: top;
-    }
-    tr:hover td { background: rgba(2,132,199,0.04); }
-
-    .conf-name {
-      font-weight: 600;
-      color: var(--cyan);
-      text-decoration: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-    }
-    .conf-name:hover { text-decoration: underline; }
-    .conf-full {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-    .badge-ieee { background: rgba(2,132,199,0.12); color: var(--cyan); }
-    .badge-ieice { background: rgba(124,58,237,0.12); color: var(--purple); }
-    .badge-comm { background: rgba(5,150,105,0.1); color: var(--green); }
-    .badge-it { background: rgba(234,88,12,0.1); color: var(--orange); }
-
-    .deadline-cell { font-family: 'JetBrains Mono', monospace; font-size: 0.83rem; }
-    .deadline-urgent { color: var(--red); font-weight: 600; }
-    .deadline-soon   { color: var(--orange); font-weight: 600; }
-    .deadline-ok     { color: var(--green); }
-    .deadline-past   { color: var(--muted); text-decoration: line-through; }
-    .deadline-na     { color: var(--muted); font-style: italic; }
-
-    .no-data {
-      text-align: center;
-      padding: 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: var(--cyan); text-decoration: none; }
-  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+JP:wght@600&display=swap" />
   <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    a { text-underline-offset: .18em; }
+    nav, main, footer { padding-inline: max(5%, (100% - 1100px) / 2); }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      font-size: .88rem;
+    }
+    nav a { text-decoration: none; }
+    nav a:hover, .conf-name:hover { text-decoration: underline; }
+    header, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+    }
+    header { margin-top: clamp(1.5rem, 5vw, 3.5rem); }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.15; margin: 0; }
+    #updated-tag, #counts, .detail, footer { color: var(--muted); font-size: .84rem; }
+    .intro { color: var(--muted); font-size: .95rem; margin: .6rem 0 1.6rem; }
+    .controls { align-items: center; margin: 0 0 1rem; }
+    .filters { display: flex; gap: .6rem; max-width: 100%; }
+    select {
+      font: inherit;
+      font-size: .88rem;
+      color: var(--ink);
+      background: var(--card);
+      padding: .5rem;
+      min-height: 42px;
+      min-width: 0;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    select:hover { border-color: var(--slate); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: .95rem 1rem; vertical-align: top; }
+    th:first-child { width: 34%; }
+    th:nth-child(2) { width: 24%; }
+    th:nth-child(3) { width: 17%; }
+    thead { background: var(--bg2); font-size: .82rem; }
+    thead th { padding-block: .7rem; font-weight: 600; }
+    td { border-bottom: 1px solid var(--rule); font-size: .91rem; }
+    tr:hover td { background: color-mix(in srgb, var(--bg2) 50%, transparent); }
+    .conf-name { text-decoration: none; font-size: 1.02rem; font-weight: 600; }
+    .track { font-size: .94rem; font-weight: 600; }
+    .detail { display: block; margin-top: .15rem; font-size: .8rem; }
+    .deadline a { font-weight: 600; color: var(--ink); text-decoration-color: var(--rule); }
+    .deadline a:hover { color: var(--slate); text-decoration-color: currentColor; }
+    .remaining { font-weight: 600; color: var(--ok); }
+    .soon { color: var(--slate-deep); }
+    .urgent { color: #b12d21; }
+    @media (prefers-color-scheme: dark) { .urgent { color: #ff897b; } }
+    .closed .deadline a, .closed .deadline { color: var(--muted); font-weight: 400; }
+    #archive { margin-top: 2rem; }
+    summary { width: fit-content; cursor: pointer; font-weight: 600; padding-block: .7rem; }
+    #status { color: var(--muted); padding-block: 1rem; }
+    footer { margin-top: 3rem; padding-block: 1.5rem; }
+    @media (max-width: 800px) {
+      .controls { flex-direction: column; align-items: start; gap: 1rem; }
+      .filters { width: 100%; }
+      #topic { flex: 1; }
+      .intro { font-size: .88rem; margin-bottom: 1.1rem; }
+      table, tbody { display: block; }
+      table { border-top: 1px solid var(--rule); }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tr { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+      td { border: 0; padding: 0; font-size: .9rem; }
+      tr:hover td { background: transparent; }
+      td:first-child, td:last-child { grid-column: 1 / -1; }
+      td[data-label]::before { content: attr(data-label); display: block; font-size: .77rem; color: var(--muted); }
+      .venue .detail { display: inline; font-size: .88rem; }
+      .venue .detail::before { content: " · "; }
+      .deadline .detail { line-height: 1.4; }
+    }
+    @media (max-width: 410px) {
+      .filters { flex-wrap: wrap; }
+      .filters select { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-
 <nav>
   <a class="nav-logo" href="/">Shan Lu</a>
-  <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="/conferences/" style="color: var(--cyan);">Conferences</a>
-  </div>
+  <a href="/">← Home</a>
 </nav>
 
-<div class="page-header">
-  <h1>Conference Tracker</h1>
-  <p>IEEE &amp; IEICE international conferences in communications and information theory</p>
-  <span class="updated-tag" id="updated-tag">Loading...</span>
-</div>
+<main>
+  <header>
+    <h1>Conference Tracker</h1>
+    <span id="updated-tag"></span>
+  </header>
+  <p class="intro">Check the official call for the exact submission time and time zone.</p>
+  <div class="controls">
+    <div class="filters">
+      <select id="topic" aria-label="Research area">
+        <option value="">All research areas</option>
+        <option>Communications</option>
+        <option>Information Theory</option>
+        <option>Optical Communications</option>
+        <option>ITS</option>
+      </select>
+      <select id="society" aria-label="Society">
+        <option value="">All societies</option>
+        <option>IEEE</option>
+        <option>IEICE</option>
+      </select>
+    </div>
+    <span id="counts" role="status"></span>
+  </div>
+  <p id="status" role="status">Loading conference data…</p>
+  <div id="upcoming"></div>
+  <details id="archive" hidden>
+    <summary></summary>
+    <div id="past"></div>
+  </details>
+</main>
 
-<div class="controls">
-  <span style="font-size:0.8rem;color:var(--muted);margin-right:4px;">Filter:</span>
-  <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="IEEE">IEEE</button>
-  <button class="filter-btn" data-filter="IEICE">IEICE</button>
-  <button class="filter-btn" data-filter="Communications">Communications</button>
-  <button class="filter-btn" data-filter="Information Theory">Info Theory</button>
-</div>
-
-<div class="legend">
-  <span><span class="dot" style="background:var(--red)"></span>Deadline &lt; 30 days</span>
-  <span><span class="dot" style="background:var(--orange)"></span>30–60 days</span>
-  <span><span class="dot" style="background:var(--green)"></span>&gt; 60 days</span>
-  <span><span class="dot" style="background:var(--muted)"></span>Passed / TBD</span>
-</div>
-
-<div class="table-wrap">
-  <table id="conf-table">
+<template id="conference-table">
+  <table>
     <thead>
       <tr>
-        <th>Conference</th>
-        <th>Org</th>
-        <th>Category</th>
-        <th>Submission Deadline</th>
-        <th>Dates</th>
-        <th>Location</th>
+        <th scope="col">Conference</th>
+        <th scope="col">Paper deadline</th>
+        <th scope="col">Notification</th>
+        <th scope="col">Dates &amp; location</th>
       </tr>
     </thead>
-    <tbody id="conf-body">
-      <tr><td colspan="6" class="no-data">Loading conference data…</td></tr>
-    </tbody>
+    <tbody></tbody>
   </table>
-</div>
+</template>
 
 <footer>
-  Data source: <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank">ccf-deadlines</a> · Updated weekly via GitHub Actions ·
-  <a href="/">← Back to Shan Lu's site</a>
+  Dates come from conference organizers and professional societies. Day counts use your local calendar.
 </footer>
 
 <script>
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const dateFormat = new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+  });
 
-  function deadlineClass(dateStr) {
-    if (!dateStr) return "deadline-na";
-    const d = new Date(dateStr);
-    const diff = Math.floor((d - today) / 86400000);
-    if (diff < 0)   return "deadline-past";
-    if (diff <= 30) return "deadline-urgent";
-    if (diff <= 60) return "deadline-soon";
-    return "deadline-ok";
+  // Subtract calendar dates, not local midnights separated by a daylight saving change.
+  function localDate(now) {
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())).toISOString().slice(0, 10);
   }
 
-  function formatDate(dateStr) {
-    if (!dateStr) return "TBD";
-    const d = new Date(dateStr + "T00:00:00");
-    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function daysUntil(date, today) {
+    return (Date.parse(date) - Date.parse(today)) / 86400000;
+  }
+
+  function formatDate(date) {
+    return date ? dateFormat.format(Date.parse(date)) : "—";
   }
 
   function formatRange(start, end) {
-    if (!start) return "TBD";
+    if (!start) return "Dates pending";
     if (!end || start === end) return formatDate(start);
-    const s = new Date(start + "T00:00:00");
-    const e = new Date(end + "T00:00:00");
-    const sStr = s.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    const eStr = e.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    return `${sStr} – ${eStr}`;
+    return dateFormat.formatRange(Date.parse(start), Date.parse(end));
   }
 
-  let allData = [];
-  let activeFilter = "all";
-
-  function renderTable(data) {
-    const tbody = document.getElementById("conf-body");
-    if (!data.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="no-data">No conferences found.</td></tr>`;
-      return;
+  function schedule(events, today, topic, society) {
+    const past = [], deadlines = [], pending = [], closed = [];
+    let conferences = 0;
+    for (const event of events) {
+      if (topic && event.category !== topic) continue;
+      if (society && !(event.organizer || "").split("/").includes(society)) continue;
+      if ((event.end || event.start || "9999-12-31") < today) {
+        past.push(event);
+        continue;
+      }
+      conferences++;
+      for (const call of [event, ...(event.tracks || [])]) {
+        const entry = { event, call };
+        if (!call.deadline) pending.push(entry);
+        else if (call.deadline < today) closed.push(entry);
+        else deadlines.push(entry);
+      }
     }
-
-    tbody.innerHTML = data.map(c => {
-      const orgBadge = c.organizer === "IEEE"
-        ? `<span class="badge badge-ieee">IEEE</span>`
-        : `<span class="badge badge-ieice">IEICE</span>`;
-      const catBadge = c.category === "Communications"
-        ? `<span class="badge badge-comm">Comm.</span>`
-        : `<span class="badge badge-it">Info Theory</span>`;
-      const dlClass = deadlineClass(c.deadline);
-      const dlText  = c.deadline ? formatDate(c.deadline) : "TBD";
-
-      return `
-        <tr data-org="${c.organizer}" data-cat="${c.category}">
-          <td>
-            <a class="conf-name" href="${c.url}" target="_blank">${c.name}</a>
-            <div class="conf-full">${c.full_name || ""}</div>
-          </td>
-          <td>${orgBadge}</td>
-          <td>${catBadge}</td>
-          <td class="deadline-cell ${dlClass}">${dlText}</td>
-          <td style="white-space:nowrap;font-size:0.82rem">${formatRange(c.start, c.end)}</td>
-          <td style="font-size:0.82rem">${c.location || "TBD"}</td>
-        </tr>`;
-    }).join("");
+    const byStart = (a, b) => (a.event.start || "9999").localeCompare(b.event.start || "9999");
+    deadlines.sort((a, b) => a.call.deadline.localeCompare(b.call.deadline) || byStart(a, b));
+    pending.sort(byStart);
+    closed.sort(byStart);
+    past.sort((a, b) => (b.end || b.start).localeCompare(a.end || a.start));
+    return {
+      rows: [...deadlines, ...pending, ...closed],
+      conferences,
+      deadlines: deadlines.length,
+      past
+    };
   }
 
-  function applyFilter(filter) {
-    activeFilter = filter;
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.filter === filter);
-    });
-
-    if (filter === "all") {
-      renderTable(allData);
-    } else {
-      renderTable(allData.filter(c =>
-        c.organizer === filter || c.category === filter
-      ));
+  function append(parent, tag, text, className, url) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    if (url) {
+      element.href = url;
+      element.target = "_blank";
+      element.rel = "noopener";
     }
+    parent.append(element);
+    return element;
   }
 
-  document.querySelectorAll(".filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+  function showTable(container, entries, today, archived = false) {
+    container.replaceChildren();
+    if (!entries.length) return;
+    const table = document.getElementById("conference-table").content.firstElementChild.cloneNode(true);
+    table.setAttribute("aria-label", archived ? "Past conferences" : "Upcoming conferences");
+    for (const { event, call } of entries) {
+      const row = table.tBodies[0].insertRow();
+      const name = row.insertCell();
+      const link = append(name, "a", event.name, "conf-name", event.url);
+      link.title = event.full_name;
+      if (event.tracks && !archived) {
+        append(name, "span", " · " + (call.label || "Regular papers"), "track");
+      }
+      append(name, "span", [event.organizer, event.category].filter(Boolean).join(" · "), "detail");
+
+      const deadline = row.insertCell();
+      deadline.className = "deadline";
+      deadline.dataset.label = "Paper deadline";
+      if (call.deadline) {
+        append(deadline, "a", formatDate(call.deadline), "", call.deadline_url || event.url);
+        const days = daysUntil(call.deadline, today);
+        if (days < 0) {
+          row.className = "closed";
+          if (!archived) append(deadline, "span", "Closed", "detail");
+        } else {
+          const label = days === 0 ? "Due today" : days === 1 ? "1 day left" : days + " days left";
+          const urgency = days <= 30 ? "urgent" : days <= 60 ? "soon" : "";
+          append(deadline, "span", label, "detail remaining " + urgency);
+        }
+        if (call.deadline_note) append(deadline, "span", call.deadline_note, "detail");
+      } else {
+        deadline.textContent = archived ? "—" : "Date pending";
+      }
+
+      const notification = row.insertCell();
+      notification.dataset.label = "Notification";
+      notification.textContent = formatDate(call.notification);
+      const venue = row.insertCell();
+      venue.className = "venue";
+      venue.dataset.label = "Conference";
+      venue.textContent = formatRange(event.start, event.end);
+      append(venue, "span", event.location, "detail");
+    }
+    container.append(table);
+  }
+
+  const topic = document.getElementById("topic");
+  const society = document.getElementById("society");
+  const statusLine = document.getElementById("status");
+  const archive = document.getElementById("archive");
+  let allData;
+  let displayedDay;
+
+  function render() {
+    displayedDay = localDate(new Date());
+    const { rows, conferences, deadlines, past } = schedule(allData, displayedDay, topic.value, society.value);
+    const counts = document.getElementById("counts");
+    counts.textContent = deadlines + " upcoming deadline" + (deadlines === 1 ? "" : "s") +
+      " · " + conferences + " conference" + (conferences === 1 ? "" : "s");
+    statusLine.hidden = conferences > 0;
+    statusLine.textContent = past.length ? "No upcoming conferences match. See past conferences below."
+                                         : "No conferences match these filters.";
+    showTable(document.getElementById("upcoming"), rows, displayedDay);
+    archive.hidden = !past.length;
+    archive.querySelector("summary").textContent = "Past conferences (" + past.length + ")";
+    showTable(document.getElementById("past"), past.map(event => ({ event, call: event })), displayedDay, true);
+  }
+
+  async function loadData() {
+    const response = await fetch("data.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Conference data unavailable");
+    return response.json();
+  }
+
+  loadData().then(data => {
+    allData = data.conferences;
+    document.getElementById("updated-tag").textContent = "Data updated " + formatDate(data.updated);
+    render();
+    topic.addEventListener("change", render);
+    society.addEventListener("change", render);
+    function refreshDay() {
+      if (localDate(new Date()) !== displayedDay) render();
+    }
+    document.addEventListener("visibilitychange", refreshDay);
+    setInterval(refreshDay, 60000);
+  }).catch(() => {
+    statusLine.hidden = false;
+    statusLine.textContent = "Conference data could not be loaded. Please refresh the page.";
+    document.getElementById("updated-tag").textContent = "Data unavailable";
   });
-
-  function sortConferences(data) {
-    const todayStr = today.toISOString().slice(0, 10);
-    const upcoming = data.filter(c => c.deadline && c.deadline >= todayStr);
-    const past     = data.filter(c => c.deadline && c.deadline <  todayStr);
-    const tbd      = data.filter(c => !c.deadline);
-    upcoming.sort((a, b) => a.deadline.localeCompare(b.deadline)); // soonest first
-    past.sort((a, b) => b.deadline.localeCompare(a.deadline));     // most recent first
-    return [...tbd, ...upcoming, ...past];
-  }
-
-  fetch("data.json?v=" + Date.now())
-    .then(r => r.json())
-    .then(json => {
-      allData = sortConferences(json.conferences || []);
-      document.getElementById("updated-tag").textContent = "Updated: " + json.updated;
-      applyFilter(activeFilter);
-    })
-    .catch(() => {
-      document.getElementById("conf-body").innerHTML =
-        `<tr><td colspan="6" class="no-data">Failed to load data. Please try again later.</td></tr>`;
-      document.getElementById("updated-tag").textContent = "Data unavailable";
-    });
 </script>
 </body>
 </html>

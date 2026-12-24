@@ -136,7 +136,7 @@ node tools/lab.mjs restore --force   # 覆盖已有的文件
 
 ## Conference Tracker 更新说明
 
-会议数据保存在 `update_conferences.py` 的 `CONFERENCES` 列表中，**纯手动维护，无爬虫**。
+会议数据保存在 `update_conferences.py` 的 `CONFERENCES` 列表中，依据会议官网和学会公告核对，不使用爬虫自动覆盖数据。
 
 ### 文件结构
 
@@ -176,22 +176,16 @@ conferences/
 ```
 
 - 日期格式必须是 `"YYYY-MM-DD"` 或 `None`
-- `deadline` 决定排序：有截止日的按截止日排序；`None` 排在最前面
+- `deadline` 是常规论文截稿日，单独征稿的 Workshop、Recent Results 等写在同一会议的 `tracks` 中，各自填写 `label`、`deadline`、`notification` 和 `deadline_url`。可用 `deadline_note` 标注延期或时区。
+- 网页按访客的本地日历计算倒计时。先列最近截稿的征稿，再列日期待确认和已截稿的会议。会期已结束的记录折叠显示。具体截止时刻与时区以征稿页为准。
 
 ### 更新步骤
 
-```bash
-# 1. 编辑脚本，添加/修改会议数据
-# 打开 update_conferences.py，在 CONFERENCES 列表中增删记录
+1. 对照官网和学会公告，在任务分支修改 `CONFERENCES`。无法确认的日期保留 `None`，官网暂时无法访问时保留已有记录。
+2. 在仓库根目录运行 `python update_conferences.py`。脚本校验日期与链接格式，只有会议记录变化才更新 `updated`。
+3. 检查生成的 JSON、链接和页面，提交脚本和数据的修改并开草稿 PR，附上官方来源。确认后再合并。
 
-# 2. 运行脚本重新生成 data.json
-python update_conferences.py
-
-# 3. 提交并推送
-git add update_conferences.py conferences/data.json
-git commit -m "Update conference list: add XXXX 2028"
-git push origin main
-```
+每周核对官网时，只在有实质变化时新建或更新草稿 PR。GitHub Actions 在相关 PR、每周定时和手动触发时，只检查数据和脚本是否一致，不抓取官网，也不写回仓库。
 
 ### 为什么改为手动维护？（2026-05-14）
 
