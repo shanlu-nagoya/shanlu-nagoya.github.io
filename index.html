@@ -216,32 +216,19 @@
     .note { font-size: .86rem; color: var(--muted); margin-top: .9rem; }
 
     /* ── news ── */
+    main > #news { padding-block: 2rem; }
     .news-list { list-style: none; }
     .news-item {
-      display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1rem;
-      padding: .8rem 0; border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .85rem;
+      padding: .6rem 0; border-bottom: 1px solid var(--rule);
     }
     .news-list > .news-item:first-child { padding-top: .1rem; }
-    .news-date { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; padding-top: .12rem; }
-    .news-text { font-size: .98rem; line-height: 1.6; }
-    .news-tag {
-      display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.5;
-      padding: 0 .45rem; border-radius: 3px; margin-right: .5rem; vertical-align: .08em;
-      background: var(--bg2); color: var(--slate-deep);
-    }
-    .tag-grant { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
-    .tag-award { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
-    .news-more { margin-top: .2rem; }
-    .news-more > summary {
-      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem;
-      margin-top: .9rem; font-size: .92rem; font-weight: 600; color: var(--slate);
-    }
-    .news-more > summary::-webkit-details-marker { display: none; }
-    .news-more > summary::before { content: "+"; font-size: 1.05rem; line-height: 1; }
-    .news-more[open] > summary::before { content: "−"; }
-    .news-more[open] > summary { margin-bottom: .2rem; }
+    .pub-list .news-item:last-child { border-bottom: 0; padding-bottom: 1rem; }
+    .news-date { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .news-text { font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .news-text strong { font-weight: 600; }
     @media (max-width: 560px) {
-      .news-item { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+      .news-item { grid-template-columns: minmax(0, 1fr); gap: .08rem; }
     }
 
     /* ── profile ── */
@@ -522,57 +509,93 @@
   <section id="news">
     <h2><span lang-en>News</span><span lang-ja>最新情報</span></h2>
     <div class="sec-body">
-    <ul class="news-list">
-      <li class="news-item">
-        <span class="news-date">2026.12</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>IEEE GLOBECOM 2026 Workshops</em>: error-characteristic analysis and context-aware demodulation for event-camera-based VLC.</span><span lang-ja><em>IEEE GLOBECOM 2026 Workshops</em>に論文が採択されました。イベントカメラを用いた可視光通信の誤り特性解析と、文脈を考慮した復調。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.11</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>APCC 2026</em>: a semantic extraction framework for goal-oriented V2X communication that supports safe intersection passage.</span><span lang-ja><em>APCC 2026</em>に論文が採択されました。安全な交差点通過を支援する目的指向型V2X通信のためのセマンティック抽出フレームワーク。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.06</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers accepted at <em>IEEE VTC2026-Spring</em>: real-world latency analysis of vehicular VLC with multiple LEDs and event camera, and iterative detection-decoding receiver design for LDPC-coded VLC.</span><span lang-ja><em>IEEE VTC2026-Spring</em>に2件の論文が採択されました。複数LED送信機とイベントカメラを用いた車両用可視光通信の実環境遅延解析，LDPC符号化可視光通信向け反復検出復号受信機の設計。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.05</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Paper accepted at <em>IEEE ICC 2026</em>: feasibility study of VLC-based collective perception for vehicular communication.</span><span lang-ja><em>IEEE ICC 2026</em>に論文が採択されました。車両通信における可視光通信ベースの協調認識の実現可能性検討。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.05</span>
-        <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Our paper on ISI modeling and BER performance analysis for rotating light-trail image sensor communication has been published in <em>IEEE Communications Letters</em>.</span><span lang-ja><em>IEEE Communications Letters</em>に論文が掲載されました：ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication。本論文では、回転型可視光通信システムを対象として、通信路モデル化およびBER性能解析を行っています。</span></span>
-      </li>
-      <li class="news-item">
-        <span class="news-date">2026.04</span>
-        <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>Selected as Toyota Riken Scholar 2026. Research on next-generation V2X communications integrating human safety perception.</span><span lang-ja>2026年度豊田理研スカラーに採択されました。人の安全知覚を統合した次世代V2X通信の研究を開始。</span></span>
-      </li>
-    </ul>
-    <details class="news-more">
-      <summary><span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span></summary>
       <ul class="news-list">
         <li class="news-item">
-          <span class="news-date">2026.03</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>IEICE Trans. Fundamentals</em>: "End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel."</span><span lang-ja>IEICE Trans. Fundamentalsに論文掲載：「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」</span></span>
+          <time class="news-date" datetime="2026-12">2026.12</time>
+          <span class="news-text">
+            <span lang-en><strong>IEEE GLOBECOM 2026 Workshops</strong> accepted our paper on demodulation for event-camera VLC.</span>
+            <span lang-ja><strong>IEEE GLOBECOM 2026 Workshops</strong> にイベントカメラを用いた可視光通信の復調に関する論文が採択されました。</span>
+          </span>
         </li>
         <li class="news-item">
-          <span class="news-date">2026.02</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>New paper published in <em>電子情報通信学会論文誌</em>: V2X and visible light communication platform for autonomous driving.</span><span lang-ja>電子情報通信学会論文誌に論文掲載：自動運転に向けたV2X・可視光通信連携の展望。</span></span>
+          <time class="news-date" datetime="2026-11">2026.11</time>
+          <span class="news-text">
+            <span lang-en><strong>APCC 2026</strong> accepted our paper on semantic V2X communication for safer intersection crossings.</span>
+            <span lang-ja><strong>APCC 2026</strong> に交差点の安全な通行を支援するV2X通信の論文が採択されました。</span>
+          </span>
         </li>
         <li class="news-item">
-          <span class="news-date">2025.10</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE VTC2025-Fall</em>: deep learning-aided polar coded modulation and eBCH-polar codes decoding.</span><span lang-ja>IEEE VTC2025-Fallにて2件の論文を発表。深層学習支援極性符号変調，eBCH-polar符号復号。</span></span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">2025.06</span>
-          <span class="news-text"><span class="news-tag tag-paper">Paper</span><span lang-en>Two papers presented at <em>IEEE Intelligent Vehicles Symposium (IV 2025)</em>: vehicular VLC with event cameras and distance estimation.</span><span lang-ja>IEEE Intelligent Vehicles Symposium 2025にて2件の論文を発表。イベントカメラを用いた車両用可視光通信と距離推定。</span></span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">2025.04</span>
-          <span class="news-text"><span class="news-tag tag-grant">Grant</span><span lang-en>JSPS Grant-in-Aid (C) awarded: "Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum" (2025–2029).</span><span lang-ja>科研費 基盤研究(C) 採択：「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」（2025–2029年）。</span></span>
+          <time class="news-date" datetime="2026-06">2026.06</time>
+          <span class="news-text">
+            <span lang-en><strong>IEEE VTC2026-Spring</strong> accepted two papers on vehicular VLC latency and LDPC receiver design.</span>
+            <span lang-ja><strong>IEEE VTC2026-Spring</strong> に車両用VLCの遅延解析とLDPC受信機設計に関する論文2件が採択されました。</span>
+          </span>
         </li>
       </ul>
-    </details>
+      <details class="pub-list">
+        <summary>
+          <span lang-en>Earlier news</span><span lang-ja>過去のお知らせ</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ul class="news-list">
+          <li class="news-item">
+            <time class="news-date" datetime="2026-05">2026.05</time>
+            <span class="news-text">
+              <span lang-en><strong>IEEE ICC 2026</strong> accepted our paper on the feasibility of collective perception via visible light communication.</span>
+              <span lang-ja><strong>IEEE ICC 2026</strong> に、可視光通信を用いた車両間の協調認識に関する論文が採択されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-05">2026.05</time>
+            <span class="news-text">
+              <span lang-en><strong>IEEE Communications Letters</strong> published our paper on ISI modeling and BER analysis for rotating light-trail image sensor communication.</span>
+              <span lang-ja><strong>IEEE Communications Letters</strong> に、回転LEDの光跡を利用したイメージセンサ通信の符号間干渉モデルとBER解析に関する論文が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-04">2026.04</time>
+            <span class="news-text">
+              <span lang-en>Selected as a <strong>Toyota Riken Scholar</strong> for 2026 to study how perceptions of safety can inform V2X design.</span>
+              <span lang-ja><strong>2026年度豊田理研スカラー</strong>に採択されました。人の安全知覚を取り入れた次世代V2X通信を研究します。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-03">2026.03</time>
+            <span class="news-text">
+              <span lang-en><strong>IEICE Trans. Fundamentals</strong> published “End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel.”</span>
+              <span lang-ja><strong>IEICE Trans. Fundamentals</strong> に「End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel」が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2026-02">2026.02</time>
+            <span class="news-text">
+              <span lang-en><strong>電子情報通信学会論文誌</strong> published our paper on integrating V2X and visible light communication for autonomous driving.</span>
+              <span lang-ja><strong>電子情報通信学会論文誌</strong>に、自動運転に向けたV2Xと可視光通信の連携に関する論文が掲載されました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-10">2025.10</time>
+            <span class="news-text">
+              <span lang-en>Two papers on deep learning for polar coded modulation and eBCH-polar decoding were presented at <strong>IEEE VTC2025-Fall</strong>.</span>
+              <span lang-ja><strong>IEEE VTC2025-Fall</strong> で、深層学習を用いたポーラ符号化変調とeBCH-polar符号の復号に関する論文2件を発表しました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-06">2025.06</time>
+            <span class="news-text">
+              <span lang-en>Two papers on vehicular VLC and distance estimation with event cameras were presented at the <strong>IEEE Intelligent Vehicles Symposium (IV 2025)</strong>.</span>
+              <span lang-ja><strong>IEEE Intelligent Vehicles Symposium 2025</strong> で、イベントカメラを用いた車両用可視光通信と距離推定に関する論文2件を発表しました。</span>
+            </span>
+          </li>
+          <li class="news-item">
+            <time class="news-date" datetime="2025-04">2025.04</time>
+            <span class="news-text">
+              <span lang-en>Received a <strong>JSPS Grant-in-Aid (C)</strong> for “Theoretical Analysis and Code Design for Image Sensor Communication Based on Information Spectrum” (2025–2029).</span>
+              <span lang-ja><strong>科研費 基盤研究(C)</strong> に「情報スペクトルに基づくイメージセンサ通信の理論解析と符号設計」が採択されました（2025–2029年）。</span>
+            </span>
+          </li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -1136,6 +1159,7 @@
     // Keep the visible entry in view when translated content above it reflows.
     const navBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
     const entries = document.querySelectorAll(
+      '#news .sec-body > .news-list li, #news details[open] li, ' +
       '#student-presentations[open] :is(summary, p, h3, li), .compact-section summary, ' +
       '.compact-section details[open] li, #contact .contact-primary, #contact .contact-tile'
     );
