@@ -1053,7 +1053,16 @@
     const japanese = body.classList.contains('lang-ja');
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
+    // Keep the selected language when entering either research area.
+    document.querySelectorAll('#research .project-item a').forEach(a => {
+      const target = new URL(a.href);
+      if (japanese) target.searchParams.set('lang', 'ja');
+      else target.searchParams.delete('lang');
+      a.href = target.href;
+    });
   }
+
+  if (new URLSearchParams(location.search).get('lang') === 'ja') toggleLang();
 
   // Mark the section in view in the top bar.
   (function () {

@@ -3,163 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signature Code Theory | Shan Lu</title>
-  <meta name="description" content="Signature codes and uniquely decodable codes for the multiple-access adder channel, and their extension to unsourced random access. Shan Lu, Nagoya University." />
+  <title>Information Theory and Coding for Reliable Communications | Shan Lu</title>
+  <meta name="description" content="Shan Lu studies signature codes, unsourced random access, unequal error protection, and learning-assisted decoding at Nagoya University." />
   <link rel="canonical" href="https://shanlu-nagoya.github.io/projects/signature-code/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Signature Code Theory | Shan Lu" />
-  <meta property="og:description" content="Signature codes and uniquely decodable codes for the multiple-access adder channel, and their extension to unsourced random access. Shan Lu, Nagoya University." />
+  <meta property="og:title" content="Information Theory and Coding for Reliable Communications | Shan Lu" />
+  <meta property="og:description" content="Shan Lu studies signature codes, unsourced random access, unequal error protection, and learning-assisted decoding at Nagoya University." />
   <meta property="og:url" content="https://shanlu-nagoya.github.io/projects/signature-code/" />
   <meta property="og:image" content="https://shanlu-nagoya.github.io/photo.jpg" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-    :root {
-      --bg: #faf8f4;
-      --card: #ffffff;
-      --border: #e5dfd5;
-      --cyan: #0284c7;
-      --purple: #7c3aed;
-      --text: #1a2332;
-      --muted: #7a8694;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      background:
-        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(2,132,199,0.08), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center;
-      height: 60px; padding: 0 2.5rem;
-      background: rgba(250,248,244,0.92);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan); letter-spacing: 0.1em;
-      text-decoration: none;
-    }
-    .nav-right { display: flex; gap: 1.5rem; }
-    .nav-right a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.85rem;
-    }
-    main {
-      width: min(980px, calc(100% - 44px));
-      margin: 0 auto;
-      padding: 138px 0 80px;
-    }
-    .breadcrumb {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-bottom: 1.2rem;
-    }
-    .breadcrumb a { color: var(--cyan); text-decoration: none; }
-    .badge {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      padding: 4px 16px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      color: var(--cyan);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-    }
-    h1 {
-      max-width: 820px;
-      font-size: clamp(2.7rem, 6vw, 5rem);
-      line-height: 1.08;
-      margin-bottom: 1.1rem;
-    }
-    .hl {
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .lead {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 2rem;
-    }
-    .card {
-      max-width: 760px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .card h3 { color: var(--text); font-size: 1rem; margin-bottom: 0.4rem; }
-    h2 { font-size: 1.4rem; margin: 2.4rem 0 1rem; }
-    .pubs { max-width: 820px; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
-    .pubs strong { color: var(--cyan); }
-    .pubs em { color: var(--muted); }
-    .pubs a, .back a { color: var(--text); text-decoration-color: var(--cyan); text-underline-offset: 3px; }
-    .back { margin-top: 2rem; font-size: 0.88rem; }
-    @media (max-width: 720px) {
-      nav { padding: 0 1rem; }
-      .nav-right { gap: 0.9rem; }
-    }
-  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+JP:wght@600&display=swap" />
   <link rel="stylesheet" href="../../assets/site.css" />
+  <link rel="stylesheet" href="../../assets/research.css" />
+  <script>if (new URLSearchParams(location.search).get('lang') === 'ja') document.documentElement.lang = 'ja';</script>
+  <script src="../../assets/research.js" defer></script>
 </head>
 <body>
-  <nav>
-    <a href="../../index.html" class="nav-logo">Shan Lu</a>
-    <div class="nav-right">
-      <a href="../../index.html#research">Research</a>
-      <a href="../../index.html#publications">Publications</a>
-      <a href="../../index.html#contact">Contact</a>
+  <a href="#vision" class="skip"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
+  <nav aria-label="Main">
+    <div class="wrap bar">
+      <a class="nav-logo" data-local href="../../index.html">Shan Lu</a>
+      <button class="menu" aria-label="Menu" aria-controls="nav-items" aria-expanded="false" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path class="bars" d="M3 5h18M3 12h18M3 19h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div class="nav-items" id="nav-items">
+        <a href="../../index.html#research" data-local><span lang="en">Research overview</span><span lang="ja">研究一覧</span></a>
+        <a href="#signature"><span lang="en">Topics</span><span lang="ja">研究テーマ</span></a>
+        <a href="#architecture"><span lang="en">Framework</span><span lang="ja">研究の枠組み</span></a>
+        <a href="#publications"><span lang="en">Papers</span><span lang="ja">論文</span></a>
+        <a href="../../index.html#contact" data-local><span lang="en">Contact</span><span lang="ja">連絡先</span></a>
+      </div>
+      <button class="lang-btn" type="button"><span lang="en">日本語</span><span lang="ja">English</span></button>
     </div>
   </nav>
-
-  <main>
-    <div class="breadcrumb"><a href="../../index.html">shanlu.research</a> › Projects › Signature Code</div>
-    <div class="badge">MULTIPLE-ACCESS · CODING THEORY</div>
-    <h1>Signature Code Theory for <span class="hl">Multiple-Access Communication</span></h1>
-    <p class="lead">When many users transmit at once over a shared channel, how can the receiver tell who sent what — without coordination, and with as little redundancy as possible? This project studies that question through code design for the multiple-access adder channel and its modern successor, unsourced random access.</p>
-
-    <h2>Research threads</h2>
-    <div class="card">
-      <h3>1. Uniquely decodable and signature codes for the adder channel</h3>
-      <p>In the T-user multiple-access adder channel, the receiver observes the sum of all users' codewords. A signature code assigns each user a codeword set so that every sum is uniquely decodable. We developed recursive and generalized constructions of multiary (k-ary) signature codes, including error-correcting families for the noisy adder channel and constructions with arbitrary code length.</p>
+  <header>
+    <div class="wrap intro">
+      <div>
+        <p class="kicker"><span lang="en">Research 01</span><span lang="ja">研究領域 01</span></p>
+        <h1><span lang="en">Information Theory and Coding for Reliable Communications</span><span lang="ja">高信頼通信のための情報理論と符号理論</span></h1>
+        <p class="question"><span lang="en">When many devices transmit at once, how can a receiver recover the messages that matter most?</span><span lang="ja">多数の端末が同時に送信するとき、特に重要なメッセージをどうすれば確実に取り出せるだろうか。</span></p>
+        <div class="actions">
+          <a href="#signature" class="primary"><span lang="en">Research topics ↓</span><span lang="ja">研究テーマ ↓</span></a>
+          <a href="#publications"><span lang="en">Selected papers ↓</span><span lang="ja">代表論文 ↓</span></a>
+        </div>
+      </div>
+      <figure class="art">
+        <div aria-hidden="true"><svg viewBox="0 0 520 260" aria-hidden="true" class="wave">
+     <rect x="156" y="10" width="42" height="245" rx="4" fill="#94ccde" opacity=".13"/><rect x="324" y="10" width="42" height="245" rx="4" fill="#94ccde" opacity=".13"/>
+     <path stroke="#547080" stroke-dasharray="3 5" d="M72 57H492M72 128H492M72 224H492"/>
+     <g fill="#8ddbe4" font-family="monospace" font-size="21">
+       <text x="9" y="52">A</text>
+       <path d="M72 29h42V57h42V29h42V29h42V57h42V57h42V29h42V57h42V29h42V57h42" stroke="#8ddbe4" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+       <text x="93" y="78" text-anchor="middle">1</text><text x="135" y="78" text-anchor="middle">0</text><text x="177" y="78" text-anchor="middle">1</text><text x="219" y="78" text-anchor="middle">1</text><text x="261" y="78" text-anchor="middle">0</text><text x="303" y="78" text-anchor="middle">0</text><text x="345" y="78" text-anchor="middle">1</text><text x="387" y="78" text-anchor="middle">0</text><text x="429" y="78" text-anchor="middle">1</text><text x="471" y="78" text-anchor="middle">0</text>
+     </g>
+<g fill="#ffc77a" font-family="monospace" font-size="21">
+       <text x="9" y="123">B</text>
+       <path d="M72 128h42V100h42V100h42V128h42V100h42V128h42V100h42V100h42V128h42V100h42" stroke="#ffc77a" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+       <text x="93" y="149" text-anchor="middle">0</text><text x="135" y="149" text-anchor="middle">1</text><text x="177" y="149" text-anchor="middle">1</text><text x="219" y="149" text-anchor="middle">0</text><text x="261" y="149" text-anchor="middle">1</text><text x="303" y="149" text-anchor="middle">0</text><text x="345" y="149" text-anchor="middle">1</text><text x="387" y="149" text-anchor="middle">1</text><text x="429" y="149" text-anchor="middle">0</text><text x="471" y="149" text-anchor="middle">1</text>
+     </g>
+<g fill="#eef4fb" font-family="monospace" font-size="21">
+       <text x="9" y="219">Σ</text>
+       <path d="M72 196h42V196h42V168h42V196h42V196h42V224h42V168h42V196h42V196h42V196h42" stroke="#eef4fb" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+       <text x="93" y="245" text-anchor="middle">1</text><text x="135" y="245" text-anchor="middle">1</text><text x="177" y="245" text-anchor="middle">2</text><text x="219" y="245" text-anchor="middle">1</text><text x="261" y="245" text-anchor="middle">1</text><text x="303" y="245" text-anchor="middle">0</text><text x="345" y="245" text-anchor="middle">2</text><text x="387" y="245" text-anchor="middle">1</text><text x="429" y="245" text-anchor="middle">1</text><text x="471" y="245" text-anchor="middle">1</text>
+     </g>
+   </svg></div>
+        <figcaption><span lang="en">Two binary signals and their sum on an adder channel.</span><span lang="ja">加算通信路における二つの二値信号とその和。</span></figcaption>
+      </figure>
     </div>
-    <div class="card">
-      <h3>2. Learning-aided signature codes for fading channels</h3>
-      <p>Classical constructions assume a noiseless or Gaussian sum. For Rayleigh-fading multiple-access channels, we combine signature codes with deep-learning decoders (DNN, BNN, and TISTA-based) to jointly identify active users and estimate their channels, and design the codes end to end.</p>
-    </div>
-    <div class="card">
-      <h3>3. Unsourced random access</h3>
-      <p>In massive machine-type communication, all users share one codebook and the receiver only needs the list of transmitted messages. We improve coded compressed sensing schemes by raising the survival probability of messages through tree decoding and by increasing the maximum number of tolerable active users.</p>
-    </div>
-
-    <h2>Key publications</h2>
-    <ul class="pubs">
-      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature code for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, 2015.</li>
-      <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a>," <em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, 2013.</li>
-      <li><strong>S. Lu</strong>, J. Cheng, W. Hou, and Y. Watanabe, "<a href="https://ieeexplore.ieee.org/document/6620508/" target="_blank">Generalized construction of signature code for T-user multiple-access adder channel</a>," in <em>Proc. IEEE ISIT</em>, 2013.</li>
-      <li><strong>S. Lu</strong>, W. Hou, J. Cheng, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/8613495/" target="_blank">A new kind of nonbinary uniquely decodable codes with arbitrary code length for multiple-access adder channel</a>," in <em>Proc. IEEE ITW</em>, 2018.</li>
-      <li><strong>S. Lu</strong>, W. Hou, J. Cheng, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/8849304/" target="_blank">Multi-user UD k-ary codes recursively constructed from short-length multiary codes for multiple-access adder channel</a>," in <em>Proc. IEEE ISIT</em>, 2019. [<a href="https://arxiv.org/abs/1901.06757" target="_blank">arXiv</a>]</li>
-      <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "End-to-end machine-learning-aided signature code for multi-access Rayleigh fading channel," <em>IEICE Trans. Fundamentals</em>, vol. E109-A, no. 3, 2026.</li>
-      <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank">BNNs- and TISTA-based signature code design for user identification and channel estimation over multiple-access channel with Rayleigh fading</a>," in <em>Proc. IEEE ITW</em>, 2023.</li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved survival probability for coded compressed sensing in unsourced random access</a>," in <em>Proc. ISITA</em>, 2022. <strong>Young Researcher Best Paper Award.</strong></li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "Enhancing the maximum tolerable number of active users for unsourced random access," in <em>Proc. IEEE ISIT</em>, 2024.</li>
-    </ul>
-    <p class="back"><a href="../../index.html#publications">← Full publication list</a></p>
+  </header>
+  <main class="wrap">
+    <section class="chapter" id="vision">
+      <h2><span lang="en">Research vision</span><span lang="ja">研究ビジョン</span></h2>
+      <div><div class="prose"><p><span lang="en">A short warning and a routine sensor update may share the same channel. A low average error rate can still hide frequent losses of the warning. I study how much redundancy is needed to protect each class of message when the blocklength is fixed.</span><span lang="ja">短い警告と定期的なセンサ情報が同じ通信路を使う場合、平均誤り率が低くても、警告だけが頻繁に失われることがある。符号長を固定したとき、メッセージの重要度に応じた信頼性を得るために、どれだけの冗長性が必要かを研究している。</span></p>
+        <p><span lang="en">Two questions guide this work. Which combinations of simultaneous transmissions can a receiver distinguish? And when exact recovery is difficult, how should we allocate protection across messages?</span><span lang="ja">同時に送られた信号の組合せをどこまで識別できるか。すべてを正しく復号するのが難しいとき、どのメッセージをどの程度保護すべきか。この二つの問いから符号設計を考える。</span></p></div></div>
+    </section>
+    <section class="chapter" id="signature">
+      <h2><span lang="en">Research topics</span><span lang="ja">研究テーマ</span></h2>
+      <div><div class="cards">
+          <article class="topic">
+            <span class="topic-num">01</span>
+            <h3 id="topic-1"><span lang="en">Signature codes and multiple access</span><span lang="ja">シグネチャ符号と多元接続</span></h3>
+            <p><span lang="en">On an adder channel, the receiver sees the sum of several codewords. We construct multiary codes so that distinct user combinations give distinct sums. Our work includes recursive constructions, flexible code lengths, and error correction for noisy channels.</span><span lang="ja">加算通信路では、複数の符号語の和が受信される。送信者ごとの符号語の組合せを和から一意に復元できるよう、多元符号を設計する。再帰的構成法、任意の符号長への拡張、雑音に対する誤り訂正を研究している。</span></p>
+            <a href="#papers-1" aria-describedby="topic-1"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">02</span>
+            <h3 id="topic-2"><span lang="en">Unsourced random access</span><span lang="ja">送信者の識別を必要としないランダムアクセス</span></h3>
+            <p><span lang="en">All devices share a codebook. The receiver needs a list of messages, regardless of who sent them. We study how to keep correct candidates in the decoding tree and how many active devices a coded compressed sensing scheme can support.</span><span lang="ja">全端末が一つの符号帳を共有し、受信機は送信者を特定せずにメッセージのリストを復元する。符号化圧縮センシングを用い、木構造の復号過程で正しい候補を残す方法と、同時に送信できる端末数の上限を調べる。</span></p>
+            <a href="#papers-2" aria-describedby="topic-2"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">03</span>
+            <h3 id="topic-3"><span lang="en">Unequal error protection</span><span lang="ja">不均一誤り保護</span></h3>
+            <p><span lang="en">A warning may need a lower error probability than a status update. We study layered code constructions that give different messages different levels of protection, and examine the trade-off at a fixed blocklength.</span><span lang="ja">警告には通常の状態通知よりも低い誤り率が求められる。メッセージごとに保護の強さを変える階層的な符号構成法を研究し、一定の符号長のもとで各クラスの誤り率の関係を調べる。</span></p>
+            <a href="#papers-3" aria-describedby="topic-3"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">04</span>
+            <h3 id="topic-4"><span lang="en">Learning-assisted coding and decoding</span><span lang="ja">機械学習を用いた符号化と復号</span></h3>
+            <p><span lang="en">Fading changes the strength of each user’s signal. We combine signature codes with neural decoders to identify active users and estimate their channels jointly. We also study how to learn the code and decoder together.</span><span lang="ja">フェージングによって各ユーザの信号強度は変動する。シグネチャ符号とニューラル復号器を組み合わせ、アクティブユーザの識別と通信路推定を同時に行う。符号と復号器を一体として学習する手法も研究している。</span></p>
+            <a href="#papers-4" aria-describedby="topic-4"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+        </div></div>
+    </section>
+    <section class="chapter" id="architecture">
+      <h2><span lang="en">Research framework</span><span lang="ja">研究の枠組み</span></h2>
+      <div><ol class="flow fork">
+          <li><strong><span lang="en">Set the limits</span><span lang="ja">制約条件を定める</span></strong><p><span lang="en">Fix the blocklength, number of active users, and target error probabilities.</span><span lang="ja">符号長、同時送信者数、目標誤り率を定める。</span></p></li>
+          <li><strong><span lang="en">Design the code</span><span lang="ja">符号を設計する</span></strong><p><span lang="en">Choose codewords and a decoding rule under these constraints.</span><span lang="ja">制約に合わせて符号語と復号規則を選ぶ。</span></p></li>
+          <li><strong><span lang="en">Separate users</span><span lang="ja">ユーザを識別する</span></strong><p><span lang="en">Distinguish overlapping transmissions.</span><span lang="ja">重なった信号を分離する。</span></p></li>
+          <li><strong><span lang="en">Protect messages</span><span lang="ja">重要な情報を保護する</span></strong><p><span lang="en">Give critical messages stronger protection.</span><span lang="ja">重要度に応じて保護の強さを変える。</span></p></li>
+          <li><strong><span lang="en">Evaluate reliability</span><span lang="ja">信頼性を評価する</span></strong><p><span lang="en">Compare the error rate for each message class with its target.</span><span lang="ja">メッセージのクラスごとに誤り率を目標値と比較する。</span></p></li>
+        </ol></div>
+    </section>
+    <section class="chapter" id="publications">
+      <h2><span lang="en">Selected publications</span><span lang="ja">代表論文</span></h2>
+      <div>
+        <div class="group" id="papers-1">
+          <h3>01 · <span lang="en">Signature codes and multiple access</span><span lang="ja">シグネチャ符号と多元接続</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/8849304/" target="_blank" rel="noopener">Multi-user UD k-ary codes recursively constructed from short-length multiary codes for multiple-access adder channel</a></cite>
+              <div><strong>S. Lu</strong>, W. Hou, J. Cheng, and H. Kamabe</div>
+              <div class="meta"><span><em>Proc. IEEE ISIT</em>, 2019.</span><a href="https://ieeexplore.ieee.org/document/8849304/" target="_blank" rel="noopener">IEEE ↗</a><a href="https://arxiv.org/abs/1901.06757" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/8613495/" target="_blank" rel="noopener">A new kind of nonbinary uniquely decodable codes with arbitrary code length for multiple-access adder channel</a></cite>
+              <div><strong>S. Lu</strong>, W. Hou, J. Cheng, and H. Kamabe</div>
+              <div class="meta"><span><em>Proc. IEEE ITW</em>, 2018.</span><a href="https://ieeexplore.ieee.org/document/8613495/" target="_blank" rel="noopener">IEEE ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank" rel="noopener">A family of (k+1)-ary signature code for noisy multiple-access adder channel</a></cite>
+              <div><strong>S. Lu</strong>, W. Hou, and J. Cheng</div>
+              <div class="meta"><span><em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, 2015.</span><a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank" rel="noopener">IEEE ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank" rel="noopener">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a></cite>
+              <div><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe</div>
+              <div class="meta"><span><em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, 2013.</span><a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank" rel="noopener">J-STAGE ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/6620508/" target="_blank" rel="noopener">Generalized construction of signature code for T-user multiple-access adder channel</a></cite>
+              <div><strong>S. Lu</strong>, J. Cheng, W. Hou, and Y. Watanabe</div>
+              <div class="meta"><span><em>Proc. IEEE ISIT</em>, 2013.</span><a href="https://ieeexplore.ieee.org/document/6620508/" target="_blank" rel="noopener">IEEE ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-2">
+          <h3>02 · <span lang="en">Unsourced random access</span><span lang="ja">送信者の識別を必要としないランダムアクセス</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank" rel="noopener">Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access</a></cite>
+              <div><strong>S. Lu</strong> and H. Kamabe</div>
+              <div class="meta"><span><em>Proc. IEEE ISIT</em>, Athens, Greece, pp. 3195–3200, Jul. 2024.</span><a href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank" rel="noopener">DOI ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank" rel="noopener">Improved survival probability for coded compressed sensing in unsourced random access</a></cite>
+              <div><strong>S. Lu</strong> and H. Kamabe</div>
+              <div class="meta"><span><em>Proc. ISITA</em>, 2022.</span><a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank" rel="noopener">IEEE ↗</a><span class="tag"><span lang="en">Young Researcher Best Paper Award</span><span lang="ja">若手研究者最優秀論文賞</span></span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-3">
+          <h3>03 · <span lang="en">Unequal error protection</span><span lang="ja">不均一誤り保護</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://arxiv.org/abs/2605.23390" target="_blank" rel="noopener">Layered Construction of Message-Wise Unequal Error Protection Codes</a></cite>
+              <div>Q. Lu, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>arXiv:2605.23390</em>, 2026.</span><a href="https://arxiv.org/abs/2605.23390" target="_blank" rel="noopener">arXiv ↗</a><span class="tag"><span lang="en">Preprint</span><span lang="ja">プレプリント</span></span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-4">
+          <h3>04 · <span lang="en">Learning-assisted coding and decoding</span><span lang="ja">機械学習を用いた符号化と復号</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1587/transfun.2025TAP0018" target="_blank" rel="noopener">End-to-End Machine-Learning-Aided Signature Code for Multi-Access Rayleigh Fading Channel</a></cite>
+              <div>L. Wei, <strong>S. Lu</strong>, and H. Kamabe</div>
+              <div class="meta"><span><em>IEICE Trans. Fundamentals</em>, vol. E109-A, no. 3, pp. 414–423, Mar. 2026.</span><a href="https://doi.org/10.1587/transfun.2025TAP0018" target="_blank" rel="noopener">DOI ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank" rel="noopener">BNNs- and TISTA-based signature code design for user identification and channel estimation over multiple-access channel with Rayleigh fading</a></cite>
+              <div>L. Wei, <strong>S. Lu</strong>, and H. Kamabe</div>
+              <div class="meta"><span><em>Proc. IEEE ITW</em>, 2023.</span><a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank" rel="noopener">IEEE ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <a href="../../index.html#publications" data-local class="all"><span lang="en">Full publication list →</span><span lang="ja">研究業績一覧 →</span></a></div>
+    </section>
+    <section class="chapter" id="project-pages">
+      <h2><span lang="en">Related projects</span><span lang="ja">関連プロジェクト</span></h2>
+      <div><div class="cards">
+          <a class="related" href="../physical-ai-communication/index.html" data-local>
+            <h3><span lang="en">Optical Wireless Communications and Physical AI</span><span lang="ja">光無線通信とフィジカルAI</span></h3>
+            <p><span lang="en">How do interference and motion affect messages sent from LEDs to a camera?</span><span lang="ja">干渉や移動は、LEDからカメラに届く情報にどう影響するか。</span></p>
+            <span class="more"><span lang="en">Explore project</span><span lang="ja">プロジェクトを見る</span> →</span>
+          </a>
+          <a class="related" href="../light-trail/index.html">
+            <h3><span lang="en">Light Trail</span><span lang="ja">光軌跡プロジェクト</span></h3>
+            <p><span lang="en">Explore the geometry of a rotating LED, intersymbol interference, and bit errors in camera reception.</span><span lang="ja">回転するLEDが描く光軌跡の幾何学と、カメラ受信時のシンボル間干渉やビット誤りを調べる。</span></p>
+            <span class="more"><span lang="en">Explore project</span><span lang="ja">プロジェクトを見る</span> →</span>
+          </a>
+        </div></div>
+    </section>
   </main>
+  <section id="impact" class="join">
+    <div class="wrap">
+      <h2><span lang="en">Join our research</span><span lang="ja">研究への参加・共同研究</span></h2>
+      <p><span lang="en">Interested in code design, multiuser decoding, or the reliability of short messages? Explore Ph.D. and postdoctoral opportunities, or contact me about a research collaboration.</span><span lang="ja">符号設計、多ユーザ復号、短いメッセージの信頼性について研究したい方は、博士後期課程・ポスドクの募集情報をご覧ください。共同研究のご相談も歓迎します。</span></p>
+      <div class="actions">
+        <a href="../../phd/" data-local class="primary"><span lang="en">Ph.D. &amp; postdoc positions →</span><span lang="ja">博士後期課程・ポスドク募集 →</span></a>
+        <a href="../../index.html#contact" data-local><span lang="en">Contact Shan Lu →</span><span lang="ja">お問い合わせ →</span></a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap end">
+      <span>© <span lang="en">Shan Lu · Nagoya University</span><span lang="ja">路 姍 · 名古屋大学</span></span>
+      <a href="../../index.html#research" data-local><span lang="en">← All research areas</span><span lang="ja">← 研究一覧へ</span></a>
+    </div>
+  </footer>
 </body>
 </html>

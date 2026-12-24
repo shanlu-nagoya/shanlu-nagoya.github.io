@@ -3,415 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physical AI Communication | Shan Lu</title>
-  <meta name="description" content="Physical AI Communication research vision by Shan Lu: communication through light, imaging, physical models, and AI-native receivers toward 6G." />
+  <title>Optical Wireless Communications and Physical AI | Shan Lu</title>
+  <meta name="description" content="Shan Lu studies optical camera communication, light trails, event cameras, and low-latency V2X for cooperative perception at Nagoya University." />
   <link rel="canonical" href="https://shanlu-nagoya.github.io/projects/physical-ai-communication/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Physical AI Communication | Shan Lu" />
-  <meta property="og:description" content="Physical AI Communication research vision by Shan Lu: communication through light, imaging, physical models, and AI-native receivers toward 6G." />
+  <meta property="og:title" content="Optical Wireless Communications and Physical AI | Shan Lu" />
+  <meta property="og:description" content="Shan Lu studies optical camera communication, light trails, event cameras, and low-latency V2X for cooperative perception at Nagoya University." />
   <meta property="og:url" content="https://shanlu-nagoya.github.io/projects/physical-ai-communication/" />
   <meta property="og:image" content="https://shanlu-nagoya.github.io/photo.jpg" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
-
-    :root {
-      --bg: #faf8f4;
-      --bg2: #f3efe8;
-      --card: #ffffff;
-      --border: #e5dfd5;
-      --cyan: #0284c7;
-      --teal: #00aacc;
-      --blue: #003b8e;
-      --purple: #7c3aed;
-      --text: #1a2332;
-      --muted: #7a8694;
-      --glow: 0 4px 24px rgba(2,132,199,0.12);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.5rem; height: 60px;
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
-    }
-    .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem; color: var(--cyan); letter-spacing: 0.1em;
-      text-decoration: none;
-    }
-    .nav-right { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-right a {
-      color: var(--muted); text-decoration: none;
-      font-size: 0.85rem; letter-spacing: 0.04em;
-      transition: color 0.2s;
-    }
-    .nav-right a:hover { color: var(--cyan); }
-    .lang-btn {
-      background: transparent;
-      border: 1px solid var(--cyan);
-      color: var(--cyan); padding: 5px 14px; border-radius: 4px;
-      cursor: pointer; font-size: 0.8rem; letter-spacing: 0.06em;
-      transition: all 0.2s; font-family: inherit;
-    }
-    .lang-btn:hover { background: var(--cyan); color: #fff; }
-
-    .hero {
-      min-height: 94vh;
-      padding: 118px 2rem 70px;
-      background:
-        radial-gradient(ellipse 80% 48% at 64% 20%, rgba(2,132,199,0.10) 0%, transparent 70%),
-        radial-gradient(ellipse 56% 34% at 88% 76%, rgba(124,58,237,0.07) 0%, transparent 62%),
-        var(--bg);
-      position: relative;
-      overflow: hidden;
-    }
-    .grid-lines {
-      position: absolute; inset: 0; z-index: 0;
-      background-image:
-        linear-gradient(rgba(2,132,199,0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(2,132,199,0.055) 1px, transparent 1px);
-      background-size: 58px 58px;
-      mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, black 16%, transparent 100%);
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      max-width: 1120px; margin: 0 auto;
-      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.86fr);
-      gap: 54px; align-items: center;
-    }
-    .breadcrumb {
-      font-size: 0.82rem; color: var(--muted); margin-bottom: 1.2rem;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .breadcrumb a { color: var(--cyan); text-decoration: none; }
-    .hero-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem; color: var(--cyan);
-      border: 1px solid var(--border);
-      padding: 4px 16px; border-radius: 20px;
-      margin-bottom: 1.4rem; letter-spacing: 0.1em;
-      background: rgba(0,200,255,0.05);
-    }
-    h1 {
-      font-size: clamp(2.5rem, 5.8vw, 5.4rem);
-      font-weight: 700; line-height: 1.04;
-      margin-bottom: 1.2rem;
-      letter-spacing: 0;
-    }
-    .hl {
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-lead {
-      max-width: 680px; color: var(--muted);
-      font-size: 1.08rem; margin-bottom: 1.8rem;
-    }
-    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 10px 22px; border-radius: 4px;
-      text-decoration: none; font-size: 0.88rem;
-      font-weight: 600; transition: all 0.2s;
-    }
-    .btn-primary {
-      background: var(--cyan); color: white;
-      box-shadow: var(--glow);
-    }
-    .btn-outline {
-      border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.58);
-    }
-    .btn:hover { transform: translateY(-1px); }
-
-    .logo-panel {
-      min-height: 370px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.52);
-      border-radius: 12px;
-      box-shadow: 0 18px 48px rgba(26,35,50,0.08);
-      padding: 2rem;
-    }
-    .logo-mark { width: min(100%, 470px); height: auto; }
-    .trail-main {
-      fill: none; stroke: url(#trail); stroke-width: 12;
-      stroke-linecap: round; filter: url(#glowFilter);
-    }
-    .trail-motion {
-      fill: none; stroke: rgba(2,132,199,0.46);
-      stroke-width: 4; stroke-linecap: round;
-    }
-    .node { fill: var(--purple); filter: url(#glowFilter); }
-    .node-small { fill: var(--cyan); }
-    .logo-caption {
-      margin-top: -28px;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    main { max-width: 1040px; margin: 0 auto; padding: 0 2rem 5rem; }
-    section { padding: 4.5rem 0; border-top: 1px solid var(--border); }
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem; color: var(--cyan);
-      letter-spacing: 0.14em; margin-bottom: 0.8rem;
-    }
-    h2 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.12; margin-bottom: 1.1rem;
-    }
-    .desc {
-      color: var(--muted); max-width: 780px;
-      font-size: 1.03rem; margin-bottom: 2rem;
-    }
-    .grid-3 {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1rem; margin-top: 1.6rem;
-    }
-    .grid-2 {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 1rem; margin-top: 1.6rem;
-    }
-    .architecture-flow {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 0.7rem;
-      margin-top: 1.5rem;
-    }
-    .flow-step {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      min-height: 138px;
-    }
-    .flow-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: -0.55rem;
-      top: 50%;
-      width: 0.7rem;
-      height: 1px;
-      background: var(--cyan);
-      opacity: 0.5;
-    }
-    .flow-step .num {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-      font-size: 0.74rem;
-      margin-bottom: 0.5rem;
-    }
-    .flow-step h3 {
-      font-size: 0.95rem;
-      line-height: 1.25;
-      margin-bottom: 0.45rem;
-    }
-    .flow-step p {
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.55;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.4rem;
-      box-shadow: 0 10px 32px rgba(26,35,50,0.045);
-    }
-    a.card {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(2,132,199,0.42);
-      box-shadow: 0 14px 36px rgba(2,132,199,0.10);
-    }
-    .card h3 {
-      font-size: 1.08rem; margin-bottom: 0.6rem;
-    }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .card-link {
-      display: inline-block;
-      margin-top: 0.9rem;
-      color: var(--cyan);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .timeline {
-      display: grid; gap: 0.9rem; margin-top: 1.5rem;
-    }
-    .timeline-item {
-      display: grid; grid-template-columns: 140px 1fr;
-      gap: 1rem; padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .year {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan); font-weight: 600;
-    }
-    .pub-list {
-      list-style: none; margin-top: 1.4rem;
-    }
-    .pub-list li {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .project-link-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 1.4rem;
-    }
-    .project-link-card {
-      display: block;
-      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(243,248,252,0.92));
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.4rem;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 10px 32px rgba(26,35,50,0.045);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .project-link-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(2,132,199,0.42);
-      box-shadow: 0 14px 36px rgba(2,132,199,0.10);
-    }
-    .project-link-card .kicker {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      margin-bottom: 0.6rem;
-      text-transform: uppercase;
-    }
-    .project-link-card h3 { margin-bottom: 0.5rem; }
-    .project-link-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .impact-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.4rem;
-    }
-    .impact-item {
-      border-left: 3px solid var(--cyan);
-      background: rgba(255,255,255,0.62);
-      padding: 1rem 1.1rem;
-      border-radius: 0 10px 10px 0;
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .impact-item h3 { font-size: 1rem; margin-bottom: 0.4rem; }
-    .impact-item p { color: var(--muted); font-size: 0.92rem; }
-    footer {
-      text-align: center;
-      padding: 2.5rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-
-    [lang-ja] { display: none; }
-    body.lang-ja [lang-en] { display: none; }
-    .definition {
-      background: var(--card); border: 1px solid var(--border);
-      border-left: 3px solid var(--cyan); border-radius: 8px;
-      padding: 1.2rem 1.4rem; margin: 0 0 1.8rem;
-    }
-    .definition-label {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
-      color: var(--cyan); letter-spacing: 0.06em; margin-bottom: 0.5rem;
-    }
-    .definition-main { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 0.8rem; }
-    .definition-main strong { color: var(--cyan); }
-    .definition-list { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; line-height: 1.65; color: var(--text); }
-    .definition-note { font-size: 0.86rem; color: var(--muted); margin-top: 0.8rem; }
-    body.lang-ja [lang-ja] { display: inline; }
-    body.lang-ja p[lang-ja], body.lang-ja div[lang-ja] { display: block; }
-
-    @media (max-width: 860px) {
-      nav { padding: 0 1rem; }
-      .nav-right { gap: 0.8rem; }
-      .hero-content { grid-template-columns: 1fr; }
-      .logo-panel { min-height: 280px; }
-      .grid-3, .grid-2, .project-link-grid, .impact-list, .architecture-flow { grid-template-columns: 1fr; }
-      .flow-step:not(:last-child)::after { display: none; }
-      .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
-    }
-  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+JP:wght@600&display=swap" />
   <link rel="stylesheet" href="../../assets/site.css" />
+  <link rel="stylesheet" href="../../assets/research.css" />
+  <script>if (new URLSearchParams(location.search).get('lang') === 'ja') document.documentElement.lang = 'ja';</script>
+  <script src="../../assets/research.js" defer></script>
 </head>
-<body class="lang-en">
-
-<nav>
-  <a href="../../index.html" class="nav-logo">Shan Lu</a>
-  <div class="nav-right">
-    <a href="../../index.html#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
-    <a href="../../index.html#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
-    <a href="../../index.html#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
-    <button class="lang-btn" onclick="toggleLang()">JA / EN</button>
-  </div>
-</nav>
-
-<div class="hero">
-  <div class="grid-lines"></div>
-  <div class="hero-content">
-    <div>
-      <div class="breadcrumb">
-        <a href="../../index.html">shanlu.research</a> › <span lang-en>Projects</span><span lang-ja>プロジェクト</span> › Physical AI Communication
+<body>
+  <a href="#vision" class="skip"><span lang="en">Skip to content</span><span lang="ja">本文へ移動</span></a>
+  <nav aria-label="Main">
+    <div class="wrap bar">
+      <a class="nav-logo" data-local href="../../index.html">Shan Lu</a>
+      <button class="menu" aria-label="Menu" aria-controls="nav-items" aria-expanded="false" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path class="bars" d="M3 5h18M3 12h18M3 19h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div class="nav-items" id="nav-items">
+        <a href="../../index.html#research" data-local><span lang="en">Research overview</span><span lang="ja">研究一覧</span></a>
+        <a href="#signature"><span lang="en">Topics</span><span lang="ja">研究テーマ</span></a>
+        <a href="#architecture"><span lang="en">Framework</span><span lang="ja">研究の枠組み</span></a>
+        <a href="#publications"><span lang="en">Papers</span><span lang="ja">論文</span></a>
+        <a href="../../index.html#contact" data-local><span lang="en">Contact</span><span lang="ja">連絡先</span></a>
       </div>
-      <div class="hero-badge">
-        <span lang-en>Light · Imaging · AI-native 6G</span>
-        <span lang-ja>光 · イメージング · AIネイティブ6G</span>
-      </div>
-      <h1>
-        <span lang-en>Reinventing communication through <span class="hl">light, imaging, and AI.</span></span>
-        <span lang-ja><span class="hl">光・イメージング・AI</span>による通信の再設計</span>
-      </h1>
-      <p class="hero-lead">
-        <span lang-en>Physical AI Communication integrates physical models, optical/image-sensor measurements, and AI-native receivers toward robust 6G communication systems.</span>
-        <span lang-ja>Physical AI Communication は、物理モデル、光・イメージセンサ計測、AIネイティブ受信機を統合し、堅牢な6G通信システムを目指す研究構想です。</span>
-      </p>
-      <div class="hero-links">
-        <a href="#vision" class="btn btn-primary"><span lang-en>Research Vision</span><span lang-ja>研究ビジョン</span></a>
-        <a href="#architecture" class="btn btn-outline"><span lang-en>Architecture</span><span lang-ja>研究構造</span></a>
-        <a href="#evolution" class="btn btn-outline"><span lang-en>Research Evolution</span><span lang-ja>研究の展開</span></a>
-      </div>
+      <button class="lang-btn" type="button"><span lang="en">日本語</span><span lang="ja">English</span></button>
     </div>
-
-    <div class="logo-panel" aria-label="Light-Trail Infinity logo">
+  </nav>
+  <header>
+    <div class="wrap intro">
       <div>
-        <svg class="logo-mark" viewBox="0 0 520 260" role="img">
+        <p class="kicker"><span lang="en">Research 02</span><span lang="ja">研究領域 02</span></p>
+        <h1><span lang="en">Optical Wireless Communications and Physical AI</span><span lang="ja">光無線通信とフィジカルAI</span></h1>
+        <p class="question"><span lang="en">Can a vehicle’s camera read a signal from another vehicle in time to act on it?</span><span lang="ja">車載カメラは、別の車が光で送る情報を、判断に間に合うように読み取れるだろうか。</span></p>
+        <div class="actions">
+          <a href="#signature" class="primary"><span lang="en">Research topics ↓</span><span lang="ja">研究テーマ ↓</span></a>
+          <a href="#publications"><span lang="en">Selected papers ↓</span><span lang="ja">代表論文 ↓</span></a>
+        </div>
+      </div>
+      <figure class="art">
+        <div aria-hidden="true"><svg class="logo-mark" viewBox="0 0 520 260" role="img">
           <defs>
             <linearGradient id="trail" x1="52" y1="130" x2="468" y2="130" gradientUnits="userSpaceOnUse">
               <stop offset="0" stop-color="#003B8E"/>
@@ -432,238 +72,168 @@
           <circle class="node node-small" cx="122" cy="94" r="5"/>
           <circle class="node" cx="260" cy="130" r="7"/>
           <circle class="node node-small" cx="398" cy="166" r="5"/>
-        </svg>
-        <div class="logo-caption">Light-Trail Infinity</div>
-      </div>
+        </svg></div>
+        <figcaption><span lang="en">Light-Trail Infinity</span><span lang="ja">光の軌跡が描く無限大</span><button type="button" class="motion" aria-label="Pause light animation" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M4 2l10 6-10 6z"/></svg>
+      </button></figcaption>
+      </figure>
     </div>
-  </div>
-</div>
-
-<main>
-  <section id="vision">
-    <div class="section-label">Vision</div>
-    <h2>
-      <span lang-en>Physical models as the bridge between communication theory and AI.</span>
-      <span lang-ja>物理モデルを通信理論とAIの橋渡しにする</span>
-    </h2>
-    <p class="desc">
-      <span lang-en>The goal is not to replace theory with black-box learning, but to build AI-assisted communication systems whose design, data generation, and evaluation remain grounded in measurable physical phenomena.</span>
-      <span lang-ja>目標は理論をブラックボックス学習で置き換えることではなく、計測可能な物理現象に基づいて設計・データ生成・評価を行うAI支援型通信システムを構築することです。</span>
-    </p>
-    <div class="definition">
-      <div class="definition-label"><span lang-en>What is Physical AI Communication?</span><span lang-ja>Physical AI Communication とは</span></div>
-      <p class="definition-main">
-        <span lang-en>We use <strong>Physical AI communication</strong> to denote communication systems that both <em>serve</em> and are <em>designed by</em> AI agents operating in the physical world, grounded in physical channel models and digital twins.</span>
-        <span lang-ja><strong>Physical AI Communication</strong> とは、物理世界で動作する AI エージェント（車両・ロボットなど）に<em>奉仕し</em>、かつ AI によって<em>設計される</em>通信システムであり、その設計は物理的な通信路モデルとデジタルツインに基づきます。</span>
-      </p>
-      <ul class="definition-list">
-        <li>
-          <span lang-en><strong>Communication for Physical AI</strong> — low-latency, reliable links that let vehicles and robots share perception and coordinate decisions, such as V2X and collective perception.</span>
-          <span lang-ja><strong>Physical AI のための通信</strong> — 車両やロボットが認識結果を共有し、協調して判断するための低遅延・高信頼な通信（V2X、協調認識など）。</span>
-        </li>
-        <li>
-          <span lang-en><strong>Physical AI for communication</strong> — physical models and digital twins generate channel and environment data, and AI turns them into transceiver designs.</span>
-          <span lang-ja><strong>通信のための Physical AI</strong> — 物理モデルとデジタルツインで通信路・環境データを生成し、AI で送受信機を設計する。</span>
-        </li>
-      </ul>
-      <p class="definition-note">
-        <span lang-en>Optical camera communication connects the two: the camera that serves as the eye of a physical AI agent can also be its receiver.</span>
-        <span lang-ja>光カメラ通信は両者をつなぎます。Physical AI エージェントの「目」であるカメラは、そのまま受信機にもなり得ます。</span>
-      </p>
-    </div>
-    <div class="grid-3">
-      <a class="card" href="../light-trail/index.html">
-        <h3><span lang-en>Physical Phenomena</span><span lang-ja>物理現象</span></h3>
-        <p><span lang-en>Light-trails, image sensors, fading channels, geometry, and optical propagation.</span><span lang-ja>光軌跡、イメージセンサ、フェージング、幾何構造、光伝搬。</span></p>
-        <span class="card-link">Open theoretical modeling project →</span>
-      </a>
-      <div class="card">
-        <h3><span lang-en>Communication Systems</span><span lang-ja>通信システム</span></h3>
-        <p><span lang-en>ISI/BER analysis, signature codes, ML-aided coding, and optical-RF hybrid decisions.</span><span lang-ja>ISI/BER解析、シグネチャ符号、ML支援符号化、光-RFハイブリッド判断。</span></p>
-      </div>
-      <div class="card">
-        <h3><span lang-en>Future 6G Systems</span><span lang-ja>将来6Gシステム</span></h3>
-        <p><span lang-en>AI-native receivers, sensing-integrated systems, vehicular links, and satellite IoT access.</span><span lang-ja>AIネイティブ受信、センシング統合、車両通信、衛星IoTアクセス。</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <div class="section-label">Architecture</div>
-    <h2>
-      <span lang-en>A research building for physically grounded AI communication</span>
-      <span lang-ja>物理モデルに基づくAI通信の研究構造</span>
-    </h2>
-    <p class="desc">
-      <span lang-en>The long-term goal is to create a repeatable workflow that turns real optical and wireless environments into measurable data, calibrated models, AI-assisted designs, and communication systems that can be evaluated by both link-level and task-level metrics.</span>
-      <span lang-ja>長期的な目標は、実環境を計測データ、校正されたモデル、AI支援設計、通信システムへと接続し、リンクレベル指標とタスクレベル指標の両方で評価できる再利用可能な研究ワークフローを構築することです。</span>
-    </p>
-    <div class="architecture-flow">
-      <div class="flow-step">
-        <div class="num">01</div>
-        <h3><span lang-en>Physical Scene</span><span lang-ja>実環境</span></h3>
-        <p><span lang-en>Distance, angle, occlusion, ambient light, mobility, and human/vehicle context.</span><span lang-ja>距離、角度、遮蔽、外乱光、移動、人・車両の文脈。</span></p>
-      </div>
-      <div class="flow-step">
-        <div class="num">02</div>
-        <h3><span lang-en>Measurement</span><span lang-ja>計測</span></h3>
-        <p><span lang-en>Waveforms, images, SNR, BER, position, trajectories, and semantic labels.</span><span lang-ja>波形、画像、SNR、BER、位置、軌跡、意味ラベル。</span></p>
-      </div>
-      <div class="flow-step">
-        <div class="num">03</div>
-        <h3><span lang-en>Digital Twin</span><span lang-ja>デジタルツイン</span></h3>
-        <p><span lang-en>Physics-based models calibrated by data and supported by AI performance predictors.</span><span lang-ja>データで校正された物理モデルとAI性能予測。</span></p>
-      </div>
-      <div class="flow-step">
-        <div class="num">04</div>
-        <h3><span lang-en>Design Support</span><span lang-ja>設計支援</span></h3>
-        <p><span lang-en>Information selection, unequal protection, coding, waveform, and VLC-RF decisions.</span><span lang-ja>情報選択、UEP、符号、波形、VLC-RF併用判断。</span></p>
-      </div>
-      <div class="flow-step">
-        <div class="num">05</div>
-        <h3><span lang-en>System Evaluation</span><span lang-ja>評価</span></h3>
-        <p><span lang-en>BER, delay, reliability of critical information, and task success rate.</span><span lang-ja>BER、遅延、重要情報到達率、タスク成功率。</span></p>
-      </div>
-      <div class="flow-step">
-        <div class="num">06</div>
-        <h3><span lang-en>Shared Assets</span><span lang-ja>共有資産</span></h3>
-        <p><span lang-en>Datasets, code, simulation notebooks, project pages, and reproducible figures.</span><span lang-ja>データセット、コード、シミュレーション、プロジェクトページ、再現図。</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="signature">
-    <div class="section-label">Signature work</div>
-    <h2><span lang-en>Research threads</span><span lang-ja>主要な研究の流れ</span></h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>Signature Codes for Multiple-Access Channels</h3>
-        <p>k-ary signature codes and uniquely decodable codes for noisy multiple-access channels.</p>
-      </div>
-      <div class="card">
-        <h3>AI-native Decoding</h3>
-        <p>DNN-based decoders and iterative neural receivers for fading and multi-user channels.</p>
-      </div>
-      <a class="card" href="../light-trail/index.html">
-        <h3>Image Sensor Communication</h3>
-        <p>Rolling-shutter, event-camera, and vehicular visible light communication systems.</p>
-        <span class="card-link">Open Light Trail project →</span>
-      </a>
-      <div class="card">
-        <h3>Satellite OTFS & Massive Access</h3>
-        <p>OTFS-SDMA for massive grant-free random access in LEO satellite IoT systems.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="evolution">
-    <div class="section-label">Evolution</div>
-    <h2><span lang-en>Research evolution: 2013-2026</span><span lang-ja>研究展開：2013-2026</span></h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="year">2013-2015</div>
-        <div><h3>Communication Theory Foundations</h3><p>Signature codes, LDPC, and spatial coupling.</p></div>
-      </div>
-      <div class="timeline-item">
-        <div class="year">2016-2019</div>
-        <div><h3>Coding Theory Expansion</h3><p>RIO codes, polar x spatial coupling, UD k-ary codes, and 2D LDPC.</p></div>
-      </div>
-      <div class="timeline-item">
-        <div class="year">2020-2022</div>
-        <div><h3>AI x Communication</h3><p>DNN-based decoding and deep learning based positioning.</p></div>
-      </div>
-      <div class="timeline-item">
-        <div class="year">2023-2024</div>
-        <div><h3>Optical x Image Sensor</h3><p>Rolling-shutter VLC and ML-aided polar decoding.</p></div>
-      </div>
-      <div class="timeline-item">
-        <div class="year">2025-2026</div>
-        <div><h3>6G Physical AI</h3><p>Vehicular VLC, physical digital twins, and OTFS-SDMA for LEO satellite IoT.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="project-pages">
-    <div class="section-label">Project pages</div>
-    <h2>
-      <span lang-en>Concrete project pages connected to this research building</span>
-      <span lang-ja>この研究構想につながる具体的プロジェクト</span>
-    </h2>
-    <p class="desc">
-      <span lang-en>This page is the overall research architecture. The following pages document concrete implementations, papers, and project-level outputs within the same direction.</span>
-      <span lang-ja>このページは研究全体の構造を示す入口です。以下のページでは、同じ研究方向に属する具体的な実装、論文、プロジェクト成果を整理しています。</span>
-    </p>
-    <div class="project-link-grid">
-      <a class="project-link-card" href="../light-trail/index.html">
-        <div class="kicker">Image Sensor Communication</div>
-        <h3>
-          <span lang-en>Light Trail Project</span>
-          <span lang-ja>Light Trail プロジェクト</span>
-        </h3>
-        <p>
-          <span lang-en>Theoretical modeling for LED propeller-based image sensor communication, including light-trail geometry and BER/ISI analysis.</span>
-          <span lang-ja>LEDプロペラ型イメージセンサ通信の理論的モデリング、光軌跡の幾何構造、BER/ISI解析。</span>
-        </p>
-      </a>
-      <a class="project-link-card" href="../../index.html#research">
-        <div class="kicker">Research Overview</div>
-        <h3>
-          <span lang-en>Main research area summary</span>
-          <span lang-ja>主要研究領域の概要</span>
-        </h3>
-        <p>
-          <span lang-en>Return to the main homepage research section for the broader profile, publications, grants, and group information.</span>
-          <span lang-ja>ホームページの研究セクションに戻り、研究概要、論文、外部資金、研究室情報を確認できます。</span>
-        </p>
-      </a>
-    </div>
-  </section>
-
-  <section id="impact">
-    <div class="section-label">Impact path</div>
-    <h2>
-      <span lang-en>How this research is designed to travel beyond a single paper</span>
-      <span lang-ja>単一の論文を超えて研究を届けるために</span>
-    </h2>
-    <p class="desc">
-      <span lang-en>The research output should not stop at publication. Each representative work is organized as a visible research asset that can be read, reproduced, reused, and connected to collaboration.</span>
-      <span lang-ja>研究成果は論文だけで終わらせず、読める・再現できる・再利用できる・共同研究につながる研究資産として整理していきます。</span>
-    </p>
-    <div class="impact-list">
-      <div class="impact-item">
-        <h3><span lang-en>Project pages</span><span lang-ja>プロジェクトページ</span></h3>
-        <p><span lang-en>Each major paper becomes a readable page with problem, idea, evidence, code/data, and citation.</span><span lang-ja>主要論文を、問題・アイデア・根拠・コード/データ・引用情報を持つページにします。</span></p>
-      </div>
-      <div class="impact-item">
-        <h3><span lang-en>Reproducible assets</span><span lang-ja>再現可能な資産</span></h3>
-        <p><span lang-en>Simulation scripts, figures, datasets, and benchmark tasks make the work easier to build on.</span><span lang-ja>シミュレーション、図、データセット、ベンチマークにより、他者が発展させやすくします。</span></p>
-      </div>
-      <div class="impact-item">
-        <h3><span lang-en>Collaboration hooks</span><span lang-ja>共同研究への接点</span></h3>
-        <p><span lang-en>Open problems in V2X, optical sensing, AI receivers, and massive access are made explicit.</span><span lang-ja>V2X、光センシング、AI受信機、大規模アクセスの未解決問題を明確化します。</span></p>
+  </header>
+  <main class="wrap">
+    <section class="chapter" id="vision">
+      <h2><span lang="en">Research vision</span><span lang="ja">研究ビジョン</span></h2>
+      <div><div class="prose"><p><span lang="en">At an intersection, a vehicle may see a pedestrian who is hidden from another driver. Sharing that observation is useful only if it arrives before the driver needs to act. I study how optical links can support this kind of cooperative perception.</span><span lang="ja">交差点では、ある車から見える歩行者が、別の車の運転者には見えないことがある。その情報を共有するには、運転者が判断を下す前に届ける必要がある。こうした協調認識を支える光無線通信を研究している。</span></p>
+        <p><span lang="en">A camera can both observe the road and receive data from LEDs. We measure how motion and lighting affect reception, use the measurements to calibrate channel models, and investigate how learning can improve the receiver.</span><span lang="ja">カメラは道路状況を捉えると同時に、LEDからの信号を受信できる。移動や照明条件が受信に与える影響を計測し、そのデータで通信路モデルを校正しながら、機械学習による受信性能の向上を目指す。</span></p></div></div>
+    </section>
+    <section class="chapter" id="signature">
+      <h2><span lang="en">Research topics</span><span lang="ja">研究テーマ</span></h2>
+      <div><div class="cards">
+          <article class="topic">
+            <span class="topic-num">01</span>
+            <h3 id="topic-1"><span lang="en">Optical channel modeling</span><span lang="ja">光通信路のモデル化</span></h3>
+            <p><span lang="en">A moving LED leaves a trail during exposure. We model how the trail spreads across pixels and how adjacent symbols interfere, then relate the predicted interference to the bit error rate.</span><span lang="ja">露光中にLEDが移動すると、画像上に光の軌跡が残る。光が画素上に広がる様子と隣接するシンボル間の干渉をモデル化し、ビット誤り率との関係を解析する。</span></p>
+            <a href="#papers-1" aria-describedby="topic-1"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">02</span>
+            <h3 id="topic-2"><span lang="en">Optical camera communications</span><span lang="ja">光カメラ通信</span></h3>
+            <p><span lang="en">A rolling-shutter camera samples rows at different times. An event camera reports changes in brightness. We study how to recover data from multiple LEDs with each sensor and measure the delay in moving vehicles.</span><span lang="ja">ローリングシャッタカメラは行ごとに異なる時刻に光を捉え、イベントカメラは輝度変化を検出する。両方式で複数のLEDからデータを復元する方法を研究し、走行環境での遅延を計測する。</span></p>
+            <a href="#papers-2" aria-describedby="topic-2"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">03</span>
+            <h3 id="topic-3"><span lang="en">Intelligent V2X communications</span><span lang="ja">協調認識のためのV2X通信</span></h3>
+            <p><span lang="en">Which observations should a vehicle share when time is short? We investigate how to select information for safe intersection crossings and how visible light links can help vehicles perceive objects beyond their own field of view.</span><span lang="ja">時間が限られるとき、車両はどの観測情報を共有すべきか。交差点を安全に通過するための情報選択と、可視光通信を使って自車の視野外の物体を把握する協調認識を研究している。</span></p>
+            <a href="#papers-3" aria-describedby="topic-3"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+          <article class="topic">
+            <span class="topic-num">04</span>
+            <h3 id="topic-4"><span lang="en">Communication for Physical AI</span><span lang="ja">フィジカルAIのための通信</span></h3>
+            <p><span lang="en">Vehicles and robots use shared observations to decide how to move. We explore how digital twins calibrated with measurements can help train receivers and test whether a message arrives in time for a decision.</span><span lang="ja">車両やロボットは観測情報を共有して行動を決める。実測データで校正したデジタルツインを受信機の学習に活用し、判断に間に合うように情報が届くかを評価する方法を探る。</span></p>
+            <a href="#papers-4" aria-describedby="topic-4"><span lang="en">View papers</span><span lang="ja">関連論文</span> ↓</a>
+          </article>
+        </div></div>
+    </section>
+    <section class="chapter" id="architecture">
+      <h2><span lang="en">Research framework</span><span lang="ja">研究の枠組み</span></h2>
+      <div><ol class="flow">
+          <li><strong><span lang="en">Scene</span><span lang="ja">実環境</span></strong><p><span lang="en">Record distance, viewing angle, occlusion, ambient light, and motion.</span><span lang="ja">距離、角度、遮蔽、周囲光、動きを記録する。</span></p></li>
+          <li><strong><span lang="en">Measurement</span><span lang="ja">計測</span></strong><p><span lang="en">Capture images and event streams alongside the transmitted signals.</span><span lang="ja">送信信号とともに画像やイベント列を取得する。</span></p></li>
+          <li><strong><span lang="en">Channel model</span><span lang="ja">通信路モデル</span></strong><p><span lang="en">Calibrate the optical model and its digital twin with measurements.</span><span lang="ja">実測値から光通信路モデルとデジタルツインを校正する。</span></p></li>
+          <li><strong><span lang="en">Receiver design</span><span lang="ja">受信機設計</span></strong><p><span lang="en">Test coding, detection, and learning-assisted decoding.</span><span lang="ja">符号化、信号検出、機械学習を用いた復号を検討する。</span></p></li>
+          <li><strong><span lang="en">System evaluation</span><span lang="ja">システム評価</span></strong><p><span lang="en">Measure bit errors, latency, and whether critical messages arrive before a decision deadline.</span><span lang="ja">ビット誤り率、遅延、判断の期限までに重要な情報が届く確率を評価する。</span></p></li>
+        </ol>
+        <details class="eras">
+          <summary id="evolution"><span lang="en">Research evolution, 2013–2026</span><span lang="ja">研究の歩み（2013–2026年）</span></summary>
+          <dl><div><dt>2013–2015</dt><dd><span lang="en">Signature codes, LDPC codes, and spatial coupling.</span><span lang="ja">シグネチャ符号、LDPC符号、空間結合。</span></dd></div><div><dt>2016–2019</dt><dd><span lang="en">RIO codes, spatially coupled polar codes, uniquely decodable codes, and two-dimensional LDPC codes.</span><span lang="ja">RIO符号、空間結合ポーラ符号、一意復号可能符号、二次元LDPC符号。</span></dd></div><div><dt>2020–2022</dt><dd><span lang="en">Neural decoding and positioning with deep learning.</span><span lang="ja">ニューラル復号と深層学習による測位。</span></dd></div><div><dt>2023–2024</dt><dd><span lang="en">Rolling-shutter visible light communication and learning-assisted polar decoding.</span><span lang="ja">ローリングシャッタを用いた可視光通信と機械学習によるポーラ符号の復号。</span></dd></div><div><dt>2025–2026</dt><dd><span lang="en">Vehicular optical communication, physical digital twins, and satellite IoT access.</span><span lang="ja">車両向け光通信、物理モデルに基づくデジタルツイン、衛星IoTの多元接続。</span></dd></div></dl>
+        </details></div>
+    </section>
+    <section class="chapter" id="publications">
+      <h2><span lang="en">Selected publications</span><span lang="ja">代表論文</span></h2>
+      <div>
+        <div class="group" id="papers-1">
+          <h3>01 · <span lang="en">Optical channel modeling</span><span lang="ja">光通信路のモデル化</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank" rel="noopener">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a></cite>
+              <div>S. Asaoka, <strong>S. Lu</strong>, T. Yamazato, and Z. Tang</div>
+              <div class="meta"><span><em>IEEE Communications Letters</em>, 2026.</span><a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/2605.17272" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://arxiv.org/abs/2605.17375" target="_blank" rel="noopener">Channel Modeling and LED Spot Detection for Dense Image-Sensor Visible Light Communication</a></cite>
+              <div>T. Shi, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>arXiv:2605.17375</em>, 2026.</span><a href="https://arxiv.org/abs/2605.17375" target="_blank" rel="noopener">arXiv ↗</a><span class="tag"><span lang="en">Preprint</span><span lang="ja">プレプリント</span></span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-2">
+          <h3>02 · <span lang="en">Optical camera communications</span><span lang="ja">光カメラ通信</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1109/VTC2026-Spring68026.2026.11756798" target="_blank" rel="noopener">Real-world Latency Analysis of Vehicular Visible Light Communication with Multiple LED Transmitters and an Event-Based Camera</a></cite>
+              <div>R. Soga, T. Shimizu, S. Shiba, Q. Kong, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>Proc. IEEE VTC2026-Spring</em>, Jun. 2026.</span><a href="https://doi.org/10.1109/VTC2026-Spring68026.2026.11756798" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/2605.05541" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://doi.org/10.23919/comex.2025XBL0168" target="_blank" rel="noopener">V2X Visible Light Communication Using an LED Bar and a Rolling Shutter Image Sensor: A Demodulation Method with Complementary Use of Raw and Processed Images for Long-Range and High-Speed Mobile Environments</a></cite>
+              <div>R. Kondo, T. Shimizu, S. Shiba, K. Nakano, R. Soga, A. Sawada, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>IEICE Commun. Express</em>, vol. 15, no. 4, pp. 109–113, Apr. 2026.</span><a href="https://doi.org/10.23919/comex.2025XBL0168" target="_blank" rel="noopener">DOI ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/11097663/" target="_blank" rel="noopener">Evaluation of Mobile Environment for Vehicular Visible Light Communication Using Multiple LEDs and Event Cameras</a></cite>
+              <div>R. Soga, M. Kobayashi, T. Shimizu, S. Shiba, N. Kobori, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>Proc. IEEE IV</em>, Jun. 2025.</span><a href="https://ieeexplore.ieee.org/document/11097663/" target="_blank" rel="noopener">IEEE ↗</a><a href="https://arxiv.org/abs/2505.15412" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-3">
+          <h3>03 · <span lang="en">Intelligent V2X communications</span><span lang="ja">協調認識のためのV2X通信</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1109/ICC59461.2026.11586039" target="_blank" rel="noopener">Feasibility Study of VLC-Based Collective Perception for Vehicular Communication</a></cite>
+              <div>K. Nakano, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>Proc. IEEE ICC</em>, May 2026.</span><a href="https://doi.org/10.1109/ICC59461.2026.11586039" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/2605.24246" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-4">
+          <h3>04 · <span lang="en">Communication for Physical AI</span><span lang="ja">フィジカルAIのための通信</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://arxiv.org/abs/2611.09118" target="_blank" rel="noopener">Semantic Extraction Framework for Goal-Oriented V2X Communication Supporting Safe Intersection Passage</a></cite>
+              <div>H. Yang, <strong>S. Lu</strong>, and T. Yamazato</div>
+              <div class="meta"><span><em>Proc. APCC</em>, Nov. 2026.</span><a href="https://arxiv.org/abs/2611.09118" target="_blank" rel="noopener">arXiv ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <div class="group" id="papers-5">
+          <h3><span lang="en">Related work on satellite access and neural decoding</span><span lang="ja">関連研究：衛星通信とニューラル復号</span></h3>
+          <ul>
+            <li class="record">
+              <cite><a href="https://doi.org/10.1109/TWC.2025.3556873" target="_blank" rel="noopener">OTFS-SDMA for Massive Grant-Free Random Access in LEO Satellite Internet of Things</a></cite>
+              <div>Q. Ren, Y. Li, Z. Zhang, and <strong>S. Lu</strong></div>
+              <div class="meta"><span><em>IEEE Trans. Wireless Commun.</em>, 2025.</span><a href="https://doi.org/10.1109/TWC.2025.3556873" target="_blank" rel="noopener">DOI ↗</a></div>
+            </li>
+            <li class="record">
+              <cite><a href="https://ieeexplore.ieee.org/document/9322258/" target="_blank" rel="noopener">User identification and channel estimation by DNN-based decoder on multiple-access channel</a></cite>
+              <div>L. Wei, <strong>S. Lu</strong>, H. Kamabe, and J. Cheng</div>
+              <div class="meta"><span><em>Proc. IEEE GLOBECOM Workshops</em>, Taipei, Taiwan, 2020, pp. 1–6.</span><a href="https://ieeexplore.ieee.org/document/9322258/" target="_blank" rel="noopener">IEEE ↗</a></div>
+            </li>
+          </ul>
+        </div>
+        <a href="../../index.html#publications" data-local class="all"><span lang="en">Full publication list →</span><span lang="ja">研究業績一覧 →</span></a></div>
+    </section>
+    <section class="chapter" id="project-pages">
+      <h2><span lang="en">Related projects</span><span lang="ja">関連プロジェクト</span></h2>
+      <div><div class="cards">
+          <a class="related" href="../light-trail/index.html">
+            <h3><span lang="en">Light Trail</span><span lang="ja">光軌跡プロジェクト</span></h3>
+            <p><span lang="en">Explore the geometry of a rotating LED, intersymbol interference, and bit errors in camera reception.</span><span lang="ja">回転するLEDが描く光軌跡の幾何学と、カメラ受信時のシンボル間干渉やビット誤りを調べる。</span></p>
+            <span class="more"><span lang="en">Explore project</span><span lang="ja">プロジェクトを見る</span> →</span>
+          </a>
+          <a class="related" href="../signature-code/index.html" data-local>
+            <h3><span lang="en">Information Theory and Coding for Reliable Communications</span><span lang="ja">高信頼通信のための情報理論と符号理論</span></h3>
+            <p><span lang="en">How can codes protect a warning when several transmitters share a channel?</span><span lang="ja">複数の送信者が通信路を共有するとき、警告をどのように符号で保護できるか。</span></p>
+            <span class="more"><span lang="en">Explore project</span><span lang="ja">プロジェクトを見る</span> →</span>
+          </a>
+        </div></div>
+    </section>
+  </main>
+  <section id="impact" class="join">
+    <div class="wrap">
+      <h2><span lang="en">Join our research</span><span lang="ja">研究への参加・共同研究</span></h2>
+      <p><span lang="en">Interested in optical experiments, camera receivers, or cooperative mobility? Explore Ph.D. and postdoctoral opportunities, or contact me about joint experiments.</span><span lang="ja">光通信実験、カメラ受信機、協調型モビリティに関心のある方は、博士後期課程・ポスドクの募集情報をご覧ください。共同実験のご相談も歓迎します。</span></p>
+      <div class="actions">
+        <a href="../../phd/" data-local class="primary"><span lang="en">Ph.D. &amp; postdoc positions →</span><span lang="ja">博士後期課程・ポスドク募集 →</span></a>
+        <a href="../../index.html#contact" data-local><span lang="en">Contact Shan Lu →</span><span lang="ja">お問い合わせ →</span></a>
       </div>
     </div>
   </section>
-
-  <section id="publications">
-    <div class="section-label">Selected publications</div>
-    <ul class="pub-list">
-      <li>ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication, IEEE Communications Letters.</li>
-      <li>OTFS-SDMA for Massive Grant-Free Random Access in LEO Satellite IoT, IEEE Transactions on Wireless Communications.</li>
-      <li>User Identification and Channel Estimation by DNN-based Decoder, IEEE GLOBECOM.</li>
-    </ul>
-  </section>
-</main>
-
-<footer>
-  © Shan Lu · Physical AI Communication
-</footer>
-
-<script>
-  function toggleLang() {
-    document.body.classList.toggle('lang-ja');
-    document.body.classList.toggle('lang-en');
-  }
-</script>
+  <footer>
+    <div class="wrap end">
+      <span>© <span lang="en">Shan Lu · Nagoya University</span><span lang="ja">路 姍 · 名古屋大学</span></span>
+      <a href="../../index.html#research" data-local><span lang="en">← All research areas</span><span lang="ja">← 研究一覧へ</span></a>
+    </div>
+  </footer>
 </body>
 </html>
