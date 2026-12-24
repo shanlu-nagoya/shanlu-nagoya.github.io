@@ -261,7 +261,7 @@
     /* ── publications ── */
     .pub-category-label { font-family: var(--serif); font-weight: 600; font-size: 1.18rem; margin: 2.6rem 0 .8rem; }
     .sec-body > .pub-category-label:first-child { margin-top: 0; }
-    .rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+    .rep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     .rep-card {
       display: flex; flex-direction: column; gap: .5rem;
       background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--slate);
@@ -329,7 +329,7 @@
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
     .contact-tile:first-child { grid-column: 1 / -1; }
-    @media (max-width: 640px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px) { .rep-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
     .contact-tile {
       display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
       border: 1px solid var(--rule); border-radius: 6px; color: inherit; text-decoration: none;
@@ -655,15 +655,6 @@
           <span lang-ja>複数LED送信機とイベントカメラを用いた車両用可視光通信を実走行環境で評価。</span>
         </div>
         <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/11097663/" target="_blank">IEEE</a><a href="https://arxiv.org/abs/2505.15412" target="_blank">arXiv</a></div>
-      </div>
-      <div class="rep-card">
-        <div class="rep-venue">IEEE Trans. Wireless Commun. · 2025</div>
-        <div class="rep-title">OTFS-SDMA for massive grant-free random access in LEO satellite IoT</div>
-        <div class="rep-desc">
-          <span lang-en>An OTFS-based space-division multiple-access scheme for grant-free access of massive IoT devices over LEO satellite links.</span>
-          <span lang-ja>LEO衛星IoTにおける大規模グラントフリーアクセスのためのOTFSベース空間分割多元接続方式。</span>
-        </div>
-        <div class="pub-links"><a href="https://doi.org/10.1109/TWC.2025.3556873" target="_blank">DOI</a></div>
       </div>
     </div>
 
