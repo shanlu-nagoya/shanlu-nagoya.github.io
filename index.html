@@ -289,6 +289,8 @@
     .pub-en { display: block; font-size: .85rem; color: var(--muted); }
     .pub-links { display: inline-flex; flex-wrap: wrap; gap: .3rem; margin-left: .35rem; vertical-align: .05em; }
     .rep-card .pub-links { margin-left: 0; }
+    .rep-card .pub-links a { display: inline-flex; align-items: center; gap: .25rem; min-height: 1.7rem; padding-inline: .5rem; }
+    @media (pointer: coarse) { .rep-card .pub-links a { min-height: 2.25rem; } }
     .pub-links a, .ref-list li .pub-links a {
       font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .42rem;
       color: var(--slate); text-decoration: none; border: 1px solid var(--rule); border-radius: 3px;
@@ -674,7 +676,10 @@
           <span lang-en>Error-correcting multiary signature codes that let many users share one adder channel and still be uniquely identified under noise.</span>
           <span lang-ja>雑音のある加算型多元接続通信路で多数ユーザを一意に識別できる誤り訂正多元シグネチャ符号の構成。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">IEEE</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">IEEE</a>
+          <a href="assets/bibtex/lu-2015-signature-codes.bib" download aria-label="BibTeX (Lu et al., 2015)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">ISITA 2022 · <span class="award-mark">Young Researcher Best Paper Award</span></div>
@@ -683,7 +688,10 @@
           <span lang-en>Raises the probability that messages survive tree decoding in coded compressed sensing, the backbone scheme for massive unsourced random access. Extended at ISIT 2024.</span>
           <span lang-ja>大規模アンソースドランダムアクセスの代表的方式である符号化圧縮センシングにおいて、メッセージの生存確率を改善。ISIT 2024 で拡張。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">IEEE</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">IEEE</a>
+          <a href="assets/bibtex/lu-2022-survival-probability.bib" download aria-label="BibTeX (Lu and Kamabe, 2022)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">IEEE Trans. Cognitive Commun. Netw. · 2024</div>
@@ -692,7 +700,11 @@
           <span lang-en>Stacked LSTM models predict which bits to flip and when to stop, reducing the average number of decoding attempts.</span>
           <span lang-ja>多層LSTMで誤りビットの位置を予測し、反転を続けるかどうかを判断することで、復号の平均試行回数を削減。</span>
         </div>
-        <div class="pub-links"><a href="https://ieeexplore.ieee.org/document/10288478/" target="_blank">IEEE</a><a href="https://arxiv.org/abs/2605.23124" target="_blank">arXiv</a></div>
+        <div class="pub-links">
+          <a href="https://ieeexplore.ieee.org/document/10288478/" target="_blank">IEEE</a>
+          <a href="https://arxiv.org/abs/2605.23124" target="_blank">arXiv</a>
+          <a href="assets/bibtex/liang-2024-polar-codes.bib" download aria-label="BibTeX (Liang et al., 2024)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="rep-card">
         <div class="rep-venue">IEEE Commun. Letters · 2026</div>
@@ -701,7 +713,11 @@
           <span lang-en>A channel model and BER analysis for image sensor communication with a rotating LED transmitter, where light trails cause inter-symbol interference.</span>
           <span lang-ja>回転LED送信機による光跡が符号間干渉を生むイメージセンサ通信の通信路モデルとBER解析。</span>
         </div>
-        <div class="pub-links"><a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">DOI</a><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></div>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">DOI</a>
+          <a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a>
+          <a href="assets/bibtex/asaoka-2026-light-trail.bib" download aria-label="BibTeX (Asaoka et al., 2026)">BibTeX <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </div>
 
@@ -724,7 +740,7 @@
         <span class="pub-count"></span>
       </summary>
     <ol class="ref-list">
-      <li>S. Asaoka, <strong>S. Lu</strong>, T. Yamazato, and Z. Tang, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
+      <li>S. Asaoka, <strong>S. Lu</strong>, Z. Tang, and T. Yamazato, "<a href="https://doi.org/10.1109/LCOMM.2026.3691874" target="_blank">ISI Modeling and BER Performance for Rotating Light-Trail Image Sensor Communication</a>," <em>IEEE Communications Letters</em>, vol. 30, pp. 1984–1988, May 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17272" target="_blank">arXiv</a></span></li>
       <li>R. Kondo, T. Shimizu, S. Shiba, K. Nakano, R. Soga, A. Sawada, <strong>S. Lu</strong>, and T. Yamazato, "V2X Visible Light Communication Using an LED Bar and a Rolling Shutter Image Sensor: A Demodulation Method with Complementary Use of Raw and Processed Images for Long-Range and High-Speed Mobile Environments," <em>IEICE Commun. Express</em>, vol. 15, no. 4, pp. 109–113, Apr. 2026. <span class="pub-links"><a href="https://doi.org/10.23919/comex.2025XBL0168" target="_blank">DOI</a></span></li>
       <li>小林正尚, 清水司, 芝慎太朗, <strong>路姍</strong>, 山里敬也, "イベントベース視覚センサを用いた自動運転向け路車間距離推定の屋外実験," <em>電子情報通信学会論文誌 B</em>, vol. J109-B, no. 3, pp. 292–293, 2026.<span class="pub-en">[In Japanese] Outdoor experiments on road-to-vehicle distance estimation for autonomous driving using event-based vision sensors</span></li>
       <li>曽我亮太, 清水司, 芝慎太朗, 小堀訓成, <strong>路姍</strong>, 山里敬也, "イベントカメラと複数光源を用いた車両用可視光通信システムの車載環境性能評価," <em>電子情報通信学会論文誌 B</em>, 2026.<span class="pub-en">[In Japanese] In-vehicle performance evaluation of a vehicular visible light communication system using an event camera and multiple light sources</span></li>
@@ -744,7 +760,7 @@
       <li>A. Yamawaki, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://www.jstage.jst.go.jp/article/transfun/E100.A/12/E100.A_2662/_article" target="_blank">Worst-case performance of ILIFC with inversion cells</a>," <em>IEICE Trans. Fundamentals</em>, vol. E100-A, no. 12, pp. 2662–2670, 2017.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1049/iet-com.2015.1031" target="_blank">Rate-compatible spatially coupled LDPC code ensembles based on repeat-accumulate extensions</a>," <em>IET Communications</em>, vol. 10, no. 17, pp. 2422–2426, Nov. 2016.</li>
       <li>W. Hou, <strong>S. Lu</strong>, and J. Cheng, "<a href="https://doi.org/10.1109/LCOMM.2015.2497242" target="_blank">Spatially coupled repeater-combiner-convolutional codes</a>," <em>IEEE Commun. Letters</em>, vol. 20, no. 1, pp. 21–24, Jan. 2016.</li>
-      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature code for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, Nov. 2015.</li>
+      <li><strong>S. Lu</strong>, W. Hou, and J. Cheng, "<a href="https://ieeexplore.ieee.org/document/7270311/" target="_blank">A family of (k+1)-ary signature codes for noisy multiple-access adder channel</a>," <em>IEEE Trans. Inf. Theory</em>, vol. 61, no. 11, pp. 5848–5853, Nov. 2015.</li>
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transfun/E96.A/12/E96.A_2368/_article" target="_blank">Recursive construction of (k+1)-ary error-correcting signature code for multiple-access adder channel</a>," <em>IEICE Trans. Fundamentals</em>, vol. E96-A, no. 12, pp. 2368–2373, Dec. 2013.</li>
       <li><strong>S. Lu</strong>, Y. Li, J. Cheng, and Y. Watanabe, "<a href="https://www.jstage.jst.go.jp/article/transcom/E96.B/1/E96.B_73/_article" target="_blank">Two-user turbo decoding with simplified sum trellis in two-way relay</a>," <em>IEICE Trans. Communications</em>, vol. E96-B, no. 1, pp. 73–80, Jan. 2013.</li>
     </ol>
@@ -780,7 +796,7 @@
       <li>I. Novid, H. Kamabe, and <strong>S. Lu</strong>, "<a href="https://doi.org/10.1109/ISITDI62380.2024.10796049" target="_blank">Performance of CA-Polar Codes Serial Concatenated with RLL Code Using SCL-SGRAND on VLC</a>," in <em>Proc. ISITDI</em>, pp. 11–16, Jul. 2024.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank">Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access</a>," in <em>Proc. IEEE ISIT</em>, Athens, Greece, pp. 3195–3200, Jul. 2024.</li>
       <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10161674/" target="_blank">BNNs- and TISTA-Based Signature Code Design for User Identification and Channel Estimation over Multiple-Access Channel with Rayleigh Fading</a>," in <em>Proc. IEEE ITW</em>, Saint-Malo, France, 2023.</li>
-      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
+      <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, pp. 169–173, Oct. 2022. <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
       <li>H. Kamabe, T. Marumo, and <strong>S. Lu</strong>, "Balanced coding with Lehmer code," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022.</li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a href="https://doi.org/10.1109/WSCE56210.2022.9916040" target="_blank">Loss Function Analysis for DNN Iterative Decoder on Rayleigh Fading Massive Random Access</a>," in <em>Proc. WSCE</em>, Sep. 2022. <span class="badge badge-award">Best Oral Presentation</span></li>
       <li>Y. Narita, <strong>S. Lu</strong>, and H. Kamabe, "Access Point Placement for Indoor Wireless LAN," in <em>Proc. WMSCI</em>, 2021.</li>
@@ -915,6 +931,7 @@
     </details>
 
     <p class="more-link">
+      <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener">Google Scholar →</a>
       <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
       <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>arXiv author page →</span><span lang-ja>arXiv 著者ページ →</span></a>
     </p>
