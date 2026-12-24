@@ -302,47 +302,6 @@
     .badge { display: inline-block; font-size: .72rem; font-weight: 600; line-height: 1.55; padding: 0 .45rem; border-radius: 3px; margin-left: .35rem; vertical-align: .05em; }
     .badge-award { color: var(--accent); border: 1px solid currentColor; }
 
-    /* BibTeX preview */
-    html:has(#bib-dialog[open]) { overflow: hidden; }
-    #bib-dialog {
-      width: min(45rem, 94vw); max-width: none; max-height: 94dvh; margin: auto;
-      color: var(--ink); background: var(--card); border: 1px solid var(--rule);
-      border-radius: 12px; box-shadow: 0 16px 60px #0003; overscroll-behavior: contain;
-    }
-    #bib-dialog:not([open]) { display: none; }
-    #bib-dialog::backdrop { background: rgb(8 21 31 / 52%); }
-    .bib-panel { padding: clamp(1rem, 3vw, 1.5rem); }
-    .bib-header, .bib-actions { display: flex; align-items: center; gap: .6rem; }
-    .bib-header { justify-content: space-between; }
-    .bib-header h2 { font-size: 1.45rem; }
-    #bib-dialog svg {
-      width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor;
-      stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
-    }
-    #bib-close {
-      display: grid; place-items: center; width: 44px; height: 44px; margin: -.5rem;
-      color: var(--muted); background: none; border: 0; border-radius: 50%; cursor: pointer;
-    }
-    #bib-close:hover { background: var(--bg2); color: var(--ink); }
-    #bib-close svg { width: 1.3rem; height: 1.3rem; }
-    #bib-paper, #bib-status { font-size: .91rem; line-height: 1.45; color: var(--muted); margin-top: .5rem; }
-    #bib-status:empty { margin: 0; }
-    #bib-entry {
-      display: block; width: 100%; height: 21rem; max-height: 46dvh; margin: 1rem 0 0;
-      padding: .9rem; border: 1px solid var(--rule); border-radius: 6px;
-      background: var(--bg2); color: var(--ink); resize: none; overflow-wrap: anywhere;
-      font: .83rem/1.55 ui-monospace, Consolas, monospace;
-    }
-    .bib-actions { justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
-    .bib-actions .btn { min-height: 44px; justify-content: center; font-family: var(--sans); cursor: pointer; }
-    #bib-copy { min-width: 7.5rem; }
-    #bib-copy:disabled { opacity: .55; cursor: default; }
-    @media (max-width: 480px) {
-      .bib-actions .btn { flex: 1 auto; padding-inline: .5rem; font-size: .82rem; }
-      #bib-copy { min-width: 0; }
-      #bib-entry { padding: .6rem; }
-    }
-
     #student-presentations summary { text-wrap: balance; }
     .student-intro { font-size: .9rem; color: var(--muted); max-width: 46rem; }
     .student-year { font-size: 1.1rem; color: var(--slate-deep); margin: 1rem 0 .2rem; }
@@ -404,6 +363,8 @@
       .recruit { border: 1px solid var(--rule); }
     }
   </style>
+  <link rel="stylesheet" href="assets/bibtex.css" />
+  <script src="assets/bibtex.js" defer></script>
 </head>
 <body class="lang-en">
 
@@ -1209,109 +1170,12 @@
 
 </main>
 
-<dialog id="bib-dialog" aria-labelledby="bib-heading" aria-describedby="bib-paper">
-  <div class="bib-panel">
-    <div class="bib-header">
-      <h2 id="bib-heading">BibTeX</h2>
-      <button type="button" id="bib-close" autofocus>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
-      </button>
-    </div>
-    <p id="bib-paper" lang="en"></p>
-    <textarea id="bib-entry" readonly spellcheck="false" aria-labelledby="bib-heading" aria-describedby="bib-paper"></textarea>
-    <p id="bib-status" role="status"></p>
-    <div class="bib-actions">
-      <a class="btn btn-outline" id="bib-download" download>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        <span lang-en>Download .bib</span><span lang-ja>.bib を保存</span>
-      </a>
-      <button class="btn btn-primary" type="button" id="bib-copy" disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
-        <span aria-live="polite"></span>
-      </button>
-    </div>
-  </div>
-</dialog>
-
 <footer>
   <span lang-en>&copy; 2026 Shan Lu &nbsp;·&nbsp; Nagoya University &nbsp;·&nbsp; Last updated Dec 2026</span>
   <span lang-ja>&copy; 2026 路 姍 &nbsp;·&nbsp; 名古屋大学 &nbsp;·&nbsp; 最終更新：2026年12月</span>
 </footer>
 
 <script>
-  // Read the same .bib file used by the download link. Without dialog support
-  // the original links still download the files directly.
-  (function () {
-    const dialog = document.getElementById('bib-dialog');
-    if (!dialog.showModal || !window.fetch) return;
-    const paper = document.getElementById('bib-paper');
-    const entry = document.getElementById('bib-entry');
-    const status = document.getElementById('bib-status');
-    const close = document.getElementById('bib-close');
-    const download = document.getElementById('bib-download');
-    const copy = document.getElementById('bib-copy');
-    const label = copy.querySelector('span');
-    const text = (en, ja) => document.documentElement.lang === 'ja' ? ja : en;
-    let version = 0;
-
-    document.querySelectorAll('#publications a[aria-controls="bib-dialog"]').forEach(link => {
-      link.addEventListener('click', async event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const current = ++version;
-        const title = link.closest('.rep-card, li').querySelector('.rep-title, .ref-title');
-        paper.lang = title.lang || 'en';
-        paper.textContent = title.textContent;
-        download.href = link.href;
-        close.setAttribute('aria-label', text('Close', '閉じる'));
-        label.textContent = text('Copy', 'コピー');
-        status.textContent = '';
-        copy.disabled = true;
-        entry.value = '';
-        entry.placeholder = text('Loading citation…', '引用情報を読み込んでいます…');
-        dialog.showModal();
-
-        try {
-          const response = await fetch(link.href);
-          if (!response.ok) throw new Error('Citation unavailable');
-          const bib = await response.text();
-          if (!/^\s*@\w+\s*\{/.test(bib)) throw new Error('Invalid citation');
-          if (!dialog.open || version !== current) return;
-          entry.value = bib;
-          entry.scrollTop = 0;
-          copy.disabled = false;
-        } catch {
-          if (!dialog.open || version !== current) return;
-          entry.placeholder = '';
-          status.textContent = text('Preview unavailable. Download the .bib file below.',
-                                    'プレビューを表示できません。下のボタンから .bib ファイルを保存してください。');
-        }
-      });
-    });
-
-    copy.addEventListener('click', async () => {
-      const current = version;
-      try {
-        await navigator.clipboard.writeText(entry.value);
-        if (!dialog.open || version !== current) return;
-        label.textContent = text('Copied!', 'コピー済み');
-        status.textContent = '';
-      } catch {
-        if (!dialog.open || version !== current) return;
-        entry.focus();
-        entry.select();
-        label.textContent = text('Copy', 'コピー');
-        status.textContent = text('Citation selected. Press Ctrl+C or ⌘C, or choose Copy.',
-                                  '引用情報を選択しました。Ctrl+C、⌘C、または「コピー」でコピーしてください。');
-      }
-    });
-
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
-  })();
-
   // Language toggle
   function toggleLang() {
     // Keep the visible entry in view when translated content above it reflows.

@@ -1,0 +1,60 @@
+/* Citation links beside the publisher links on research pages. */
+.paper-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem .8rem; }
+.record .meta a[download] {
+  display: inline-flex; align-items: center; min-height: 1.65rem; padding-inline: .5rem;
+  font-size: .8rem; text-decoration: none; border: 1px solid var(--rule); border-radius: 4px;
+}
+.record .meta a[download]:is(:hover, :focus-visible) { border-color: currentColor; }
+@media (max-width: 40rem) {
+  .record .meta > span:first-child { flex-basis: 100%; }
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .record .meta a[download] { min-height: 2.25rem; margin-block: .15rem; }
+}
+
+/* BibTeX preview */
+html:has(#bib-dialog[open]) { overflow: hidden; }
+#bib-dialog {
+  width: min(45rem, 94vw); max-width: none; max-height: 94dvh; margin: auto; padding: 0;
+  color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+  border-radius: 12px; box-shadow: 0 16px 60px #0003; overscroll-behavior: contain;
+}
+#bib-dialog:not([open]) { display: none; }
+#bib-dialog::backdrop { background: rgb(8 21 31 / 52%); }
+.bib-panel { padding: clamp(1rem, 3vw, 1.5rem); }
+.bib-header, .bib-actions { display: flex; align-items: center; gap: .6rem; }
+.bib-header { justify-content: space-between; }
+.bib-header h2 { font-size: 1.45rem; }
+#bib-dialog svg {
+  width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+}
+#bib-close {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: -.5rem;
+  color: var(--muted); background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+#bib-close:hover { background: var(--bg2); color: var(--ink); }
+#bib-close svg { width: 1.3rem; height: 1.3rem; }
+#bib-paper, #bib-status { font-size: .91rem; line-height: 1.45; color: var(--muted); margin-top: .5rem; }
+/* Keep the paper title visible when it is in a different language from the page. */
+#bib-paper { display: block; }
+#bib-status:empty { margin: 0; }
+#bib-entry {
+  display: block; width: 100%; height: 21rem; max-height: 46dvh; margin: 1rem 0 0;
+  padding: .9rem; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--bg2); color: var(--ink); resize: none; overflow-wrap: anywhere;
+  font: .83rem/1.55 ui-monospace, Consolas, monospace;
+}
+.bib-actions { justify-content: flex-end; margin-top: 1rem; flex-wrap: wrap; }
+.bib-actions .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: .6rem 1.05rem; border-radius: 6px; cursor: pointer;
+  font: 600 .88rem/1.5 var(--sans); text-decoration: none;
+}
+#bib-copy { min-width: 7.5rem; }
+#bib-copy:disabled { opacity: .55; cursor: default; }
+@media (max-width: 480px) {
+  .bib-actions .btn { flex: 1 auto; padding-inline: .5rem; font-size: .82rem; }
+  #bib-copy { min-width: 0; }
+  #bib-entry { padding: .6rem; }
+}
