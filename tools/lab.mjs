@@ -6,6 +6,7 @@
 //
 //   private/lab/pages/02-year-plan.ja.md   ->  page "year-plan", Japanese, position 02
 //   private/lab/pages/02-year-plan.en.md   ->  the same page in English
+// Add an optional .zh.md companion to offer Chinese on an individual page.
 //
 // The first "# " line of a file is the page title. Link to another page with
 // [text](#/slug), e.g. [論文投稿プロセス](#/paper-workflow).
@@ -166,12 +167,12 @@ export function markdown(src, slug) {
 // ── Bundle ──────────────────────────────────────────────────────────────────────────
 
 async function build() {
-  const files = (await readdir(SRC)).filter((f) => /^\d+-[a-z0-9-]+\.(ja|en)\.md$/.test(f)).sort();
+  const files = (await readdir(SRC)).filter((f) => /^\d+-[a-z0-9-]+\.(ja|en|zh)\.md$/.test(f)).sort();
   if (!files.length) throw new Error(`No pages found in ${SRC}`);
   const pages = new Map();
   const src = {};
   for (const f of files) {
-    const [, order, slug, lang] = f.match(/^(\d+)-([a-z0-9-]+)\.(ja|en)\.md$/);
+    const [, order, slug, lang] = f.match(/^(\d+)-([a-z0-9-]+)\.(ja|en|zh)\.md$/);
     const text = await readFile(join(SRC, f), 'utf8');
     src[f] = text;
     const { html, toc, title } = markdown(text, slug);
@@ -186,6 +187,7 @@ async function build() {
   const list = [...pages.values()].sort((a, b) => a.order.localeCompare(b.order));
   for (const p of list) {
     const missing = LANGS.filter((l) => !(l in p.html));
+    if (missing.length === LANGS.length) throw new Error(`Page "${p.slug}" needs a Japanese or English version.`);
     if (missing.length) console.warn(`Note: page "${p.slug}" has no ${missing.join('/')} version; the other language is shown instead.`);
   }
   const bundle = { v: 1, updated, pages: list, src };
