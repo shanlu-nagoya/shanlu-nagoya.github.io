@@ -161,28 +161,41 @@
     .methods .stage-table td:first-child strong { display: block; color: var(--slate); margin-bottom: .2rem; }
     .methods .stage-table .resources { display: block; font-size: .87rem; margin-top: .28rem; }
     .methods .stage-cards, .methods .mobile-contents { display: none; }
-    .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"] { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
-    .submission .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
-    .submission .table-wrap:not(.stage-table) th { white-space: normal; }
+    .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"], .writing > h3[id^="writing-"]:not([id^="writing-edit-"]) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    :is(.submission,.writing) .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
+    :is(.submission,.writing) .table-wrap:not(.stage-table) th { white-space: normal; }
     .submission .table-wrap:not(.stage-table) th:first-child { width: 23%; }
     .submission .stage-cards .topic { display: block; color: var(--slate); font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
     .submission .stage-table th:first-child { width: 20%; }
     .submission .stage-table th:nth-child(2) { width: 40%; }
-    .submission .stage-table .resources a, .submission > p > a {
+    :is(.submission,.writing) .stage-table .resources a, :is(.submission,.writing) > p > a {
       display: inline-block; max-width: 100%; vertical-align: bottom;
     }
-    .submission .shortcuts.related { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .submission :is(h2, h3) { overflow-wrap: anywhere; }
-    :is(.annual,.methods:not(.submission)) > p > a[href*="/submission-"] {
+    .methods .shortcuts.related { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .methods .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .submission :is(h2, h3), .writing { overflow-wrap: anywhere; }
+    .writing .table-wrap:not(.stage-table) th:first-child { width: 31%; }
+    .writing .revision { padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
+    .writing .revision p { margin: 0; padding: .85rem 1rem; }
+    .writing .revision p + p { background: var(--bg2); border-top: 1px solid var(--rule); }
+    .writing .revision strong { display: block; color: var(--slate); font-size: .82rem; }
+    .writing .revision + p { font-size: .94rem; }
+    .writing > h3[id^="writing-edit-"] { margin-top: 1.65rem; }
+    :is(.annual,.methods:not(.submission,.writing)) > p > :is(a[href*="/submission-"],a[href*="/writing-"]) {
       display: table; max-width: 100%; padding: .48rem 0; margin-top: .2rem;
       font-size: .94rem; font-weight: 600; line-height: 1.45;
     }
-    :is(.annual,.methods:not(.submission)) > p > a[href*="/submission-"]::after { content: " →"; }
+    :is(.annual,.methods:not(.submission,.writing)) > p > :is(a[href*="/submission-"],a[href*="/writing-"])::after { content: " →"; }
+    :is(.annual,.methods:not(.submission,.writing)) > p > a[href*="/writing-"] { min-height: 44px; }
     .methods .prompts { padding: 0; list-style: none; }
     .methods .prompts li { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding: .48rem 0; margin: 0; }
     .methods .prompts a { font-weight: 600; min-width: 2rem; }
     @media screen and (max-width: 700px) {
       .methods .shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .methods .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: minmax(0,1fr); gap: .35rem; }
+      .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
+      .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
+      .writing .revision p { padding: .75rem .85rem; }
       .methods .stage-table, .methods > .on-page { display: none; }
       .methods .stage-cards { display: grid; gap: .55rem; }
       .methods .mobile-contents { display: block; margin-bottom: 1.2rem; }
@@ -193,7 +206,7 @@
       .methods summary strong { margin-right: .55rem; color: var(--slate); }
       .methods .stage-cards p { margin: .7rem 1rem; font-size: .94rem; }
       .methods:not(.submission) .stage-cards p:first-of-type { font-weight: 600; }
-      .submission .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
+      :is(.submission,.writing) .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
       .submission .table-wrap:not(.stage-table) th:first-child { width: 27%; }
       .methods .stage-cards .resources { display: grid; margin-top: .45rem; }
       .methods .stage-cards .resources a { display: block; border-top: 1px solid var(--rule); padding: .63rem 0; }
@@ -404,10 +417,27 @@
     function prepareStageGuide(art, section, contents, label) {
       art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
       // Two-way shortcuts between matching stages and their example schedules.
-      if (art.classList.contains('submission')) {
+      if (art.matches('.submission, .writing')) {
         for (const list of art.querySelectorAll(':scope > ul:not(.shortcuts)')) {
           if (list.querySelector('a[href*="/submission-"]') && list.querySelector('a[href^="#/year-plan/"]'))
             list.classList.add('shortcuts', 'related');
+        }
+      }
+      if (art.classList.contains('writing')) {
+        // The sample manuscripts stay in English. Leave the teaching notes in the selected language.
+        for (let el = section.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+          if (el.tagName === 'BLOCKQUOTE') el.lang = 'en';
+        }
+        for (const quote of art.querySelectorAll('h3[id^="writing-edit-"] + blockquote')) {
+          quote.classList.add('revision');
+          for (const part of quote.querySelectorAll('p')) {
+            const label = part.querySelector('strong');
+            if (label) {
+              label.lang = art.lang;
+              if (label.nextSibling?.nodeType === Node.TEXT_NODE) label.nextSibling.data = label.nextSibling.data.trimStart();
+            }
+            part.lang = 'en';
+          }
         }
       }
       const mobile = document.createElement('details');
@@ -588,9 +618,10 @@
       const isGuide = page === start && toc.length && !!art.querySelector('h3');
       art.classList.toggle('start', isGuide);
       art.classList.toggle('annual', page.slug === 'year-plan');
-      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages');
+      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages, :scope > #writing-stages');
       art.classList.toggle('methods', !!stages);
       art.classList.toggle('submission', stages?.id === 'submission-stages');
+      art.classList.toggle('writing', stages?.id === 'writing-stages');
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
