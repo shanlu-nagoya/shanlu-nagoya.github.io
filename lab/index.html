@@ -81,7 +81,6 @@
       .side a { white-space: nowrap; padding: .75rem 0 .65rem; margin: 0; border-left: 0; border-bottom: 2px solid transparent; font-size: .88rem; }
       .side a[aria-current="page"] { border-bottom-color: var(--accent); }
       .doc { padding-top: 1.6rem; }
-      .doc h2, .doc h3 { scroll-margin-top: 124px; }
       .doc pre code { font-size: .78rem; }
       .doc table:has(th:nth-child(4)) { min-width: 38rem; }
     }
@@ -90,8 +89,8 @@
     .doc { min-width: 0; max-width: 48rem; }
     .doc .translation { display: inline-block; margin: 0 0 .85rem; font-size: .9rem; font-weight: 500; text-underline-offset: .2em; }
     .doc h1 { font-size: clamp(1.85rem, 4.4vw, 2.4rem); line-height: 1.18; margin-bottom: 1.1rem; }
-    .doc h2 { font-size: 1.42rem; line-height: 1.3; margin: 2.6rem 0 .9rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); scroll-margin-top: 84px; }
-    .doc h3 { font-size: 1.12rem; line-height: 1.35; margin: 1.8rem 0 .6rem; scroll-margin-top: 84px; }
+    .doc h2 { font-size: 1.42rem; line-height: 1.3; margin: 2.6rem 0 .9rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+    .doc h3 { font-size: 1.12rem; line-height: 1.35; margin: 1.8rem 0 .6rem; }
     .doc h4 { font-family: var(--sans); font-size: .98rem; margin: 1.3rem 0 .4rem; }
     .doc p { margin: 0 0 .95rem; }
     .doc ul, .doc ol { margin: 0 0 1rem; padding-left: 1.35rem; }
@@ -124,8 +123,94 @@
     .pager a.next { margin-left: auto; text-align: right; }
     .doc-foot { margin-top: 2rem; font-size: .82rem; color: var(--muted); }
 
+    /* Reading guide. The encrypted Markdown also works without these enhancements. */
+    .doc .start { overflow-wrap: anywhere; }
+    .start h1 { margin-bottom: .65rem; }
+    .start > blockquote:first-of-type { margin-bottom: .55rem; }
+    .start > blockquote + p { color: var(--muted); font-size: .85rem; line-height: 1.55; }
+    .start .jump-list, .start > ul, .start .groups {
+      display: grid; gap: .7rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .start .jump-list, .start .groups.paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .start .jump-list { border: 0; background: none; gap: .5rem; margin: 1.4rem 0 0; }
+    .start .jump-list a {
+      display: flex; justify-content: space-between; align-items: center; gap: .3rem;
+      min-height: 46px; padding: .55rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
+      background: var(--card); font-size: .88rem; font-weight: 600; line-height: 1.4; text-decoration: none;
+    }
+    .start .jump-list a::after, .start summary::after {
+      content: ""; width: .45rem; height: .45rem; flex: none; margin: 0 .2rem .18rem .1rem;
+      border: solid var(--slate); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+    }
+    .start .jump-list a:hover, .start summary:hover { background: var(--bg2); }
+    .start :is(a, summary):focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+    .start > h2 { margin: 2.05rem 0 .85rem; padding-top: 1.2rem; }
+    .start > h2 + p { margin-bottom: .75rem; }
+    .start > ol > li { margin: .52rem 0; padding-left: .22rem; }
+    .start > ol > li::marker { color: var(--slate); font-weight: 600; }
+    .start .groups { align-items: start; }
+    .start details { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+    .start summary {
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      padding: .8rem .9rem; gap: .45rem; list-style: none; border-radius: 7px;
+    }
+    .start summary::-webkit-details-marker { display: none; }
+    .start details[open] summary { background: var(--bg2); border-radius: 7px 7px 0 0; }
+    .start details[open] summary::after { transform: rotate(225deg); margin-bottom: -.15rem; }
+    .start summary h3 { margin: 0; font: 600 .96rem/1.45 var(--sans); }
+    .start summary strong { display: block; color: var(--slate); font-size: .86rem; margin-bottom: .18rem; }
+    .start details p { margin: .8rem .95rem .4rem; font-size: .91rem; line-height: 1.55; }
+    .start details :is(ul,ol) { margin: .15rem .95rem .65rem; padding: 0; font-size: .89rem; }
+    .start details ol { padding-left: 1.12rem; }
+    .start details li::marker { color: var(--muted); }
+    .start details ul, .start > ul { list-style: none; padding: 0; }
+    .start details li, .start > ul > li { margin: 0; border-bottom: 1px solid var(--rule); }
+    .start details li:last-child { border: 0; }
+    .start details a, .start > ul > li > a:first-child {
+      display: block; padding: .48rem 0; line-height: 1.48; text-decoration: none;
+    }
+    .start details a:hover, .start > ul > li > a:hover { text-decoration: underline; }
+    .start > ul { gap: 0 1.3rem; color: var(--muted); font-size: .9rem; }
+    .start > ul > li > a:first-child { font-size: .96rem; font-weight: 600; padding: .8rem 0 .25rem; }
+    .start > ul > li { padding-bottom: .65rem; }
+    .start .flow { list-style: none; padding: 0; text-align: center; }
+    .start .flow > li { padding: 0; margin: 0; }
+    .start .flow > li + li::before { content: "↓"; display: block; color: var(--slate); line-height: 1.55; }
+    .start .flow ul { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; padding: 0; margin: .65rem 0 .15rem; }
+    .start .flow ul li { margin: 0; }
+    .start .flow ul a { display: grid; place-items: center; height: 100%; padding: .65rem; background: var(--bg2); border-radius: 6px; font-size: .93rem; }
+    .start .flow > li:last-child::after { content: " ↺"; color: var(--slate); }
+    .start .flow + p { color: var(--muted); font-size: .93rem; }
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 123px; }
+      .side a { min-height: 44px; }
+    }
+    @media (max-width: 700px) {
+      .start .groups, .start .groups.paths, .start > ul, .start .flow ul { grid-template-columns: minmax(0,1fr); }
+      .start .jump-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .start .jump-list a { font-size: .85rem; padding: .58rem .62rem; }
+      .start summary h3 { display: flex; align-items: baseline; gap: .6rem; }
+      .start summary strong { min-width: 1.75rem; margin: 0; }
+      .start details a { padding: .72rem 0; }
+      .start > h2 { margin-top: 1.6rem; }
+      .start > blockquote { padding: .75rem .9rem; }
+      .start > ul > li > a:first-child { padding-top: .7rem; }
+    }
+    @media (max-width: 640px) {
+      .topbar { gap: .4rem; padding: 0 .85rem; }
+      .nav-tag { display: none; }
+      .nav-logo { margin-right: auto; }
+      .nav-right { gap: .4rem; }
+      .lock-btn, .lang-switch button { padding: .48rem .55rem; }
+    }
+    @media (max-width: 365px) {
+      .topbar { padding: 0 .55rem; }
+      .nav-logo { font-size: .96rem; }
+      .lock-btn, .lang-switch button { font-size: .76rem; padding: .5rem .4rem; }
+    }
+
     @media print {
-      .topbar, .side, .pager, .on-page { display: none !important; }
+      .topbar, .side, .pager, .on-page, .jump-list, .translation { display: none !important; }
       .app { display: block; padding: 0; }
       .doc { max-width: none; }
     }
@@ -152,6 +237,7 @@
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="ja" lang="ja">日本語</button>
         <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="zh" lang="zh-CN" hidden>中文</button>
       </div>
     </div>
   </nav>
@@ -197,10 +283,10 @@
       busy: { ja: '復号中…', en: 'Decrypting…' },
       fail: { ja: '資料を読み込めませんでした。時間をおいて再度お試しください。', en: 'Could not load the notes. Please try again later.' },
       onPage: { ja: 'このページの内容', en: 'On this page' },
-      prev: { ja: '前のページ', en: 'Previous' },
-      next: { ja: '次のページ', en: 'Next' },
-      updated: { ja: '最終更新', en: 'Last updated' },
-      only: { ja: 'この資料は研究室内専用です。パスワードや内容を研究室の外に共有しないでください。', en: 'For group members only. Please do not share the password or the content outside the group.' },
+      prev: { zh: '上一页', ja: '前のページ', en: 'Previous' },
+      next: { zh: '下一页', ja: '次のページ', en: 'Next' },
+      updated: { zh: '上次更新', ja: '最終更新', en: 'Last updated' },
+      only: { zh: '仅供研究室成员使用。请勿向研究室以外的人员分享密码或资料内容。', ja: 'この資料は研究室内専用です。パスワードや内容を研究室の外に共有しないでください。', en: 'For group members only. Please do not share the password or the content outside the group.' },
       fallback: { ja: 'このページには日本語版がまだないため、英語版を表示しています。', en: 'This page has no English version yet, so the Japanese version is shown.' },
     };
     let bundle = null;
@@ -229,6 +315,88 @@
       return JSON.parse(new TextDecoder().decode(pt));
     }
 
+    // Keep Markdown content in the encrypted bundle. The start page uses H2
+    // sections, H3 groups (a bold prefix indicates a path), and nested steps.
+    const compact = window.matchMedia('(max-width: 700px)');
+    const foldState = new Map();
+    const printState = new Set();
+    function prepareStart(art, path, toc, label, anchor) {
+      const sections = Array.from(art.querySelectorAll(':scope > h2'));
+      const nav = document.createElement('nav');
+      nav.className = 'jump-list';
+      nav.setAttribute('aria-label', label);
+      // The closing note stays at the end of the guide.
+      for (const item of toc.slice(0, -1)) {
+        const a = document.createElement('a');
+        a.href = path + '/' + item.id;
+        a.textContent = item.text;
+        if (anchor === item.id) {
+          // A repeated jump to this section will not trigger hashchange.
+          a.addEventListener('click', (ev) => {
+            if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+            ev.preventDefault();
+            const target = document.getElementById(item.id);
+            target.focus({ preventScroll: true });
+            target.scrollIntoView();
+          });
+        }
+        nav.append(a);
+      }
+      sections[0].before(nav);
+      for (const section of sections) {
+        let groups;
+        let node = section.nextElementSibling;
+        while (node && node.tagName !== 'H2') {
+          if (node.tagName !== 'H3') {
+            if (node.tagName === 'OL' && node.querySelector('ul')) node.classList.add('flow');
+            node = node.nextElementSibling;
+            continue;
+          }
+          if (!groups) {
+            groups = document.createElement('div');
+            groups.className = node.querySelector('strong') ? 'groups paths' : 'groups';
+            node.before(groups);
+          }
+          const panel = document.createElement('details');
+          const summary = document.createElement('summary');
+          const id = node.id;
+          const heading = node;
+          node = node.nextElementSibling;
+          summary.append(heading);
+          panel.append(summary);
+          while (node && !node.matches('h2, h3')) {
+            const content = node;
+            node = node.nextElementSibling;
+            panel.append(content);
+          }
+          panel.open = id === anchor || (foldState.get(id) ?? !compact.matches);
+          panel.addEventListener('toggle', () => {
+            if (!panel.isConnected || printState.size) return;
+            if (panel.open === !compact.matches) foldState.delete(id);
+            else foldState.set(id, panel.open);
+          });
+          groups.append(panel);
+        }
+      }
+    }
+
+    compact.addEventListener('change', () => {
+      foldState.clear();
+      document.querySelectorAll('.start details').forEach(panel => {
+        panel.open = !compact.matches || panel.contains(document.activeElement);
+      });
+    });
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('.start details:not([open])').forEach(panel => {
+        printState.add(panel);
+        panel.open = true;
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      printState.forEach(panel => { panel.open = false; });
+      printState.clear();
+    });
+
     function route() {
       const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
       const page = bundle.pages.find((p) => p.slug === parts[0]) || bundle.pages[0];
@@ -242,11 +410,20 @@
       const other = L === 'ja' ? 'en' : 'ja';
       const { page, chinese, anchor } = route();
       const path = '#/' + page.slug + (chinese ? '/zh' : '');
-      const title = (p) => p.title[L] || p.title[other];
-
+      const title = (p) => (chinese && p.title.zh) || p.title[L] || p.title[other];
+      const routeFor = (p) => '#/' + p.slug + (chinese && p.html.zh ? '/zh' : '');
+      const langCode = chinese ? 'zh' : L;
+      document.documentElement.lang = chinese ? 'zh-CN' : L;
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === langCode));
+        if (b.dataset.lang === 'zh') b.hidden = !page.html.zh;
+      });
+      const navText = (key) => chinese ? T[key].zh : t(key);
       const side = document.getElementById('side-list');
       side.innerHTML = bundle.pages.map((p) =>
-        `<li><a href="#/${p.slug}"${p === page ? ' aria-current="page"' : ''}>${title(p)}</a></li>`).join('');
+        `<li><a href="${routeFor(p)}"${p === page ? ' aria-current="page"' : ''}>${title(p)}</a></li>`).join('');
+      document.querySelector('.side-title').textContent = chinese ? '目录' : L === 'ja' ? '目次' : 'Contents';
+      document.getElementById('lock-btn').textContent = chinese ? '锁定' : L === 'ja' ? 'ロック' : 'Lock';
       const cur = side.querySelector('[aria-current]');
       if (cur && side.scrollWidth > side.clientWidth) side.scrollLeft = cur.offsetLeft - (side.clientWidth - cur.offsetWidth) / 2;
 
@@ -258,19 +435,23 @@
       const art = document.getElementById('page');
       art.lang = chinese ? 'zh-CN' : display;
       art.innerHTML = (has ? '' : `<p class="lang-fallback">${t('fallback')}</p>`) + html;
-      if (page.html.zh) {
-        const link = document.createElement('a');
-        link.className = 'translation';
-        link.href = '#/' + page.slug + (chinese ? '' : '/zh');
-        link.lang = chinese ? L : 'zh-CN';
-        link.textContent = chinese ? (L === 'ja' ? '日本語で読む' : 'Read in English') : '阅读中文版';
-        art.prepend(link);
+      const start = bundle.pages[0];
+      const isGuide = page === start && toc.length && !!art.querySelector('h3');
+      art.classList.toggle('start', isGuide);
+      if (page !== start) {
+        const back = document.createElement('a');
+        back.className = 'translation';
+        back.href = routeFor(start);
+        back.textContent = '← ' + title(start);
+        art.prepend(back);
       }
+      const label = chinese ? '本页目录' : t('onPage');
       art.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
-      if (toc.length >= 3) {
+      if (isGuide) {
+        prepareStart(art, path, toc, label, anchor);
+      } else if (toc.length >= 3) {
         const box = document.createElement('nav');
         box.className = 'on-page';
-        const label = chinese ? '本页目录' : t('onPage');
         box.setAttribute('aria-label', label);
         box.innerHTML = `<div class="on-page-title">${label}</div><ol>` +
           toc.map((h) => `<li><a href="${path}/${h.id}">${h.text}</a></li>`).join('') + '</ol>';
@@ -281,14 +462,21 @@
       const i = bundle.pages.indexOf(page);
       const prev = bundle.pages[i - 1], next = bundle.pages[i + 1];
       document.getElementById('pager').innerHTML =
-        (prev ? `<a class="prev" href="#/${prev.slug}"><span>← ${t('prev')}</span>${title(prev)}</a>` : '') +
-        (next ? `<a class="next" href="#/${next.slug}"><span>${t('next')} →</span>${title(next)}</a>` : '');
-      document.getElementById('doc-foot').textContent = `${t('updated')}: ${bundle.updated}　${t('only')}`;
+        (prev ? `<a class="prev" href="${routeFor(prev)}"><span>← ${navText('prev')}</span>${title(prev)}</a>` : '') +
+        (next ? `<a class="next" href="${routeFor(next)}"><span>${navText('next')} →</span>${title(next)}</a>` : '');
+      document.getElementById('doc-foot').textContent = `${navText('updated')}: ${bundle.updated}　${navText('only')}`;
       document.title = `${page.title[display]} | Lu Group Internal`;
 
       if (anchor) {
         const target = document.getElementById(anchor);
-        if (target) { target.scrollIntoView(); return; }
+        if (target && art.contains(target)) {
+          if (isGuide) {
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+          }
+          target.scrollIntoView();
+          return;
+        }
       }
       if (!keepScroll) window.scrollTo(0, 0);
     }
@@ -302,13 +490,22 @@
     }
 
     function setLang(l) {
+      const current = bundle && route();
+      // Annual-plan sections differ between the full and translated editions.
+      const suffix = current && current.anchor && current.page.slug !== 'year-plan'
+        ? '/' + current.anchor : '';
+      if (l === 'zh') {
+        if (current && current.page.html.zh && !current.chinese)
+          location.hash = '#/' + current.page.slug + '/zh' + suffix;
+        return;
+      }
       document.body.classList.remove('lang-ja', 'lang-en');
       document.body.classList.add('lang-' + l);
       document.documentElement.lang = l;
       document.getElementById('gate-pw').placeholder = l === 'ja' ? 'パスワード' : 'Password';
       document.querySelectorAll('.lang-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
       try { localStorage.setItem('lab-lang', l); } catch (e) {}
-      if (bundle && route().chinese) location.hash = '#/' + route().page.slug;
+      if (current && current.chinese) location.hash = '#/' + current.page.slug + suffix;
       else render(true);
     }
     document.querySelectorAll('.lang-switch button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
