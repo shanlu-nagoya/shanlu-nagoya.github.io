@@ -113,8 +113,8 @@
     .doc td:first-child { font-weight: 500; }
     .doc th:first-child, .doc td:first-child { min-width: 6.5em; }
     .on-page { margin: 0 0 1.6rem; padding: .9rem 1.1rem; border: 1px solid var(--rule); border-radius: 6px; }
-    .annual .on-page ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
-    .annual .on-page li { break-inside: avoid; }
+    :is(.annual,.methods) .on-page ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    :is(.annual,.methods) .on-page li { break-inside: avoid; }
     .annual .table-wrap { overflow-wrap: anywhere; }
     .annual th { white-space: normal; }
     .annual .table-wrap td:first-child { width: 25%; }
@@ -134,6 +134,54 @@
     .doc-foot { margin-top: 2rem; font-size: .82rem; color: var(--muted); }
 
     /* Reading guide. The encrypted Markdown also works without these enhancements. */
+    /* Wrapped questions should have one continuous tap target. */
+    .start details p > a, .annual > h3 + p strong a {
+      display: flex; align-items: center; min-height: 44px; padding: 0;
+      font-weight: inherit; text-decoration: underline;
+    }
+    .methods .shortcuts {
+      display: grid; gap: .55rem; grid-template-columns: repeat(4,minmax(0,1fr));
+      padding: 0; list-style: none;
+    }
+    .methods .shortcuts li { margin: 0; }
+    .methods .shortcuts a {
+      display: flex; align-items: center; justify-content: center; min-height: 46px; height: 100%;
+      padding: .55rem .4rem; font-size: .88rem; text-align: center; line-height: 1.4;
+      border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; font-weight: 600;
+    }
+    .methods .shortcuts a:hover { background: var(--bg2); }
+    .methods .on-page { margin-top: 1.1rem; }
+    .methods .on-page ol { list-style: none; padding: 0; }
+    .methods .on-page a { display: block; padding: .16rem 0; }
+    .methods .stage-table table { table-layout: fixed; overflow-wrap: anywhere; }
+    .methods .stage-table :is(th,td) { white-space: normal; padding: .8rem .7rem; }
+    .methods .stage-table th:first-child { width: 22%; }
+    .methods .stage-table th:nth-child(2) { width: 32%; }
+    .methods .stage-table td:first-child { font-weight: 600; line-height: 1.45; }
+    .methods .stage-table td:first-child strong { display: block; color: var(--slate); margin-bottom: .2rem; }
+    .methods .stage-table .resources { display: block; font-size: .87rem; margin-top: .28rem; }
+    .methods .stage-cards, .methods .mobile-contents { display: none; }
+    .methods > h3[id^="research-"]:not(#research-6) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    .methods .prompts { padding: 0; list-style: none; }
+    .methods .prompts li { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding: .48rem 0; margin: 0; }
+    .methods .prompts a { font-weight: 600; min-width: 2rem; }
+    @media screen and (max-width: 700px) {
+      .methods .shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .methods .stage-table, .methods > .on-page { display: none; }
+      .methods .stage-cards { display: grid; gap: .55rem; }
+      .methods .mobile-contents { display: block; margin-bottom: 1.2rem; }
+      .methods .mobile-contents .on-page { margin: 0; padding: .35rem 1rem; border: none; }
+      .methods .on-page ol { display: block; }
+      .methods .on-page a { padding: .57rem 0; }
+      .methods summary { font-size: .95rem; line-height: 1.5; font-weight: 600; }
+      .methods summary strong { margin-right: .55rem; color: var(--slate); }
+      .methods .stage-cards p { margin: .7rem 1rem; font-size: .94rem; }
+      .methods .stage-cards p:first-of-type { font-weight: 600; }
+      .methods .stage-cards .resources { display: grid; margin-top: .45rem; }
+      .methods .stage-cards .resources a { display: block; border-top: 1px solid var(--rule); padding: .63rem 0; }
+      .methods .prompts a { padding: .4rem 0; }
+    }
+
     .doc .start { overflow-wrap: anywhere; }
     .start h1 { margin-bottom: .65rem; }
     .start > blockquote:first-of-type { margin-bottom: .55rem; }
@@ -148,25 +196,25 @@
       min-height: 46px; padding: .55rem .8rem; border: 1px solid var(--rule); border-radius: 6px;
       background: var(--card); font-size: .88rem; font-weight: 600; line-height: 1.4; text-decoration: none;
     }
-    .start .jump-list a::after, .start summary::after {
+    .start .jump-list a::after, :is(.start,.methods) summary::after {
       content: ""; width: .45rem; height: .45rem; flex: none; margin: 0 .2rem .18rem .1rem;
       border: solid var(--slate); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
     }
-    .start .jump-list a:hover, .start summary:hover { background: var(--bg2); }
-    .start :is(a, summary):focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+    .start .jump-list a:hover, :is(.start,.methods) summary:hover { background: var(--bg2); }
+    :is(.start,.methods) :is(a, summary):focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
     .start > h2 { margin: 2.05rem 0 .85rem; padding-top: 1.2rem; }
     .start > h2 + p { margin-bottom: .75rem; }
     .start > ol > li { margin: .52rem 0; padding-left: .22rem; }
     .start > ol > li::marker { color: var(--slate); font-weight: 600; }
     .start .groups { align-items: start; }
-    .start details { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
-    .start summary {
+    :is(.start,.methods) details { border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+    :is(.start,.methods) summary {
       display: flex; align-items: center; justify-content: space-between; cursor: pointer;
       padding: .8rem .9rem; gap: .45rem; list-style: none; border-radius: 7px;
     }
-    .start summary::-webkit-details-marker { display: none; }
-    .start details[open] summary { background: var(--bg2); border-radius: 7px 7px 0 0; }
-    .start details[open] summary::after { transform: rotate(225deg); margin-bottom: -.15rem; }
+    :is(.start,.methods) summary::-webkit-details-marker { display: none; }
+    :is(.start,.methods) details[open] summary { background: var(--bg2); border-radius: 7px 7px 0 0; }
+    :is(.start,.methods) details[open] summary::after { transform: rotate(225deg); margin-bottom: -.15rem; }
     .start summary h3 { margin: 0; font: 600 .96rem/1.45 var(--sans); }
     .start summary strong { display: block; color: var(--slate); font-size: .86rem; margin-bottom: .18rem; }
     .start details p { margin: .8rem .95rem .4rem; font-size: .91rem; line-height: 1.55; }
@@ -220,6 +268,9 @@
     }
 
     @media print {
+      .methods .stage-cards { display: none; }
+      .methods .stage-table { display: block; }
+      .methods .on-page { display: none; }
       .topbar, .side, .pager, .on-page, .jump-list, .translation { display: none !important; }
       .app { display: block; padding: 0; }
       .doc { max-width: none; }
@@ -330,6 +381,60 @@
     const compact = window.matchMedia('(max-width: 700px)');
     const foldState = new Map();
     const printState = new Set();
+    // Keep the comparison in the encrypted document. Derive the narrow-screen
+    // disclosures from its cells so the two layouts always use the same text.
+    function prepareMethods(art, contents, label) {
+      const section = art.querySelector('#research-stages');
+      art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
+      const mobile = document.createElement('details');
+      const title = document.createElement('summary');
+      mobile.className = 'mobile-contents';
+      title.textContent = label;
+      const links = contents.cloneNode(true);
+      links.querySelector('.on-page-title').remove();
+      mobile.append(title, links);
+      section.before(contents, mobile);
+      art.querySelector('#research-6 ~ ul')?.classList.add('prompts');
+
+      const wrapper = art.querySelector('#research-stages + p + .table-wrap');
+      const rows = wrapper?.querySelectorAll('tbody tr');
+      if (!rows?.length || [...rows].some(row => row.cells.length !== 3)) return;
+      const cards = document.createElement('div');
+      cards.className = 'stage-cards';
+      for (const row of rows) {
+        const [year, question, action] = row.cells;
+        const key = 'row-' + row.rowIndex;
+        const panel = document.createElement('details');
+        const summary = document.createElement('summary');
+        const name = document.createElement('span');
+        name.append(...year.cloneNode(true).childNodes);
+        summary.append(name);
+        const prompt = document.createElement('p');
+        prompt.textContent = question.textContent;
+        const next = document.createElement('p');
+        const resources = document.createElement('span');
+        resources.className = 'resources';
+        const first = action.querySelector('a');
+        if (first) {
+          while (first.nextSibling) resources.append(first.nextSibling);
+          resources.prepend(first);
+          action.append(resources);
+        }
+        next.append(...action.cloneNode(true).childNodes);
+        // Desktop separators are unnecessary between stacked links.
+        const mobileLinks = next.querySelector('.resources');
+        if (mobileLinks) mobileLinks.replaceChildren(...mobileLinks.children);
+        panel.append(summary, prompt, next);
+        panel.open = foldState.get(key) || false;
+        panel.addEventListener('toggle', () => {
+          if (panel.isConnected) foldState.set(key, panel.open);
+        });
+        cards.append(panel);
+      }
+      wrapper.after(cards);
+      wrapper.classList.add('stage-table');
+    }
+
     function prepareStart(art, path, toc, label, anchor) {
       const sections = Array.from(art.querySelectorAll(':scope > h2'));
       const nav = document.createElement('nav');
@@ -449,6 +554,8 @@
       const isGuide = page === start && toc.length && !!art.querySelector('h3');
       art.classList.toggle('start', isGuide);
       art.classList.toggle('annual', page.slug === 'year-plan');
+      const methods = page.slug === 'research' && !!art.querySelector('#research-stages');
+      art.classList.toggle('methods', methods);
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
@@ -467,7 +574,9 @@
         box.innerHTML = `<div class="on-page-title">${label}</div><ol>` +
           toc.map((h) => `<li><a href="${path}/${h.id}">${h.text}</a></li>`).join('') + '</ol>';
         const h1 = art.querySelector('h1');
-        if (h1) h1.after(box); else art.prepend(box);
+        if (methods) {
+          prepareMethods(art, box, label);
+        } else if (h1) h1.after(box); else art.prepend(box);
       }
 
       const i = bundle.pages.indexOf(page);
@@ -481,7 +590,7 @@
       if (anchor) {
         const target = document.getElementById(anchor);
         if (target && art.contains(target)) {
-          if (isGuide) {
+          if (isGuide || methods) {
             target.tabIndex = -1;
             target.focus({ preventScroll: true });
           }
