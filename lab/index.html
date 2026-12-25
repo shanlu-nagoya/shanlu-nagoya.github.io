@@ -161,22 +161,30 @@
     .methods .stage-table td:first-child strong { display: block; color: var(--slate); margin-bottom: .2rem; }
     .methods .stage-table .resources { display: block; font-size: .87rem; margin-top: .28rem; }
     .methods .stage-cards, .methods .mobile-contents { display: none; }
-    .reading > h3[id^="reading-"], .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"], .writing > h3[id^="writing-"]:not([id^="writing-edit-"]) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
-    :is(.submission,.writing,.reading) .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
-    :is(.submission,.writing,.reading) .table-wrap:not(.stage-table) th { white-space: normal; }
+    .validation > h3[id^="validation-"], .reading > h3[id^="reading-"], .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"], .writing > h3[id^="writing-"]:not([id^="writing-edit-"]) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
+    :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) th { white-space: normal; }
     .submission .table-wrap:not(.stage-table) th:first-child { width: 23%; }
     .submission .stage-cards .topic { display: block; color: var(--slate); font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
     .submission .stage-table th:first-child { width: 20%; }
     .submission .stage-table th:nth-child(2) { width: 40%; }
-    :is(.submission,.writing,.reading) .stage-table .resources a, :is(.submission,.writing,.reading) > p > a {
+    :is(.submission,.writing,.reading,.validation) .stage-table .resources a, :is(.submission,.writing,.reading,.validation) > p > a {
       display: inline-block; max-width: 100%; vertical-align: bottom;
     }
     .methods .shortcuts.related { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .methods .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .submission :is(h2, h3), .writing, .reading { overflow-wrap: anywhere; }
+    .submission :is(h2, h3), .writing, .reading, .validation { overflow-wrap: anywhere; }
     .writing .table-wrap:not(.stage-table) th:first-child { width: 31%; }
+    .validation > h3 { text-wrap: balance; }
+    .validation #validation-checks + ol { padding-inline-start: 2.15rem; border-inline-start: 3px solid var(--rule); }
+    .validation #validation-checks + ol li { padding: .22rem 0 .22rem .2rem; }
+    .validation #validation-checks + ol li::marker { color: var(--slate); font-weight: 700; }
     .reading > h3:is(#reading-books,#reading-full-note) { padding-top: .9rem; }
-    .reading > :is(ol,ul:not(.shortcuts),h4) a { display: inline-block; max-width: 100%; vertical-align: bottom; }
+    .annual .table-wrap a,
+    :is(.annual,.methods) > :is(p,ol) a[href*="/validation-"],
+    :is(.reading,.validation) > :is(ol,ul:not(.shortcuts),h4) a {
+      display: inline-block; max-width: 100%; vertical-align: bottom; overflow-wrap: anywhere;
+    }
     .reading #reading-books + p + ul {
       display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; list-style: none; padding: 0;
     }
@@ -189,9 +197,9 @@
     }
     .reading h4[id^="reading-book-"] { margin-top: 1.6rem; line-height: 1.55; }
     .reading h4[id^="reading-book-"] strong { display: inline-block; color: var(--slate); margin-right: .2rem; }
-    .reading .comparison-cards { display: none; }
-    .doc .reading .comparison-table table { min-width: 0; }
-    .reading .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
+    :is(.reading,.validation) .comparison-cards { display: none; }
+    .doc :is(.reading,.validation) .comparison-table table { min-width: 0; }
+    :is(.reading,.validation) .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
     .methods .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .writing .revision { padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
     .writing .revision p { margin: 0; padding: .85rem 1rem; }
@@ -199,12 +207,12 @@
     .writing .revision strong { display: block; color: var(--slate); font-size: .82rem; }
     .writing .revision + p { font-size: .94rem; }
     .writing > h3[id^="writing-edit-"] { margin-top: 1.65rem; }
-    :is(.annual,.methods:not(.submission,.writing,.reading)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"]) {
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"]) {
       display: table; max-width: 100%; padding: .48rem 0; margin-top: .2rem;
       font-size: .94rem; font-weight: 600; line-height: 1.45;
     }
-    :is(.annual,.methods:not(.submission,.writing,.reading)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"])::after { content: " →"; }
-    :is(.annual,.methods:not(.submission,.writing,.reading)) > p > :is(a[href*="/writing-"],a[href*="/reading-m"]) { min-height: 44px; }
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"])::after { content: " →"; }
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/writing-"],a[href*="/reading-m"]) { min-height: 44px; }
     .methods .prompts { padding: 0; list-style: none; }
     .methods .prompts li { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding: .48rem 0; margin: 0; }
     .methods .prompts a { font-weight: 600; min-width: 2rem; }
@@ -214,13 +222,13 @@
       .methods .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
       .reading #reading-books + p + ul { grid-template-columns: minmax(0,1fr); }
       .reading #reading-books + p + ul ul a { min-height: 44px; }
-      .reading .comparison-table { display: none; }
-      .reading .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
-      .reading .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
-      .reading .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
-      .reading .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
-      .reading .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
-      .reading .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
+      :is(.reading,.validation) .comparison-table { display: none; }
+      :is(.reading,.validation) .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
+      :is(.reading,.validation) .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+      :is(.reading,.validation) .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
+      :is(.reading,.validation) .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
+      :is(.reading,.validation) .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
+      :is(.reading,.validation) .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
       .writing .revision p { padding: .75rem .85rem; }
@@ -234,7 +242,7 @@
       .methods summary strong { margin-right: .55rem; color: var(--slate); }
       .methods .stage-cards p { margin: .7rem 1rem; font-size: .94rem; }
       .methods:not(.submission) .stage-cards p:first-of-type { font-weight: 600; }
-      :is(.submission,.writing,.reading) .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
+      :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
       .submission .table-wrap:not(.stage-table) th:first-child { width: 27%; }
       .methods .stage-cards .resources { display: grid; margin-top: .45rem; }
       .methods .stage-cards .resources a { display: block; border-top: 1px solid var(--rule); padding: .63rem 0; }
@@ -472,10 +480,11 @@
     }
 
     function prepareStageGuide(art, section, contents, label) {
+      if (art.classList.contains('validation')) art.querySelectorAll(':scope > .table-wrap').forEach(prepareComparison);
       if (art.classList.contains('reading')) prepareComparison(art.querySelector('#reading-note-m1 + p + .table-wrap'));
       art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
       // Two-way shortcuts between matching stages and their example schedules.
-      if (art.matches('.submission, .writing, .reading')) {
+      if (art.matches('.submission, .writing, .reading, .validation')) {
         for (const list of art.querySelectorAll(':scope > ul:not(.shortcuts)')) {
           if (list.querySelector('a[href*="/submission-"], a[href*="/writing-"]') && list.querySelector('a[href^="#/year-plan/"]'))
             list.classList.add('shortcuts', 'related');
@@ -676,11 +685,12 @@
       const isGuide = page === start && toc.length && !!art.querySelector('h3');
       art.classList.toggle('start', isGuide);
       art.classList.toggle('annual', page.slug === 'year-plan');
-      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages, :scope > #writing-stages, :scope > #reading-stages');
+      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages, :scope > #writing-stages, :scope > #reading-stages, :scope > #validation-stages');
       art.classList.toggle('methods', !!stages);
       art.classList.toggle('submission', stages?.id === 'submission-stages');
       art.classList.toggle('writing', stages?.id === 'writing-stages');
       art.classList.toggle('reading', stages?.id === 'reading-stages');
+      art.classList.toggle('validation', stages?.id === 'validation-stages');
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
