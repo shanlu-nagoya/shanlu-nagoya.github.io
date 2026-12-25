@@ -264,6 +264,9 @@
     .start > ul > li { padding-bottom: .65rem; }
     .start .flow { list-style: none; padding: 0; text-align: center; }
     .start .flow > li { padding: 0; margin: 0; }
+    .start .flow > li > a {
+      display: inline-block; max-width: 100%; vertical-align: bottom;
+    }
     .start .flow > li + li::before { content: "↓"; display: block; color: var(--slate); line-height: 1.55; }
     .start .flow ul { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; padding: 0; margin: .65rem 0 .15rem; }
     .start .flow ul li { margin: 0; }
