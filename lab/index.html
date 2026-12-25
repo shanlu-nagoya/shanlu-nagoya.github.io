@@ -199,8 +199,8 @@
     .submission > h4[id^="submission-d"] + ol a { display: inline-block; vertical-align: bottom; max-width: 100%; overflow-wrap: anywhere; }
     .doctoral .comparison-table table { table-layout: fixed; }
     .doc .doctoral .comparison-table :is(th,td):first-child { width: 32%; white-space: normal; }
-    .submission > h4[id^="submission-d"], .doctoral > h4[id^="research-d"] { margin: 1.6rem 0 .6rem; color: var(--slate); line-height: 1.5; }
-    .submission > h4[id^="submission-d"] + ol, .doctoral > h4[id^="research-d"] + p + ol { border-left: 3px solid var(--rule); padding-left: 1.9rem; }
+    .writing > h4[id^="writing-d"], .submission > h4[id^="submission-d"], .doctoral > h4[id^="research-d"] { margin: 1.6rem 0 .6rem; color: var(--slate); line-height: 1.5; }
+    .writing > h4[id^="writing-d"] + p + ol, .submission > h4[id^="submission-d"] + ol, .doctoral > h4[id^="research-d"] + p + ol { border-left: 3px solid var(--rule); padding-left: 1.9rem; }
     .doctoral > p a, :is(.reading,.validation,.guidance,.doctoral) > :is(ol,ul:not(.shortcuts),h4) a {
       display: inline-block; max-width: 100%; vertical-align: bottom; overflow-wrap: anywhere;
     }
@@ -216,10 +216,12 @@
     }
     .reading h4[id^="reading-book-"] { margin-top: 1.6rem; line-height: 1.55; }
     .reading h4[id^="reading-book-"] strong { display: inline-block; color: var(--slate); margin-right: .2rem; }
-    :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards { display: none; }
-    .doc :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-table table { min-width: 0; }
-    :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
+    .methods .comparison-cards { display: none; }
+    .doc .methods .comparison-table table { min-width: 0; }
+    .methods .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
     .doc .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .writing #writing-d2-strength + p + .comparison-table :is(th,td):first-child { width: 38%; white-space: normal; }
+    .writing > h4[id^="writing-d"] + p + :is(ol,ul) a { display: inline-block; max-width: 100%; vertical-align: bottom; }
     .writing .revision { padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
     .writing .revision p { margin: 0; padding: .85rem 1rem; }
     .writing .revision p + p { background: var(--bg2); border-top: 1px solid var(--rule); }
@@ -237,6 +239,7 @@
     .methods .prompts a { font-weight: 600; min-width: 2rem; }
     @media (min-width: 701px) {
       .doc .shortcuts.doctoral-links:has(> li:nth-child(5)) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      .doc .shortcuts.doctoral-links:has(> li:nth-child(6)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
     }
     @media screen and (max-width: 700px) {
       .doctoral-links > li:nth-child(5):last-child { grid-column: 1 / -1; }
@@ -246,16 +249,16 @@
       .doc .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
       .reading #reading-books + p + ul { grid-template-columns: minmax(0,1fr); }
       .reading #reading-books + p + ul ul a { min-height: 44px; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-table { display: none; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
-      :is(.guidance,.doctoral,.submission) .comparison-cards section > p { padding: .6rem .8rem; margin: 0; font-size: .94rem; }
+      .methods .comparison-table { display: none; }
+      .methods .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
+      .methods .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+      .methods .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
+      .methods .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
+      .methods .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
+      .methods .comparison-cards section > p { padding: .6rem .8rem; margin: 0; font-size: .94rem; }
       .guidance > blockquote { padding: .75rem .85rem; }
       .guidance > blockquote p strong:first-child { display: block; margin-bottom: .18rem; }
-      :is(.reading,.validation,.guidance,.doctoral,.submission) .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
+      .methods .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
       .writing .revision p { padding: .75rem .85rem; }
@@ -622,11 +625,17 @@
         }
       }
       if (art.classList.contains('writing')) {
+        const claims = art.querySelector('#writing-d2-strength + p + .table-wrap');
+        if (claims) {
+          prepareComparison(claims, 2);
+          claims.querySelectorAll('tbody td:first-child').forEach(cell => cell.lang = 'en');
+          claims.nextElementSibling?.querySelectorAll('section h4').forEach(label => label.lang = 'en');
+        }
         // The sample manuscripts stay in English. Leave the teaching notes in the selected language.
         for (let el = section.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
           if (el.tagName === 'BLOCKQUOTE') el.lang = 'en';
         }
-        for (const quote of art.querySelectorAll('h3[id^="writing-edit-"] + blockquote')) {
+        for (const quote of art.querySelectorAll('h3[id^="writing-edit-"] + blockquote, #writing-d1 + p + blockquote')) {
           quote.classList.add('revision');
           for (const part of quote.querySelectorAll('p')) {
             const label = part.querySelector('strong');
@@ -885,8 +894,8 @@
       art.classList.toggle('start', isGuide);
       art.classList.toggle('annual', page.slug === 'year-plan');
       art.classList.toggle('doctoral', page.slug === 'research' && !!art.querySelector('#research-d1'));
-      // Each doctoral year links back to its route and across to the other two chapters.
-      if (['research', 'phd-journey', 'year-plan'].includes(page.slug)) {
+      // Each doctoral year links back to its route and across to related chapters.
+      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing'].includes(page.slug)) {
         for (const list of art.querySelectorAll(':scope > ul')) {
           if (list.querySelector('a[href$="/home-6"], a[href$="/home-7"], a[href$="/home-8"]') &&
               list.querySelector('a[href*="/research-d"], a[href*="/home-kit-d"]'))
