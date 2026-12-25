@@ -113,6 +113,16 @@
     .doc td:first-child { font-weight: 500; }
     .doc th:first-child, .doc td:first-child { min-width: 6.5em; }
     .on-page { margin: 0 0 1.6rem; padding: .9rem 1.1rem; border: 1px solid var(--rule); border-radius: 6px; }
+    .annual .on-page ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+    .annual .on-page li { break-inside: avoid; }
+    .annual .table-wrap { overflow-wrap: anywhere; }
+    .annual th { white-space: normal; }
+    .annual .table-wrap td:first-child { width: 25%; }
+    @media (max-width: 640px) {
+      .annual .on-page ol { display: block; }
+      .annual th, .annual td { padding: .5rem .4rem; }
+      .annual th:first-child, .annual td:first-child { min-width: 0; width: 29%; }
+    }
     .on-page-title { font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
     .on-page ol { margin: 0; padding-left: 1.2rem; font-size: .92rem; }
     .on-page li { margin: .15rem 0; }
@@ -438,6 +448,7 @@
       const start = bundle.pages[0];
       const isGuide = page === start && toc.length && !!art.querySelector('h3');
       art.classList.toggle('start', isGuide);
+      art.classList.toggle('annual', page.slug === 'year-plan');
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
@@ -491,9 +502,17 @@
 
     function setLang(l) {
       const current = bundle && route();
-      // Annual-plan sections differ between the full and translated editions.
-      const suffix = current && current.anchor && current.page.slug !== 'year-plan'
-        ? '/' + current.anchor : '';
+      // Pinned headings can have different legacy URLs across translations.
+      let anchor = current && current.anchor;
+      if (anchor && current.page.anchors) {
+        const ids = current.page.anchors;
+        const index = ids[current.chinese ? 'zh' : lang()]?.indexOf(anchor);
+        anchor = ids[l]?.[index];
+      } else if (current && current.page.slug === 'year-plan') {
+        // Older cached editions have only part of this chapter in Chinese.
+        anchor = '';
+      }
+      const suffix = anchor ? '/' + anchor : '';
       if (l === 'zh') {
         if (current && current.page.html.zh && !current.chinese)
           location.hash = '#/' + current.page.slug + '/zh' + suffix;

@@ -7,6 +7,8 @@
 //   private/lab/pages/02-year-plan.ja.md   ->  page "year-plan", Japanese, position 02
 //   private/lab/pages/02-year-plan.en.md   ->  the same page in English
 // Add an optional .zh.md companion to offer Chinese on an individual page.
+// A translated chapter with matching heading order can pin its existing links
+// by ending each level 2–4 heading in {#stable-id}. IDs are local to the page.
 //
 // The first "# " line of a file is the page title. Link to another page with
 // [text](#/slug), e.g. [論文投稿プロセス](#/paper-workflow).
@@ -108,12 +110,16 @@ function blocks(lines, ctx) {
       out.push(`<pre><code>${esc(code.join('\n'))}</code></pre>`);
     } else if ((m = line.match(/^(#{1,4})\s+(.*?)\s*#*\s*$/))) {
       const level = m[1].length;
-      const text = m[2];
+      const pin = level > 1 && m[2].match(/\s+\{#([a-z][a-z0-9-]*)\}$/);
+      const text = pin ? m[2].slice(0, pin.index) : m[2];
       if (level === 1) {
         ctx.title = ctx.title || text;
         out.push(`<h1>${inline(text)}</h1>`);
       } else {
-        const id = `${ctx.slug}-${++ctx.n}`;
+        const id = pin ? pin[1] : `${ctx.slug}-${ctx.ids.size + 1}`;
+        if (ctx.ids.has(id)) throw new Error(`Duplicate heading ID ${id} in ${ctx.slug}`);
+        ctx.ids.add(id);
+        if (pin) ctx.pinned = true;
         if (level === 2) ctx.toc.push({ id, text: inline(text).replace(/<[^>]+>/g, '') });
         out.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
       }
@@ -159,9 +165,9 @@ function blocks(lines, ctx) {
 }
 
 export function markdown(src, slug) {
-  const ctx = { slug, n: 0, toc: [], title: '' };
+  const ctx = { slug, ids: new Set(), toc: [], title: '' };
   const html = blocks(src.replace(/\r\n?/g, '\n').split('\n'), ctx);
-  return { html, toc: ctx.toc, title: ctx.title };
+  return { html, toc: ctx.toc, title: ctx.title, anchors: ctx.pinned ? [...ctx.ids] : undefined };
 }
 
 // ── Bundle ──────────────────────────────────────────────────────────────────────────
@@ -175,17 +181,23 @@ async function build() {
     const [, order, slug, lang] = f.match(/^(\d+)-([a-z0-9-]+)\.(ja|en|zh)\.md$/);
     const text = await readFile(join(SRC, f), 'utf8');
     src[f] = text;
-    const { html, toc, title } = markdown(text, slug);
+    const { html, toc, title, anchors } = markdown(text, slug);
     if (!pages.has(slug)) pages.set(slug, { slug, order, title: {}, html: {}, toc: {} });
     const p = pages.get(slug);
     p.title[lang] = title || slug;
     p.html[lang] = html;
     p.toc[lang] = toc;
+    if (anchors) (p.anchors ??= {})[lang] = anchors;
   }
   const d = new Date();
   const updated = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const list = [...pages.values()].sort((a, b) => a.order.localeCompare(b.order));
   for (const p of list) {
+    if (p.anchors) {
+      const lengths = Object.keys(p.html).map(l => p.anchors[l]?.length);
+      if (lengths.includes(undefined) || new Set(lengths).size !== 1)
+        throw new Error(`Check translated heading anchors in ${p.slug}`);
+    }
     const missing = LANGS.filter((l) => !(l in p.html));
     if (missing.length === LANGS.length) throw new Error(`Page "${p.slug}" needs a Japanese or English version.`);
     if (missing.length) console.warn(`Note: page "${p.slug}" has no ${missing.join('/')} version; the other language is shown instead.`);
