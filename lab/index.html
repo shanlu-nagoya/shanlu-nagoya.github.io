@@ -204,8 +204,19 @@
     .doctoral > p a, :is(.reading,.validation,.guidance,.doctoral) > :is(ol,ul:not(.shortcuts),h4) a {
       display: inline-block; max-width: 100%; vertical-align: bottom; overflow-wrap: anywhere;
     }
+    .reading :is(#reading-reread,#reading-d3-map) + p + .comparison-table :is(th,td):first-child {
+      width: 34%; white-space: normal;
+    }
+    .reading > :is(#reading-reread,h4[id^="reading-d"]) { color: var(--slate); margin-top: 1.5rem; line-height: 1.5; }
+    .reading .note-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+    .reading .note-links a {
+      display: flex; justify-content: center; align-items: center; min-height: 46px;
+      border: 1px solid var(--rule); border-radius: 6px; text-align: center; padding: .5rem;
+      font-weight: 600; font-size: .88rem; line-height: 1.45; text-decoration: none;
+    }
+    .reading .note-links a:hover { background: var(--bg2); text-decoration: underline; }
     .reading #reading-books + p + ul {
-      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; list-style: none; padding: 0;
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; list-style: none; padding: 0;
     }
     .reading #reading-books + p + ul > li { margin: 0; padding: .9rem 1rem .3rem; border: 1px solid var(--rule); border-radius: 8px; }
     .reading #reading-books + p + ul ul { margin: .45rem 0 0; padding: 0; list-style: none; }
@@ -214,6 +225,9 @@
       display: block; color: var(--slate); border-top: 1px solid var(--rule); font-weight: 600;
       padding: .65rem 0 .27rem; font-size: .93rem;
     }
+    .reading h4[id^="reading-books-d"] { margin: 0; line-height: 1.45; }
+    .reading #reading-books + p + ul > li:has(h4:focus) { border-color: var(--slate); }
+    .doctoral-links > li:nth-child(7):last-child { grid-column: 1 / -1; }
     .reading h4[id^="reading-book-"] { margin-top: 1.6rem; line-height: 1.55; }
     .reading h4[id^="reading-book-"] strong { display: inline-block; color: var(--slate); margin-right: .2rem; }
     .methods .comparison-cards { display: none; }
@@ -247,7 +261,7 @@
       .doc .shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .doc .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: minmax(0,1fr); gap: .35rem; }
       .doc .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
-      .reading #reading-books + p + ul { grid-template-columns: minmax(0,1fr); }
+      .reading #reading-books + p + ul, .reading .note-links { grid-template-columns: minmax(0,1fr); }
       .reading #reading-books + p + ul ul a { min-height: 44px; }
       .methods .comparison-table { display: none; }
       .methods .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
@@ -615,7 +629,29 @@
         prepareComparison(art.querySelector('#guidance-independence + p + p + .table-wrap'), 2);
         prepareComparison(art.querySelector('#guidance-meetings + p + .table-wrap'), 3);
       }
-      if (art.classList.contains('reading')) prepareComparison(art.querySelector('#reading-note-m1 + p + .table-wrap'));
+      if (art.classList.contains('reading')) {
+        prepareComparison(art.querySelector('#reading-note-m1 + p + .table-wrap'));
+        for (const table of art.querySelectorAll(':is(#reading-reread,#reading-d3-map) + p + .table-wrap'))
+          prepareComparison(table, 2);
+        // Keep each book list addressable from its year, including after a language change.
+        const shelves = art.querySelector('#reading-books + p + ul');
+        if (shelves) {
+          for (const title of art.querySelectorAll(':scope > h4[id^="reading-books-d"]')) {
+            const books = title.nextElementSibling;
+            if (!books?.matches('ul')) continue;
+            const item = document.createElement('li');
+            item.append(title, books);
+            shelves.append(item);
+          }
+        }
+        for (const group of art.querySelectorAll('h3[id^="reading-note-d"] + ul + p')) {
+          const actions = group.querySelectorAll('a');
+          if (actions.length === 3) {
+            group.classList.add('note-links');
+            group.replaceChildren(...actions);
+          }
+        }
+      }
       art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
       // Two-way shortcuts between matching stages and their example schedules.
       if (art.matches('.submission, .writing, .reading, .validation, .guidance')) {
@@ -895,7 +931,7 @@
       art.classList.toggle('annual', page.slug === 'year-plan');
       art.classList.toggle('doctoral', page.slug === 'research' && !!art.querySelector('#research-d1'));
       // Each doctoral year links back to its route and across to related chapters.
-      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing'].includes(page.slug)) {
+      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing', 'reading'].includes(page.slug)) {
         for (const list of art.querySelectorAll(':scope > ul')) {
           if (list.querySelector('a[href$="/home-6"], a[href$="/home-7"], a[href$="/home-8"]') &&
               list.querySelector('a[href*="/research-d"], a[href*="/home-kit-d"]'))
