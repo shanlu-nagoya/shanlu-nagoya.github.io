@@ -352,6 +352,79 @@
       .lock-btn, .lang-switch button { font-size: .76rem; padding: .5rem .4rem; }
     }
 
+    /* The landing page still reads in order without these enhancements. */
+    .start .jump-list.primary { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .start .primary a { color: var(--slate); background: var(--bg2); }
+    .start .secondary {
+      display: flex; flex-wrap: wrap; gap: 0 1rem; margin: .35rem 0 0;
+      font-size: .88rem; line-height: 1.4;
+    }
+    .start .secondary a { display: inline-flex; align-items: center; min-height: 44px; }
+    .start .secondary + h2 { margin-top: .7rem; }
+    .start .paths { column-gap: .85rem; row-gap: 1rem; }
+    .start .year-card { background: var(--card); border: 1px solid var(--rule); border-radius: 9px; }
+    .start .year-card details { border: 0; }
+    .start .year-card summary { align-items: flex-start; gap: .2rem; }
+    .start details .question { letter-spacing: normal; }
+    .start .year-card summary::after { margin-top: .4rem; }
+    .start .year-card summary h3 { display: block; flex: 1; line-height: 1.42; }
+    .start .year-card summary strong { font-size: 1rem; letter-spacing: .03em; }
+    .start .year-card .question {
+      display: block; margin-top: .45rem; font-size: .9rem; font-weight: 400;
+      color: var(--muted); line-height: 1.5; text-wrap: pretty;
+    }
+    .start .paths details > p { margin-bottom: .85rem; }
+    .start .paths details > p strong { display: block; color: var(--slate); margin-bottom: .2rem; }
+    .start .paths li a { display: flex; align-items: center; min-height: 44px; }
+    .start .year-tools, .start > .meeting-tools {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0;
+      margin: 0; padding: 0; border-top: 1px solid var(--rule);
+    }
+    .start .year-tools a, .start > .meeting-tools > li > a:first-child {
+      display: flex; align-items: center; justify-content: center; min-height: 44px; height: 100%;
+      padding: .48rem .28rem; line-height: 1.35; font-size: .85rem;
+      font-weight: 600; text-align: center; text-decoration: none;
+    }
+    .start .year-tools a + a { border-left: 1px solid var(--rule); }
+    .start .year-tools a:hover, .start > .meeting-tools a:hover { background: var(--bg2); text-decoration: underline; }
+    .start > .meeting-tools { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .45rem; border: 0; }
+    .start > .meeting-tools > li { border: 1px solid var(--rule); padding: 0; border-radius: 6px; }
+    .start .meeting-table table { table-layout: fixed; }
+    .start .meeting-table th { white-space: normal; }
+    .start .meeting-table :is(th,td):first-child { width: 14%; min-width: 0; }
+    .start .meeting-table :is(th,td):nth-child(2) { width: 36%; }
+    .start .meeting-table a, .start > ol:not(.flow) > li > a { display: inline-block; max-width: 100%; vertical-align: bottom; }
+    .start .meeting-table td:first-child { color: var(--slate); font-weight: 600; }
+    .start .meeting-table { margin: .9rem 0; }
+    .start .kits { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .start .kits details:last-child { grid-column: 1 / -1; }
+    .start .kits details:last-child ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.2rem; }
+    .start .kits li a, .start .topics li a { display: flex; align-items: center; min-height: 44px; }
+    @media (min-width: 701px) {
+      .start .year-card summary { min-height: 10rem; }
+      .start .kits summary { min-height: 5rem; }
+    }
+    @media screen and (max-width: 700px) {
+      .start .jump-list.primary, .start > .meeting-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .start .groups.kits, .start .kits details:last-child ul { grid-template-columns: minmax(0,1fr); }
+      .start .secondary { gap: 0 .7rem; font-size: .85rem; }
+      .start .year-card summary strong { display: inline-block; min-width: 2.2rem; margin: 0 .3rem 0 0; }
+      .start .year-card .question { margin-top: .32rem; }
+      .start .paths { row-gap: .68rem; }
+      .start .meeting-table table { display: block; }
+      .start .meeting-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .start .meeting-table tbody { display: grid; gap: .55rem; }
+      .start .meeting-table tr {
+        display: grid; grid-template-columns: 2.8rem minmax(0,1fr); border: 1px solid var(--rule);
+        border-radius: 7px; overflow: hidden;
+      }
+      .start .meeting-table tr td { width: auto; min-width: 0; padding: 0 .72rem .65rem; border: 0; }
+      .start .meeting-table tr td:first-child {
+        grid-row: span 2; width: auto; padding: .7rem .15rem; text-align: center; background: var(--bg2);
+      }
+      .start .meeting-table tr td:nth-child(2) { width: auto; padding-bottom: 0; }
+      .start .meeting-table a { display: flex; align-items: center; padding: .4rem 0; min-height: 44px; font-weight: 600; }
+    }
     @media print {
       .methods .stage-cards { display: none; }
       .methods .stage-table { display: block; }
@@ -600,29 +673,84 @@
       wrapper.classList.add('stage-table');
     }
 
+    // Remember only the section, link position and viewport offset, never the text.
+    let returnToStart;
+    function rememberStart(ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+      const link = ev.target.closest('a[href^="#/"]');
+      if (!link) return;
+      const art = link.closest('article.start');
+      if (!art) return;
+      // Repeating a fragment does not fire hashchange. Reopen its panel explicitly.
+      if (link.hash === location.hash) {
+        const target = document.getElementById(link.hash.split('/').pop());
+        if (target && art.contains(target)) {
+          ev.preventDefault();
+          const panel = target.closest('details');
+          if (panel) panel.open = true;
+          const focus = target.closest('summary') || target;
+          if (!panel) focus.tabIndex = -1;
+          focus.focus({ preventScroll: true });
+          focus.scrollIntoView();
+          return;
+        }
+      }
+      const group = link.closest('.year-card') || link.closest('details');
+      const id = group?.querySelector('h3')?.id || (link.closest('.meeting-table, .meeting-tools') && 'home-meeting');
+      returnToStart = null;
+      if (!id) {
+        if (history.state?.startPoint) {
+          try { history.replaceState({ ...history.state, startPoint: null }, ''); } catch {}
+        }
+        return;
+      }
+      const point = { id, index: [...art.querySelectorAll('a')].indexOf(link),
+        top: Math.round(link.getBoundingClientRect().top), width: innerWidth };
+      if (!link.hash.startsWith('#/home/')) returnToStart = point;
+      // The browser Back button should return to the same step, including after a template jump.
+      try { history.replaceState({ ...history.state, startPoint: point }, ''); } catch {}
+    }
+    document.getElementById('page').addEventListener('click', rememberStart);
+
+    // When a grid reflows, keep the focused step in reach.
+    let previousWidth = innerWidth;
+    window.addEventListener('resize', () => {
+      if (innerWidth === previousWidth) return;
+      previousWidth = innerWidth;
+      const step = document.activeElement;
+      if (!step?.closest('article.start')) return;
+      const bounds = step.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (bounds.top < top || bounds.bottom > innerHeight) step.scrollIntoView({ block: 'center' });
+    });
+
     function prepareStart(art, path, toc, label, anchor) {
       const sections = Array.from(art.querySelectorAll(':scope > h2'));
+      const enhanced = !!art.querySelector('#home-meeting');
       const nav = document.createElement('nav');
       nav.className = 'jump-list';
       nav.setAttribute('aria-label', label);
-      // The closing note stays at the end of the guide.
+      const more = document.createElement('div');
+      more.className = 'secondary';
+      const main = ['home-2', 'home-meeting', 'home-9', 'home-14'];
+      if (enhanced) {
+        nav.classList.add('primary');
+        const table = art.querySelector('#home-meeting + p + .table-wrap');
+        table?.classList.add('meeting-table');
+        const tools = table?.nextElementSibling;
+        if (tools?.matches('ul')) {
+          tools.classList.add('meeting-tools');
+          table.before(tools);
+        }
+      }
       for (const item of toc.slice(0, -1)) {
         const a = document.createElement('a');
         a.href = path + '/' + item.id;
         a.textContent = item.text;
-        if (anchor === item.id) {
-          // A repeated jump to this section will not trigger hashchange.
-          a.addEventListener('click', (ev) => {
-            if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
-            ev.preventDefault();
-            const target = document.getElementById(item.id);
-            target.focus({ preventScroll: true });
-            target.scrollIntoView();
-          });
-        }
-        nav.append(a);
+        (enhanced && !main.includes(item.id) ? more : nav).append(a);
       }
       sections[0].before(nav);
+      if (more.childElementCount) nav.after(more);
       for (const section of sections) {
         let groups;
         let node = section.nextElementSibling;
@@ -634,7 +762,8 @@
           }
           if (!groups) {
             groups = document.createElement('div');
-            groups.className = node.querySelector('strong') ? 'groups paths' : 'groups';
+            const kind = section.id === 'home-2' ? 'paths' : section.id === 'home-14' ? 'kits' : 'topics';
+            groups.className = 'groups ' + kind;
             node.before(groups);
           }
           const panel = document.createElement('details');
@@ -649,23 +778,32 @@
             node = node.nextElementSibling;
             panel.append(content);
           }
-          panel.open = id === anchor || (foldState.get(id) ?? !compact.matches);
+          const steps = groups.classList.contains('paths');
+          const question = panel.querySelector(':scope > summary + p');
+          const actions = question?.nextElementSibling;
+          if (steps && actions?.matches('p') && actions.querySelectorAll('a').length === 2) {
+            const card = document.createElement('div');
+            card.className = 'year-card';
+            const prompt = document.createElement('span');
+            prompt.className = 'question';
+            prompt.textContent = question.textContent;
+            heading.append(prompt);
+            question.remove();
+            actions.className = 'year-tools';
+            const year = heading.querySelector('strong').textContent;
+            for (const link of actions.querySelectorAll('a')) link.setAttribute('aria-label', year + ' · ' + link.textContent);
+            card.append(panel, actions);
+            groups.append(card);
+          } else groups.append(panel);
+          const defaultOpen = !enhanced && !compact.matches;
+          panel.open = id === anchor || (foldState.get(id) ?? defaultOpen);
           panel.addEventListener('toggle', () => {
-            if (!panel.isConnected || printState.size) return;
-            if (panel.open === !compact.matches) foldState.delete(id);
-            else foldState.set(id, panel.open);
+            if (panel.isConnected && !printState.size) foldState.set(id, panel.open);
           });
-          groups.append(panel);
         }
       }
     }
 
-    compact.addEventListener('change', () => {
-      foldState.clear();
-      document.querySelectorAll('.start details').forEach(panel => {
-        panel.open = !compact.matches || panel.contains(document.activeElement);
-      });
-    });
     window.addEventListener('beforeprint', () => {
       document.querySelectorAll('.start details:not([open])').forEach(panel => {
         printState.add(panel);
@@ -688,7 +826,11 @@
       if (!bundle) return;
       const L = lang();
       const other = L === 'ja' ? 'en' : 'ja';
-      const { page, chinese, anchor } = route();
+      const { page, chinese, anchor: requestedAnchor } = route();
+      const home = page === bundle.pages[0];
+      const saved = home && (history.state?.startPoint ||
+        (returnToStart && (!requestedAnchor || requestedAnchor === returnToStart.id) ? returnToStart : null));
+      const anchor = saved?.id || requestedAnchor;
       const path = '#/' + page.slug + (chinese ? '/zh' : '');
       const title = (p) => (chinese && p.title.zh) || p.title[L] || p.title[other];
       const routeFor = (p) => '#/' + p.slug + (chinese && p.html.zh ? '/zh' : '');
@@ -728,7 +870,7 @@
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
-        back.href = routeFor(start);
+        back.href = routeFor(start) + (returnToStart ? '/' + returnToStart.id : '');
         back.textContent = '← ' + title(start);
         art.prepend(back);
       }
@@ -736,6 +878,7 @@
       art.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
       if (isGuide) {
         prepareStart(art, path, toc, label, anchor);
+        returnToStart = null;
       } else if (toc.length >= 3) {
         const box = document.createElement('nav');
         box.className = 'on-page';
@@ -756,14 +899,25 @@
       document.getElementById('doc-foot').textContent = `${navText('updated')}: ${bundle.updated}　${navText('only')}`;
       document.title = `${page.title[display]} | Lu Group Internal`;
 
+      if (isGuide && saved) {
+        const step = art.querySelectorAll('a')[saved.index];
+        if (step && step.getClientRects().length) {
+          step.focus({ preventScroll: true });
+          if (innerWidth === saved.width && saved.top > 0 && saved.top < innerHeight - 24)
+            window.scrollBy(0, step.getBoundingClientRect().top - saved.top);
+          else step.scrollIntoView({ block: 'center' });
+          return;
+        }
+      }
       if (anchor) {
         const target = document.getElementById(anchor);
         if (target && art.contains(target)) {
+          const focus = isGuide ? target.closest('summary') || target : target;
           if (isGuide || stages) {
-            target.tabIndex = -1;
-            target.focus({ preventScroll: true });
+            if (focus === target) focus.tabIndex = -1;
+            focus.focus({ preventScroll: true });
           }
-          target.scrollIntoView();
+          focus.scrollIntoView();
           return;
         }
       }
