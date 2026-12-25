@@ -76,9 +76,14 @@
       .app { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
       .side { position: sticky; top: 60px; z-index: 50; max-height: none; overflow: visible; margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.5rem)); padding: 0 clamp(1.25rem, 4vw, 2.5rem); background: var(--bg); border-bottom: 1px solid var(--rule); }
       .side-title { display: none; }
-      .side ol { display: flex; gap: 1.1rem; overflow-x: auto; border-left: 0; scrollbar-width: none; }
+      .side ol { position: relative; display: flex; gap: 1.1rem; overflow-x: auto; border-left: 0; scrollbar-width: none; }
       .side ol::-webkit-scrollbar { display: none; }
-      .side a { white-space: nowrap; padding: .75rem 0 .65rem; margin: 0; border-left: 0; border-bottom: 2px solid transparent; font-size: .88rem; }
+      .side li { flex: none; max-width: calc(100% - 2rem); }
+      .side a {
+        display: flex; align-items: center; justify-content: center; height: 100%;
+        text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+        padding: .35rem 0; margin: 0; border-left: 0; border-bottom: 2px solid transparent; font-size: .88rem;
+      }
       .side a[aria-current="page"] { border-bottom-color: var(--accent); }
       .doc { padding-top: 1.6rem; }
       .doc pre code { font-size: .78rem; }
@@ -161,28 +166,35 @@
     .methods .stage-table td:first-child strong { display: block; color: var(--slate); margin-bottom: .2rem; }
     .methods .stage-table .resources { display: block; font-size: .87rem; margin-top: .28rem; }
     .methods .stage-cards, .methods .mobile-contents { display: none; }
-    .validation > h3[id^="validation-"], .reading > h3[id^="reading-"], .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"], .writing > h3[id^="writing-"]:not([id^="writing-edit-"]) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
-    :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
-    :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) th { white-space: normal; }
+    .guidance > h3[id^="guidance-"]:not(#guidance-stages), .validation > h3[id^="validation-"], .reading > h3[id^="reading-"], .methods > h3[id^="research-"]:not(#research-6), .submission > h3[id^="submission-"], .writing > h3[id^="writing-"]:not([id^="writing-edit-"]) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    :is(.submission,.writing,.reading,.validation,.guidance) .table-wrap:not(.stage-table) table { table-layout: fixed; overflow-wrap: anywhere; }
+    :is(.submission,.writing,.reading,.validation,.guidance) .table-wrap:not(.stage-table) th { white-space: normal; }
     .submission .table-wrap:not(.stage-table) th:first-child { width: 23%; }
-    .submission .stage-cards .topic { display: block; color: var(--slate); font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
+    :is(.submission,.guidance) .stage-cards .topic { display: block; color: var(--slate); font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
     .submission .stage-table th:first-child { width: 20%; }
     .submission .stage-table th:nth-child(2) { width: 40%; }
-    :is(.submission,.writing,.reading,.validation) .stage-table .resources a, :is(.submission,.writing,.reading,.validation) > p > a {
+    :is(.submission,.writing,.reading,.validation,.guidance) .stage-table .resources a, :is(.submission,.writing,.reading,.validation,.guidance) > p > a {
       display: inline-block; max-width: 100%; vertical-align: bottom;
     }
     .methods .shortcuts.related { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .methods .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
-    .submission :is(h2, h3), .writing, .reading, .validation { overflow-wrap: anywhere; }
+    .submission :is(h2, h3), .writing, .reading, .validation, .guidance { overflow-wrap: anywhere; }
     .writing .table-wrap:not(.stage-table) th:first-child { width: 31%; }
-    .validation > h3 { text-wrap: balance; }
+    :is(.validation,.guidance) > h3 { text-wrap: balance; }
+    .guidance .stage-table th:nth-child(2) { width: 36%; }
+    .guidance #guidance-independence + p + p + .comparison-table :is(th,td):first-child { width: 28%; }
+    .guidance #guidance-meetings + p + .comparison-table :is(th,td):first-child { width: 14%; }
+    .guidance > blockquote > p + p { padding-top: .65rem; border-top: 1px solid var(--rule); }
+    .guidance > blockquote p strong:first-child { color: var(--slate); margin-inline-end: .3rem; }
+    .guidance > blockquote a { display: inline-block; max-width: 100%; vertical-align: bottom; }
+    .guidance > p:last-child { margin-top: 1.25rem; border-left: 3px solid var(--slate); padding-left: 1rem; }
     .validation #validation-checks + ol { padding-inline-start: 2.15rem; border-inline-start: 3px solid var(--rule); }
     .validation #validation-checks + ol li { padding: .22rem 0 .22rem .2rem; }
     .validation #validation-checks + ol li::marker { color: var(--slate); font-weight: 700; }
     .reading > h3:is(#reading-books,#reading-full-note) { padding-top: .9rem; }
     .annual .table-wrap a,
     :is(.annual,.methods) > :is(p,ol) a[href*="/validation-"],
-    :is(.reading,.validation) > :is(ol,ul:not(.shortcuts),h4) a {
+    :is(.reading,.validation,.guidance) > :is(ol,ul:not(.shortcuts),h4) a {
       display: inline-block; max-width: 100%; vertical-align: bottom; overflow-wrap: anywhere;
     }
     .reading #reading-books + p + ul {
@@ -197,9 +209,9 @@
     }
     .reading h4[id^="reading-book-"] { margin-top: 1.6rem; line-height: 1.55; }
     .reading h4[id^="reading-book-"] strong { display: inline-block; color: var(--slate); margin-right: .2rem; }
-    :is(.reading,.validation) .comparison-cards { display: none; }
-    .doc :is(.reading,.validation) .comparison-table table { min-width: 0; }
-    :is(.reading,.validation) .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
+    :is(.reading,.validation,.guidance) .comparison-cards { display: none; }
+    .doc :is(.reading,.validation,.guidance) .comparison-table table { min-width: 0; }
+    :is(.reading,.validation,.guidance) .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
     .methods .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .writing .revision { padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
     .writing .revision p { margin: 0; padding: .85rem 1rem; }
@@ -207,12 +219,12 @@
     .writing .revision strong { display: block; color: var(--slate); font-size: .82rem; }
     .writing .revision + p { font-size: .94rem; }
     .writing > h3[id^="writing-edit-"] { margin-top: 1.65rem; }
-    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"]) {
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation,.guidance)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"],a[href^="#/guidance/"]) {
       display: table; max-width: 100%; padding: .48rem 0; margin-top: .2rem;
       font-size: .94rem; font-weight: 600; line-height: 1.45;
     }
-    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"])::after { content: " →"; }
-    :is(.annual,.methods:not(.submission,.writing,.reading,.validation)) > p > :is(a[href*="/writing-"],a[href*="/reading-m"]) { min-height: 44px; }
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation,.guidance)) > p > :is(a[href*="/submission-"],a[href*="/writing-"],a[href*="/reading-m"],a[href^="#/guidance/"])::after { content: " →"; }
+    :is(.annual,.methods:not(.submission,.writing,.reading,.validation,.guidance)) > p > :is(a[href*="/writing-"],a[href*="/reading-m"],a[href^="#/guidance/"]) { min-height: 44px; }
     .methods .prompts { padding: 0; list-style: none; }
     .methods .prompts li { display: flex; align-items: baseline; gap: .7rem; border-bottom: 1px solid var(--rule); padding: .48rem 0; margin: 0; }
     .methods .prompts a { font-weight: 600; min-width: 2rem; }
@@ -222,13 +234,16 @@
       .methods .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
       .reading #reading-books + p + ul { grid-template-columns: minmax(0,1fr); }
       .reading #reading-books + p + ul ul a { min-height: 44px; }
-      :is(.reading,.validation) .comparison-table { display: none; }
-      :is(.reading,.validation) .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
-      :is(.reading,.validation) .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
-      :is(.reading,.validation) .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
-      :is(.reading,.validation) .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
-      :is(.reading,.validation) .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
-      :is(.reading,.validation) .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
+      :is(.reading,.validation,.guidance) .comparison-table { display: none; }
+      :is(.reading,.validation,.guidance) .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
+      :is(.reading,.validation,.guidance) .comparison-cards section { border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+      :is(.reading,.validation,.guidance) .comparison-cards h4 { margin: 0; background: var(--bg2); padding: .65rem .8rem; }
+      :is(.reading,.validation,.guidance) .comparison-cards dl { display: grid; grid-template-columns: 37% minmax(0,1fr); margin: 0; font-size: .9rem; }
+      :is(.reading,.validation,.guidance) .comparison-cards :is(dt,dd) { padding: .48rem .7rem; margin: 0; border-top: 1px solid var(--rule); }
+      .guidance .comparison-cards section > p { padding: .6rem .8rem; margin: 0; font-size: .94rem; }
+      .guidance > blockquote { padding: .75rem .85rem; }
+      .guidance > blockquote p strong:first-child { display: block; margin-bottom: .18rem; }
+      :is(.reading,.validation,.guidance) .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
       .writing .revision p { padding: .75rem .85rem; }
@@ -241,8 +256,8 @@
       .methods summary { font-size: .95rem; line-height: 1.5; font-weight: 600; }
       .methods summary strong { margin-right: .55rem; color: var(--slate); }
       .methods .stage-cards p { margin: .7rem 1rem; font-size: .94rem; }
-      .methods:not(.submission) .stage-cards p:first-of-type { font-weight: 600; }
-      :is(.submission,.writing,.reading,.validation) .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
+      .methods:not(.submission,.guidance) .stage-cards p:first-of-type { font-weight: 600; }
+      :is(.submission,.writing,.reading,.validation,.guidance) .table-wrap:not(.stage-table) :is(th,td) { padding: .52rem .4rem; min-width: 0; }
       .submission .table-wrap:not(.stage-table) th:first-child { width: 27%; }
       .methods .stage-cards .resources { display: grid; margin-top: .45rem; }
       .methods .stage-cards .resources a { display: block; border-top: 1px solid var(--rule); padding: .63rem 0; }
@@ -449,14 +464,22 @@
     // Keep Markdown content in the encrypted bundle. The start page uses H2
     // sections, H3 groups (a bold prefix indicates a path), and nested steps.
     const compact = window.matchMedia('(max-width: 700px)');
+    // Keep the active chapter visible after a language or viewport change.
+    function centerCurrentChapter() {
+      const side = document.getElementById('side-list');
+      const cur = side.querySelector('[aria-current]');
+      if (cur && side.scrollWidth > side.clientWidth) side.scrollLeft = cur.offsetLeft - (side.clientWidth - cur.offsetWidth) / 2;
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(centerCurrentChapter).observe(document.getElementById('side-list'));
+
     const foldState = new Map();
     const printState = new Set();
     // Keep the comparison in the encrypted document. Derive the narrow-screen
     // disclosures from its cells so the two layouts always use the same text.
-    function prepareComparison(wrapper) {
+    function prepareComparison(wrapper, width = 4) {
       const columns = wrapper?.querySelectorAll('thead th');
       const rows = wrapper?.querySelectorAll('tbody tr');
-      if (!columns || columns.length !== 4 || !rows?.length) return;
+      if (!columns || columns.length !== width || !rows?.length) return;
       const cards = document.createElement('div');
       cards.className = 'comparison-cards';
       for (const row of rows) {
@@ -464,6 +487,13 @@
         const card = document.createElement('section');
         const title = document.createElement('h4');
         title.textContent = row.cells[0].textContent;
+        if (width === 2) {
+          const example = document.createElement('p');
+          example.textContent = row.cells[1].textContent;
+          card.append(title, example);
+          cards.append(card);
+          continue;
+        }
         const fields = document.createElement('dl');
         for (let i = 1; i < columns.length; i++) {
           const key = document.createElement('dt');
@@ -480,13 +510,17 @@
     }
 
     function prepareStageGuide(art, section, contents, label) {
-      if (art.classList.contains('validation')) art.querySelectorAll(':scope > .table-wrap').forEach(prepareComparison);
+      if (art.classList.contains('validation')) art.querySelectorAll(':scope > .table-wrap').forEach(table => prepareComparison(table));
+      if (art.classList.contains('guidance')) {
+        prepareComparison(art.querySelector('#guidance-independence + p + p + .table-wrap'), 2);
+        prepareComparison(art.querySelector('#guidance-meetings + p + .table-wrap'), 3);
+      }
       if (art.classList.contains('reading')) prepareComparison(art.querySelector('#reading-note-m1 + p + .table-wrap'));
       art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
       // Two-way shortcuts between matching stages and their example schedules.
-      if (art.matches('.submission, .writing, .reading, .validation')) {
+      if (art.matches('.submission, .writing, .reading, .validation, .guidance')) {
         for (const list of art.querySelectorAll(':scope > ul:not(.shortcuts)')) {
-          if (list.querySelector('a[href*="/submission-"], a[href*="/writing-"]') && list.querySelector('a[href^="#/year-plan/"]'))
+          if (list.querySelector('a[href*="/submission-"], a[href*="/writing-"], a[href^="#/home/"]') && list.querySelector('a[href^="#/year-plan/"]'))
             list.classList.add('shortcuts', 'related');
         }
       }
@@ -514,7 +548,7 @@
       const links = contents.cloneNode(true);
       links.querySelector('.on-page-title').remove();
       mobile.append(title, links);
-      (art.querySelector(':scope > #reading-1') || section).before(contents, mobile);
+      (art.querySelector(':scope > #reading-1, :scope > #guidance-1') || section).before(contents, mobile);
       art.querySelector('#research-6 ~ ul')?.classList.add('prompts');
 
       const wrapper = art.querySelector(`#${section.id} + p + .table-wrap`);
@@ -547,7 +581,7 @@
         const mobileLinks = next.querySelector('.resources');
         if (mobileLinks) mobileLinks.replaceChildren(...mobileLinks.children);
         // Retain the column labels when a comparison becomes a card.
-        if (art.classList.contains('submission')) {
+        if (art.matches('.submission, .guidance')) {
           for (const [index, part] of [prompt, next].entries()) {
             const topic = document.createElement('span');
             topic.className = 'topic';
@@ -670,8 +704,7 @@
         `<li><a href="${routeFor(p)}"${p === page ? ' aria-current="page"' : ''}>${title(p)}</a></li>`).join('');
       document.querySelector('.side-title').textContent = chinese ? '目录' : L === 'ja' ? '目次' : 'Contents';
       document.getElementById('lock-btn').textContent = chinese ? '锁定' : L === 'ja' ? 'ロック' : 'Lock';
-      const cur = side.querySelector('[aria-current]');
-      if (cur && side.scrollWidth > side.clientWidth) side.scrollLeft = cur.offsetLeft - (side.clientWidth - cur.offsetWidth) / 2;
+      centerCurrentChapter();
 
       const requested = chinese ? 'zh' : L;
       const has = requested in page.html;
@@ -685,12 +718,13 @@
       const isGuide = page === start && toc.length && !!art.querySelector('h3');
       art.classList.toggle('start', isGuide);
       art.classList.toggle('annual', page.slug === 'year-plan');
-      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages, :scope > #writing-stages, :scope > #reading-stages, :scope > #validation-stages');
+      const stages = art.querySelector(':scope > #research-stages, :scope > #submission-stages, :scope > #writing-stages, :scope > #reading-stages, :scope > #validation-stages, :scope > #guidance-stages');
       art.classList.toggle('methods', !!stages);
       art.classList.toggle('submission', stages?.id === 'submission-stages');
       art.classList.toggle('writing', stages?.id === 'writing-stages');
       art.classList.toggle('reading', stages?.id === 'reading-stages');
       art.classList.toggle('validation', stages?.id === 'validation-stages');
+      art.classList.toggle('guidance', stages?.id === 'guidance-stages');
       if (page !== start) {
         const back = document.createElement('a');
         back.className = 'translation';
