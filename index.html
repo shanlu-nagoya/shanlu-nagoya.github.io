@@ -191,6 +191,7 @@
     @keyframes pulse-flow { to { stroke-dashoffset: -356; } }
     @media (max-width: 760px) {
       .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 9.5rem; }
+      .hero-links .btn { padding-inline: .7rem; }
       .hero-photo { order: -1; width: 124px; }
       .hero-photo img { box-shadow: 0 12px 30px rgba(0,0,0,.35); }
     }
@@ -499,10 +500,7 @@
       </p>
       <div class="hero-links">
         <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener" class="btn btn-outline">Google Scholar</a>
-        <a href="https://orcid.org/0000-0002-9837-5606" target="_blank" rel="noopener" class="btn btn-outline">ORCID</a>
         <a href="https://researchmap.jp/shanlu" target="_blank" rel="noopener" class="btn btn-outline">researchmap</a>
-        <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener" class="btn btn-outline">arXiv</a>
-        <a href="https://github.com/LusLabGF" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
         <!-- TODO: upload cv.pdf to the repo root, then uncomment:
         <a href="cv.pdf" target="_blank" class="btn btn-outline">CV (PDF)</a>
         -->
@@ -1153,13 +1151,13 @@
             <div class="contact-value">Yamazato Laboratory</div>
           </div>
         </a>
-        <a class="contact-tile" href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M6 10v5c2 3 10 3 12 0v-5"/><path d="M21 8v7"/></svg>
+        <a class="contact-tile" href="https://orcid.org/0000-0002-9837-5606" target="_blank" rel="noopener">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0M14 10h5M14 14h4"/></svg>
           </div>
           <div>
-            <div class="contact-label">Scholar</div>
-            <div class="contact-value">Google Scholar Profile</div>
+            <div class="contact-label">ORCID</div>
+            <div class="contact-value">0000-0002-9837-5606</div>
           </div>
         </a>
         <a class="contact-tile" href="https://github.com/LusLabGF" target="_blank">
