@@ -425,7 +425,7 @@
     .start .groups:has(#home-records) li { padding: .2rem 0 .5rem; }
     .start .groups:has(#home-records) li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
     .start .paths details > p:last-child:has(> a) { display: grid; border-top: 1px solid var(--rule); }
-    .start .paths p > a[href*="/guidance-d"] { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .start .paths p > a[href^="#/guidance/"] { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
     .start .paths li a { display: flex; align-items: center; min-height: 44px; }
     .start .year-tools, .start > .meeting-tools {
       display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0;
@@ -438,39 +438,47 @@
     }
     .start .year-tools a + a { border-left: 1px solid var(--rule); }
     .start .year-tools a:hover, .start > .meeting-tools a:hover { background: var(--bg2); text-decoration: underline; }
-    .start :is(.phd-paths,.year-help,.kits) { overflow-wrap: anywhere; }
-    .start #home-phd-paths + p + p {
+    .start :is(.paths,.year-help,.kits) { overflow-wrap: anywhere; }
+    .start :is(#home-2,#home-phd-paths) + p + p {
       display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .9rem;
       margin: .45rem 0 1rem; font-size: .9rem;
     }
-    .start #home-phd-paths + p + p a, .start :is(.phd-paths,.year-help,.kits) p a {
+    .start :is(#home-2,#home-phd-paths) + p + p a, .start :is(.paths,.year-help,.kits) p a {
       display: flex; align-items: center; min-height: 44px; line-height: 1.4;
     }
-    .start #home-phd-paths + p + p a { border-bottom: 1px solid var(--rule); }
-    .start .phd-paths .year-card .question strong {
+    .start :is(#home-2,#home-phd-paths) + p + p a { border-bottom: 1px solid var(--rule); }
+    .start .paths .year-card .question strong {
       display: block; margin: .6rem 0 0; font-size: .8rem; font-weight: 600; letter-spacing: 0;
     }
-    .start .phd-paths details > p:has(+ ul) { margin: 1rem .95rem .2rem; }
-    .start .phd-paths details > p:has(+ ul) strong { color: var(--ink); }
-    .start .phd-paths details > p:first-of-type { margin-block: 0; border-bottom: 1px solid var(--rule); }
-    .start .phd-paths details > p:first-of-type a { font-weight: 600; }
-    .start .phd-paths details > p:last-child { margin-bottom: 1rem; }
-    .start .phd-paths .year-tools a:first-child {
+    .start .paths details > p:has(+ ul) { margin: 1rem .95rem .2rem; }
+    .start .paths details > p:has(+ ul) strong { color: var(--ink); }
+    .start .paths details > p:first-of-type { margin-block: 0; border-bottom: 1px solid var(--rule); }
+    .start .paths details > p:first-of-type a { font-weight: 600; }
+    .start .paths details > p:last-child { margin-bottom: 1rem; }
+    .start .paths .year-tools:has(a:nth-child(3)) a:first-child {
       grid-column: 1 / -1; border-bottom: 1px solid var(--rule); background: var(--bg2);
     }
-    .start .phd-paths .year-tools a:nth-child(2) { border-left: 0; }
+    .start .paths .year-tools:has(a:nth-child(3)) a:nth-child(2) { border-left: 0; }
+    .start .study-examples { margin-top: .9rem; overflow-wrap: anywhere; }
+    .start .study-examples li { padding: 0 0 .65rem; line-height: 1.55; }
+    .start .study-examples li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+    .start .study-examples ul li { display: flex; align-items: baseline; gap: .6rem; padding: .28rem 0; }
+    .start .study-examples ul li a { flex: 0 0 2.8rem; justify-content: center; }
+    .start .study-examples p:last-child { margin-bottom: .95rem; }
     .start .year-help { margin-top: .7rem; }
+    .start .year-help details:has(#home-help-b4,#home-help-m1,#home-help-m2) li { padding-bottom: .7rem; line-height: 1.55; }
+    .start .year-help details:has(#home-help-b4,#home-help-m1,#home-help-m2) li a { font-weight: 600; }
     .start .year-help p { display: flex; flex-wrap: wrap; gap: 0 1rem; border-top: 1px solid var(--rule); }
     .start .kits p { border-top: 1px solid var(--rule); }
     .start .groups:has(#home-records) li a[href*="/guidance-d"] { margin-inline-end: .7rem; }
     @media (min-width: 701px) {
       .start .year-help { grid-template-columns: repeat(3,minmax(0,1fr)); }
       .start .year-help summary { min-height: 5rem; }
-      .start .phd-paths:not(:has(details[open])) { align-items: stretch; }
-      .start .phd-paths .year-card { display: flex; flex-direction: column; }
-      .start .phd-paths .year-tools { margin-top: auto; }
-      .start .phd-paths .year-tools a:not(:first-child) { min-height: 3.45rem; }
-      .start .phd-paths .year-card summary { min-height: 11.5rem; }
+      .start .paths:not(:has(details[open])) { align-items: stretch; }
+      .start .paths .year-card { display: flex; flex-direction: column; }
+      .start .paths .year-tools { margin-top: auto; }
+      .start .paths .year-tools a:not(:first-child) { min-height: 3.45rem; }
+      .start .paths .year-card summary { min-height: 11.5rem; }
     }
     .start > .meeting-tools { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .45rem; border: 0; }
     .start > .meeting-tools > li { border: 1px solid var(--rule); padding: 0; border-radius: 6px; }
@@ -859,6 +867,7 @@
       const group = link.closest('.year-card') || link.closest('details');
       const id = group?.querySelector('h3')?.id ||
         (link.closest('.meeting-table, .meeting-tools') && 'home-meeting') ||
+        (link.closest('#home-2 + p + p') && 'home-2') ||
         (link.closest('#home-phd-paths + p + p') && 'home-phd-paths');
       returnToStart = null;
       if (!id) {
@@ -924,11 +933,11 @@
             node = node.nextElementSibling;
             continue;
           }
-          // Keep the three year-specific help panels together, separate from general topics.
-          const kind = section.id === 'home-2' ? 'paths' :
-            section.id === 'home-phd-paths' ? 'paths phd-paths' :
+          // The two shared examples follow the B4–M2 cards and have their own layout.
+          const kind = ['home-first-records', 'home-decoder'].includes(node.id) ? 'study-examples' :
+            ['home-2', 'home-phd-paths'].includes(section.id) ? 'paths' :
             section.id === 'home-14' ? 'kits' :
-            node.id.startsWith('home-help-d') ? 'topics year-help' : 'topics';
+            node.id.startsWith('home-help-') ? 'topics year-help' : 'topics';
           if (!groups || groups.className !== 'groups ' + kind) {
             groups = document.createElement('div');
             groups.className = 'groups ' + kind;
@@ -949,8 +958,8 @@
           const steps = groups.classList.contains('paths');
           const question = panel.querySelector(':scope > summary + p');
           const actions = question?.nextElementSibling;
-          const actionCount = groups.classList.contains('phd-paths') ? 3 : 2;
-          if (steps && actions?.matches('p') && actions.querySelectorAll('a').length === actionCount) {
+          // Two shortcuts in earlier editions, three in the current year cards.
+          if (steps && actions?.matches('p') && [2, 3].includes(actions.querySelectorAll('a').length)) {
             const card = document.createElement('div');
             card.className = 'year-card';
             const prompt = document.createElement('span');
