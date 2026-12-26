@@ -346,7 +346,6 @@
 
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-    .contact-email { grid-column: 1 / -1; }
     @media (max-width: 640px) { .rep-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
     .contact-tile {
       display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
@@ -1113,25 +1112,13 @@
     <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
     <div class="sec-body">
     <div class="contact-grid">
-        <a class="contact-tile contact-email" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
+        <a class="contact-tile" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
           <div class="contact-icon">
             <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
           </div>
           <div>
             <div class="contact-label">Email</div>
-            <div class="contact-value">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
-          </div>
-        </a>
-        <a class="contact-tile" href="https://www.nuee.nagoya-u.ac.jp/communications/index.html" target="_blank">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>
-          </div>
-          <div>
-            <div class="contact-label"><span lang-en>Affiliation</span><span lang-ja>所属</span></div>
-            <div class="contact-value">
-              <span lang-en>Nagoya University, Graduate School of Engineering</span>
-              <span lang-ja>名古屋大学 大学院工学研究科</span>
-            </div>
+            <div class="contact-value">lu.shan.f7[at]<wbr>f.mail.nagoya-u.ac.jp</div>
           </div>
         </a>
         <a class="contact-tile" href="https://www.yamazato.nuee.nagoya-u.ac.jp/" target="_blank">
@@ -1139,8 +1126,8 @@
             <svg viewBox="0 0 24 24"><path d="M10 3h4"/><path d="M12 3v6"/><path d="M8 21h8"/><path d="M9 9h6l3 9H6z"/></svg>
           </div>
           <div>
-            <div class="contact-label">Lab</div>
-            <div class="contact-value">Yamazato Laboratory</div>
+            <div class="contact-label"><span lang-en>Lab</span><span lang-ja>研究室</span></div>
+            <div class="contact-value"><span lang-en>Yamazato Laboratory</span><span lang-ja>山里研究室</span></div>
           </div>
         </a>
         <a class="contact-tile" href="https://orcid.org/0000-0002-9837-5606" target="_blank" rel="noopener">
