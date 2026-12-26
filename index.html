@@ -346,12 +346,7 @@
 
     /* ── contact ── */
     .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-    .contact-primary { grid-column: 1 / -1; display: flex; align-items: center; gap: .8rem; }
-    .contact-primary .contact-tile { flex: 1; min-width: 0; }
-    .contact-join { justify-content: center; min-height: 44px; }
-    @media (max-width: 560px) {
-      .contact-primary { flex-direction: column; align-items: stretch; }
-    }
+    .contact-email { grid-column: 1 / -1; }
     @media (max-width: 640px) { .rep-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
     .contact-tile {
       display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
@@ -1118,21 +1113,15 @@
     <h2><span lang-en>Contact</span><span lang-ja>連絡先</span></h2>
     <div class="sec-body">
     <div class="contact-grid">
-        <div class="contact-primary">
-          <a class="contact-tile" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
-            <div class="contact-icon">
-              <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            </div>
-            <div>
-              <div class="contact-label">Email</div>
-              <div class="contact-value">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
-            </div>
-          </a>
-          <a class="btn btn-primary contact-join" href="phd/">
-            <span lang-en>Join Us</span><span lang-ja>募集案内</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="contact-tile contact-email" href="mailto:lu.shan.f7@f.mail.nagoya-u.ac.jp">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">lu.shan.f7[at]f.mail.nagoya-u.ac.jp</div>
+          </div>
+        </a>
         <a class="contact-tile" href="https://www.nuee.nagoya-u.ac.jp/communications/index.html" target="_blank">
           <div class="contact-icon">
             <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>
@@ -1191,7 +1180,7 @@
     const entries = document.querySelectorAll(
       '#news .sec-body > .news-list li, #news details[open] li, ' +
       '#student-presentations[open] :is(summary, p, h3, li), .compact-section summary, ' +
-      '.compact-section details[open] li, #contact .contact-primary, #contact .contact-tile'
+      '.compact-section details[open] li, #contact .contact-tile'
     );
     const anchor = [...entries].find(el => {
       const rect = el.getBoundingClientRect();
@@ -1211,7 +1200,7 @@
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
     // Carry the selected language to the research and recruitment pages.
-    document.querySelectorAll('#research .project-item a, .nav-join, .contact-join').forEach(a => {
+    document.querySelectorAll('#research .project-item a, .nav-join').forEach(a => {
       const target = new URL(a.href);
       if (japanese) target.searchParams.set('lang', 'ja');
       else target.searchParams.delete('lang');
