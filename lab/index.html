@@ -188,12 +188,17 @@
     .guidance > blockquote p strong:first-child { color: var(--slate); margin-inline-end: .3rem; }
     .guidance > blockquote a { display: inline-block; max-width: 100%; vertical-align: bottom; }
     .guidance > p:last-child { margin-top: 1.25rem; border-left: 3px solid var(--slate); padding-left: 1rem; }
+    .validation > h4[id^="validation-d"] { color: var(--slate); margin: 1.5rem 0 .6rem; line-height: 1.5; text-wrap: balance; }
+    .validation > h4[id^="validation-d"] + ul, .validation > h4[id^="validation-d"] + p + ul {
+      border-inline-start: 3px solid var(--rule); padding-inline-start: 1.8rem;
+    }
+    .validation #validation-phd-records + p + .comparison-table :is(th,td):first-child { white-space: normal; }
     .validation #validation-checks + ol { padding-inline-start: 2.15rem; border-inline-start: 3px solid var(--rule); }
     .validation #validation-checks + ol li { padding: .22rem 0 .22rem .2rem; }
     .validation #validation-checks + ol li::marker { color: var(--slate); font-weight: 700; }
     .reading > h3:is(#reading-books,#reading-full-note) { padding-top: .9rem; }
     .annual .table-wrap a,
-    :is(.annual,.methods) > :is(p,ol) a[href*="/validation-"],
+    :is(.annual,.methods) > :is(p,ol) a[href*="/validation-"] { width: auto; white-space: normal; }
     .submission #submission-d2-claims + p + .comparison-table :is(th,td):first-child { width: 30%; white-space: normal; }
     .submission #submission-d3-series + p + .comparison-table :is(th,td):first-child { width: 17%; white-space: normal; }
     .submission > h4[id^="submission-d"] + ol a { display: inline-block; vertical-align: bottom; max-width: 100%; overflow-wrap: anywhere; }
@@ -208,13 +213,13 @@
       width: 34%; white-space: normal;
     }
     .reading > :is(#reading-reread,h4[id^="reading-d"]) { color: var(--slate); margin-top: 1.5rem; line-height: 1.5; }
-    .reading .note-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
-    .reading .note-links a {
+    :is(.reading,.validation) .note-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; }
+    :is(.reading,.validation) .note-links a {
       display: flex; justify-content: center; align-items: center; min-height: 46px;
       border: 1px solid var(--rule); border-radius: 6px; text-align: center; padding: .5rem;
       font-weight: 600; font-size: .88rem; line-height: 1.45; text-decoration: none;
     }
-    .reading .note-links a:hover { background: var(--bg2); text-decoration: underline; }
+    :is(.reading,.validation) .note-links a:hover { background: var(--bg2); text-decoration: underline; }
     .reading #reading-books + p + ul {
       display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; list-style: none; padding: 0;
     }
@@ -257,6 +262,7 @@
     @media (min-width: 701px) {
       .doc .shortcuts.doctoral-links:has(> li:nth-child(5)) { grid-template-columns: repeat(5,minmax(0,1fr)); }
       .doc .shortcuts.doctoral-links:has(> li:nth-child(6)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .doc .shortcuts.doctoral-links:has(> li:nth-child(8)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
     }
     @media screen and (max-width: 700px) {
       .doctoral-links > li:nth-child(5):last-child { grid-column: 1 / -1; }
@@ -264,7 +270,7 @@
       .doc .shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .doc .shortcuts.related:has(> li:nth-child(3)) { grid-template-columns: minmax(0,1fr); gap: .35rem; }
       .doc .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; }
-      .reading #reading-books + p + ul, .reading .note-links { grid-template-columns: minmax(0,1fr); }
+      .reading #reading-books + p + ul, :is(.reading,.validation) .note-links { grid-template-columns: minmax(0,1fr); }
       .reading #reading-books + p + ul ul a { min-height: 44px; }
       .methods .comparison-table { display: none; }
       .methods .comparison-cards { display: grid; gap: .65rem; margin: 0 0 1rem; }
@@ -278,6 +284,9 @@
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dl { grid-template-columns: minmax(0,1fr); }
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dt { padding: .6rem .8rem .15rem; }
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dd { border-top: 0; padding: 0 .8rem .65rem; }
+      .validation .year-records dl { grid-template-columns: minmax(0,1fr); }
+      .validation .year-records dt { padding: .6rem .9rem .15rem; }
+      .validation .year-records dd { border-top: 0; padding: 0 .9rem .65rem; }
       .methods .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
@@ -591,6 +600,37 @@
     const printState = new Set();
     // Keep the comparison in the encrypted document. Derive the narrow-screen
     // disclosures from its cells so the two layouts always use the same text.
+    // The records table lists years across the top. Group tasks by year on phones.
+    function prepareYearRecords(wrapper) {
+      const columns = [...wrapper.querySelectorAll('thead th')].slice(1);
+      const rows = [...wrapper.querySelectorAll('tbody tr')];
+      if (!columns.length || !rows.length || rows.some(row => row.cells.length !== columns.length + 1)) return;
+      const cards = document.createElement('div');
+      cards.className = 'comparison-cards year-records';
+      columns.forEach((column, i) => {
+        const panel = document.createElement('details');
+        const title = document.createElement('summary');
+        title.textContent = column.textContent;
+        const fields = document.createElement('dl');
+        for (const row of rows) {
+          const key = document.createElement('dt');
+          const value = document.createElement('dd');
+          key.textContent = row.cells[0].textContent;
+          value.textContent = row.cells[i + 1].textContent;
+          fields.append(key, value);
+        }
+        const key = 'validation-phd-records-' + i;
+        panel.open = foldState.get(key) || false;
+        panel.addEventListener('toggle', () => {
+          if (panel.isConnected) foldState.set(key, panel.open);
+        });
+        panel.append(title, fields);
+        cards.append(panel);
+      });
+      wrapper.after(cards);
+      wrapper.classList.add('comparison-table');
+    }
+
     function prepareComparison(wrapper, width = 4) {
       const columns = wrapper?.querySelectorAll('thead th');
       const rows = wrapper?.querySelectorAll('tbody tr');
@@ -630,7 +670,12 @@
         prepareComparison(art.querySelector('#submission-d3-series + p + .table-wrap'), 4);
       }
       if (art.classList.contains('doctoral')) prepareComparison(art.querySelector('#research-d2-check + p + .table-wrap'), 2);
-      if (art.classList.contains('validation')) art.querySelectorAll(':scope > .table-wrap').forEach(table => prepareComparison(table));
+      if (art.classList.contains('validation')) {
+        for (const table of art.querySelectorAll(':scope > .table-wrap')) {
+          if (table.matches('#validation-phd-records + p + .table-wrap')) prepareYearRecords(table);
+          else prepareComparison(table);
+        }
+      }
       if (art.classList.contains('guidance')) {
         prepareComparison(art.querySelector('#guidance-independence + p + p + .table-wrap'), 2);
         prepareComparison(art.querySelector('#guidance-meetings + p + .table-wrap'), 3);
@@ -650,12 +695,12 @@
             shelves.append(item);
           }
         }
-        for (const group of art.querySelectorAll('h3[id^="reading-note-d"] + ul + p')) {
-          const actions = group.querySelectorAll('a');
-          if (actions.length === 3) {
-            group.classList.add('note-links');
-            group.replaceChildren(...actions);
-          }
+      }
+      for (const group of art.querySelectorAll('h3[id^="reading-note-d"] + ul + p, .year-records + p')) {
+        const actions = group.querySelectorAll('a');
+        if (actions.length === 3) {
+          group.classList.add('note-links');
+          group.replaceChildren(...actions);
         }
       }
       art.querySelector(':scope > blockquote + ul')?.classList.add('shortcuts');
@@ -938,7 +983,7 @@
       art.classList.toggle('annual', page.slug === 'year-plan');
       art.classList.toggle('doctoral', page.slug === 'research' && !!art.querySelector('#research-d1'));
       // Each doctoral year links back to its route and across to related chapters.
-      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing', 'reading'].includes(page.slug)) {
+      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing', 'reading', 'code-data'].includes(page.slug)) {
         for (const list of art.querySelectorAll(':scope > ul')) {
           if (list.querySelector('a[href$="/home-6"], a[href$="/home-7"], a[href$="/home-8"]') &&
               list.querySelector('a[href*="/research-d"], a[href*="/home-kit-d"]'))
