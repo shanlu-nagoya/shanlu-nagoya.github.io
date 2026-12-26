@@ -81,6 +81,10 @@
       backdrop-filter: saturate(1.4) blur(10px);
       -webkit-backdrop-filter: saturate(1.4) blur(10px);
     }
+    @media screen {
+      body { padding-top: var(--bar-height, 0px); }
+      .topbar.pinned { position: fixed; inset: 0 0 auto; }
+    }
     .topbar .nav-logo { margin-right: auto; white-space: nowrap; }
     .nav-links { display: flex; align-items: center; gap: clamp(.7rem, 3vw - 1.1rem, 1.2rem); }
     .nav-links a {
@@ -209,7 +213,6 @@
       main > section { grid-template-columns: minmax(0, 1fr); padding: 2.6rem 0; }
       main > section > h2 { position: static; font-size: 1.5rem; margin-bottom: 1.3rem; }
     }
-    p.desc { color: var(--muted); font-size: 1.01rem; line-height: 1.75; max-width: 46rem; margin-bottom: 1.6rem; }
     .sec-body a { text-underline-offset: 3px; }
     .more-link { margin-top: 1.4rem; font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
     .more-link a { font-weight: 600; text-decoration: none; }
@@ -235,6 +238,8 @@
     /* ── profile ── */
     .biography { max-width: 46rem; line-height: 1.75; }
     .biography p + p { margin-top: 1rem; }
+    .biography .more-link { margin-top: .65rem; }
+    .biography .more-link a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
     /* ── research ── */
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
@@ -277,6 +282,10 @@
     .pub-list .ref-list { overflow-wrap: anywhere; }
     .pub-list .ref-list li:last-child { border: 0; padding-bottom: 1.2rem; }
     .pub-list > .more-link { margin: 0 0 1rem; }
+    .conference-year { margin-left: clamp(.5rem, 2vw, 1.25rem); border-top: 1px solid var(--rule); border-bottom: 0; }
+    .conference-year > summary { font: 600 .95rem/1.5 var(--sans); padding-block: .7rem; }
+    .conference-year > summary::after { font-size: 1.1rem; }
+    .conference-year > summary .pub-count { background: none; padding-inline: .25rem; }
     @media print {
       .pub-list::details-content { display: block; content-visibility: visible; }
       .pub-list > summary::after { display: none; }
@@ -376,9 +385,9 @@
   <a class="nav-logo" href="#top">Shan Lu</a>
   <div class="nav-links" id="main-links">
     <a href="#news"><span lang-en>News</span><span lang-ja>最新情報</span></a>
-    <a href="#about"><span lang-en>Biography</span><span lang-ja>略歴</span></a>
     <a href="#research"><span lang-en>Research</span><span lang-ja>研究</span></a>
     <a href="#publications"><span lang-en>Publications</span><span lang-ja>業績</span></a>
+    <a href="#about"><span lang-en>Biography</span><span lang-ja>略歴</span></a>
     <a href="#projects"><span lang-en>Grants</span><span lang-ja>研究資金</span></a>
     <a class="nav-join" href="phd/"><span lang-en>Join Us</span><span lang-ja>募集</span></a>
     <a href="#contact"><span lang-en>Contact</span><span lang-ja>連絡先</span></a>
@@ -417,6 +426,13 @@
     }
     arrangeNav();
     narrow.addEventListener('change', arrangeNav);
+    // Focusing the controls must not scroll the page or change the highlighted section.
+    if ('ResizeObserver' in window) {
+      nav.classList.add('pinned');
+      const reserveBar = () => document.body.style.setProperty('--bar-height', nav.offsetHeight + 'px');
+      reserveBar();
+      new ResizeObserver(reserveBar).observe(nav);
+    }
     button.addEventListener('click', () => {
       button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
     });
@@ -491,8 +507,8 @@
         </a>
       </p>
       <p class="hero-thesis">
-        <span lang-en>I study how to reliably deliver critical information under physical and resource constraints. My research integrates information theory, coding theory, optical wireless communications, and machine learning, with applications in intelligent mobility and next-generation communication systems.</span>
-        <span lang-ja>物理的・資源的制約のもとで、重要な情報をいかに確実に届けるかを研究しています。情報理論、符号理論、光無線通信、機械学習を融合し、知能化モビリティや次世代通信システムへの応用を目指しています。</span>
+        <span lang-en>I study how to protect and deliver critical information in time to support reliable decisions under physical and resource constraints.</span>
+        <span lang-ja>物理的・資源的制約のもとで、適切な意思決定に必要な情報をどのように保護し、必要な時に確実に届けるかを研究しています。</span>
       </p>
       <div class="hero-links">
         <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener" class="btn btn-outline">Google Scholar</a>
@@ -597,39 +613,10 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2><span lang-en>Biography</span><span lang-ja>略歴</span></h2>
-    <div class="sec-body">
-    <div class="biography">
-      <p>
-        <span lang-en><strong>Shan Lu</strong> is a tenured lecturer in the Department of Information and Communication Engineering, Graduate School of Engineering, Nagoya University, Japan. She is a <strong>Senior Member of both IEEE and IEICE</strong>.</span>
-        <span lang-ja><strong>路 姍</strong>は、名古屋大学大学院工学研究科情報・通信工学専攻の講師（テニュア）を務める。<strong>IEEEおよび電子情報通信学会（IEICE）のシニア会員</strong>。</span>
-      </p>
-      <p>
-        <span lang-en>She received her B.S. and M.S. degrees in telecommunications engineering from Xidian University, Xi’an, China, in 2007 and 2010, respectively. A Japanese Government (MEXT) Scholarship supported her doctoral studies at Doshisha University in Kyoto, Japan, where she earned her Ph.D. in information and computer science in 2014. She was a research assistant at Doshisha University from 2014 to 2016 and an assistant professor at Gifu University from 2016 to 2023. She joined Nagoya University in October 2023.</span>
-        <span lang-ja>中国・西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学大学院工学研究科情報工学専攻に進学し、2014年に博士（工学）を取得した。2014年から2016年まで同志社大学リサーチアシスタント、2016年から2023年まで岐阜大学工学部助教を経て、2023年10月より現職。</span>
-      </p>
-      <p>
-        <span lang-en>In 2022, Dr. Lu received the <a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE Information Theory Society Japan Chapter Young Researcher Best Paper Award</a> at ISITA. In 2026, the Toyota Physical and Chemical Research Institute selected her as a Toyota Riken Scholar. As principal investigator, she has received two JSPS KAKENHI Grants-in-Aid for Scientific Research (C). Her research has also received support from the Telecommunications Advancement Foundation.</span>
-        <span lang-ja>2022年にISITAで<a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE情報理論ソサイエティ日本支部の若手研究者最優秀論文賞</a>を受賞。2026年度には豊田理化学研究所の豊田理研スカラーに採択された。研究代表者として日本学術振興会の科学研究費助成事業（科研費）基盤研究（C）に2件採択され、電気通信普及財団などからも研究助成を受けている。</span>
-      </p>
-      <p>
-        <span lang-en>Dr. Lu serves as Vice Chair of the IEEE Communications Society Tokyo Joint Chapter and as an Associate Editor for the Special Section on Information Theory and Its Applications in <em>IEICE Transactions on Fundamentals</em>. She is also a committee member of the IEICE Tokai Section and Assistant Secretary of the IEICE Technical Committee on Wideband System.</span>
-        <span lang-ja>現在、IEEE Communications Society Tokyo Joint Chapter副委員長、<em>IEICE Transactions on Fundamentals</em>「Information Theory and Its Applications」小特集のAssociate Editor、電子情報通信学会東海支部委員、同学会ワイドバンドシステム研究会幹事補佐を務める。</span>
-      </p>
-    </div>
-    </div>
-  </section>
-
   <!-- RESEARCH -->
   <section id="research">
     <h2><span lang-en>Research</span><span lang-ja>研究</span></h2>
     <div class="sec-body">
-      <p class="desc">
-        <span lang-en>How can we ensure that critical information reaches its destination reliably and on time, even under severe physical and resource constraints? My research addresses this question through information-theoretic analysis, code design, physical channel modeling, and machine learning-assisted communication systems.</span>
-        <span lang-ja>厳しい物理的・資源的制約のもとで、重要な情報を必要なときに確実に届けるにはどうすればよいか。この問いに対して、情報理論的解析、符号設計、物理通信路のモデル化、機械学習を活用した通信システムの研究に取り組んでいます。</span>
-      </p>
       <div class="project-grid">
         <div class="project-item">
           <div>
@@ -766,18 +753,31 @@
     </details>
 
     <!-- Conference Papers -->
-    <details class="pub-list">
+    <details class="pub-list" id="conference-papers">
       <summary>
         <span lang-en>International conference papers</span><span lang-ja>国際会議論文</span>
         <span class="pub-count"></span>
       </summary>
-    <ol class="ref-list">
+      <details class="pub-list conference-year" id="conference-2026">
+        <summary>
+          <span lang-en>2026</span><span lang-ja>2026年</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ol class="ref-list">
       <li>R. Soga, T. Shimizu, S. Shiba, Q. Kong, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-soga-2026-context-aware-demodulation" lang="en">Error-Characteristic Analysis and Context-Aware Demodulation for Event-Camera-Based VLC</span>," in <em>Proc. IEEE GLOBECOM Workshops</em>, Dec. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2611.37350" target="_blank">arXiv</a><a href="assets/bibtex/soga-2026-context-aware-demodulation.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-soga-2026-context-aware-demodulation">BibTeX</a></span></li>
       <li>H. Yang, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-yang-2026-goal-oriented-v2x" lang="en">Semantic Extraction Framework for Goal-Oriented V2X Communication Supporting Safe Intersection Passage</span>," in <em>Proc. APCC</em>, Nov. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2611.09118" target="_blank">arXiv</a><a href="assets/bibtex/yang-2026-goal-oriented-v2x.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-yang-2026-goal-oriented-v2x">BibTeX</a></span></li>
       <li>R. Soga, T. Shimizu, S. Shiba, Q. Kong, <strong>S. Lu</strong>, and T. Yamazato, "<a class="ref-title" id="paper-soga-2026-vehicular-latency" lang="en" href="https://doi.org/10.1109/VTC2026-Spring68026.2026.11756798" target="_blank">Real-world Latency Analysis of Vehicular Visible Light Communication with Multiple LED Transmitters and an Event-Based Camera</a>," in <em>Proc. IEEE VTC2026-Spring</em>, Jun. 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.05541" target="_blank">arXiv</a><a href="assets/bibtex/soga-2026-vehicular-latency.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-soga-2026-vehicular-latency">BibTeX</a></span></li>
       <li>Y.-H. Kuo, <strong>S. Lu</strong>, T. Yamazato, and Y.-L. Ueng, "<a class="ref-title" id="paper-kuo-2026-ldpc-vlc-receiver" lang="en" href="https://doi.org/10.1109/VTC2026-Spring68026.2026.11757742" target="_blank">Design of an Iterative Detection and Decoding Receiver for LDPC-Coded Visible Light Communication</a>," in <em>Proc. IEEE VTC2026-Spring</em>, Jun. 2026. <span class="pub-links"><a href="assets/bibtex/kuo-2026-ldpc-vlc-receiver.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-kuo-2026-ldpc-vlc-receiver">BibTeX</a></span></li>
       <li>K. Nakano, <strong>S. Lu</strong>, and T. Yamazato, "<a class="ref-title" id="paper-nakano-2026-collective-perception" lang="en" href="https://doi.org/10.1109/ICC59461.2026.11586039" target="_blank">Feasibility Study of VLC-Based Collective Perception for Vehicular Communication</a>," in <em>Proc. IEEE ICC</em>, May 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.24246" target="_blank">arXiv</a><a href="assets/bibtex/nakano-2026-collective-perception.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-nakano-2026-collective-perception">BibTeX</a></span></li>
       <li>C. Okawa, H. Okada, T. Wada, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-okawa-2026-inverse-frames" lang="en">Enhancing Visual Quality and Throughput with Inverse Frames in Display-Camera Visible Light Communications</span>," in <em>Proc. NCSP</em>, pp. 211–214, Feb. 2026. <span class="pub-links"><a href="assets/bibtex/okawa-2026-inverse-frames.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-okawa-2026-inverse-frames">BibTeX</a></span></li>
+        </ol>
+      </details>
+      <details class="pub-list conference-year" id="conference-2025">
+        <summary>
+          <span lang-en>2025</span><span lang-ja>2025年</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ol class="ref-list" start="7">
       <li>S. Asaoka, <strong>S. Lu</strong>, Z. Tang, and T. Yamazato, "<a class="ref-title" id="paper-asaoka-2025-propeller-led" lang="en" href="https://doi.org/10.23919/ICETCCOM67395.2025.11416822" target="_blank">Theoretical Performance Analysis for Image Sensor Communication using a Propeller LED Transmitter</a>," in <em>Proc. ICETC</em>, Nov. 2025. <span class="pub-links"><a href="assets/bibtex/asaoka-2025-propeller-led.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-asaoka-2025-propeller-led">BibTeX</a></span></li>
       <li>K. Nakano, <strong>S. Lu</strong>, and T. Yamazato, "<a class="ref-title" id="paper-nakano-2025-delay-modeling" lang="en" href="https://doi.org/10.23919/ICETCCOM67395.2025.11416816" target="_blank">Delay Modeling of Camera-Based Visible Light Communication Systems Using Queuing Theory</a>," in <em>Proc. ICETC</em>, Nov. 2025. <span class="pub-links"><a href="assets/bibtex/nakano-2025-delay-modeling.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-nakano-2025-delay-modeling">BibTeX</a></span></li>
       <li>E. Abe, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-abe-2025-constrained-code" lang="en">A Two-Dimensional Constrained Code for Light-Trail-Based Image Sensor Communication</span>," in <em>Proc. ICETC</em>, Nov. 2025. <span class="pub-links"><a href="assets/bibtex/abe-2025-constrained-code.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-abe-2025-constrained-code">BibTeX</a></span></li>
@@ -788,12 +788,28 @@
       <li>W.-C. Wang, M.-R. Wu, <strong>S. Lu</strong>, C.-H. Wang, and Y.-L. Ueng, "<a class="ref-title" id="paper-wang-2025-ebch-polar" lang="en" href="https://doi.org/10.1109/VTC2025-Fall65116.2025.11310091" target="_blank">Successive Cancellation List Flip Decoding for eBCH-polar Codes</a>," in <em>Proc. IEEE VTC2025-Fall</em>, Oct. 2025. <span class="pub-links"><a href="assets/bibtex/wang-2025-ebch-polar.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-wang-2025-ebch-polar">BibTeX</a></span></li>
       <li>R. Soga, S. Shiba, Q. Kong, N. Kobori, T. Shimizu, <strong>S. Lu</strong>, and T. Yamazato, "<a class="ref-title" id="paper-soga-2025-mobile-vlc" lang="en" href="https://ieeexplore.ieee.org/document/11097663/" target="_blank">Evaluation of Mobile Environment for Vehicular Visible Light Communication Using Multiple LEDs and Event Cameras</a>," in <em>Proc. IEEE IV</em>, pp. 964–969, Jun. 2025. <span class="pub-links"><a href="https://arxiv.org/abs/2505.15412" target="_blank">arXiv</a><a href="assets/bibtex/soga-2025-mobile-vlc.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-soga-2025-mobile-vlc">BibTeX</a></span></li>
       <li>M. Kobayashi, S. Shiba, Q. Kong, N. Kobori, T. Shimizu, <strong>S. Lu</strong>, and T. Yamazato, "<a class="ref-title" id="paper-kobayashi-2025-outdoor-distance" lang="en" href="https://doi.org/10.1109/IV64158.2025.11097775" target="_blank">Distance Estimation in Outdoor Driving Environments Using Phase-only Correlation Method with Event Cameras</a>," in <em>Proc. IEEE IV</em>, pp. 535–540, Jun. 2025. <span class="pub-links"><a href="https://arxiv.org/abs/2505.17582" target="_blank">arXiv</a><a href="assets/bibtex/kobayashi-2025-outdoor-distance.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-kobayashi-2025-outdoor-distance">BibTeX</a></span></li>
+        </ol>
+      </details>
+      <details class="pub-list conference-year" id="conference-2024">
+        <summary>
+          <span lang-en>2024</span><span lang-ja>2024年</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ol class="ref-list" start="17">
       <li>A. Isozaki, T. Yamazato, <strong>S. Lu</strong>, and M. Saito, "<a class="ref-title" id="paper-isozaki-2024-low-power-receiver" lang="en" href="https://doi.org/10.1109/GLOBECOM52923.2024.10901412" target="_blank">Low-Power Receiver Design with a Noise Enhanced 1-bit ADC and Signal Constellation Rearrangement for 16-QAM Transmitters</a>," in <em>Proc. IEEE GLOBECOM</em>, pp. 4370–4375, Dec. 2024. <span class="pub-links"><a href="assets/bibtex/isozaki-2024-low-power-receiver.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-isozaki-2024-low-power-receiver">BibTeX</a></span></li>
       <li>K. Yoshida, H. Kamabe, and <strong>S. Lu</strong>, "<span class="ref-title" id="paper-yoshida-2024-permuted-graphs" lang="en">BP Decoding and SGRAND for Partially Permuted Factor Graphs of Polar Codes</span>," in <em>Proc. ISITA 2024</em>, Nov. 2024. <span class="pub-links"><a href="assets/bibtex/yoshida-2024-permuted-graphs.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-yoshida-2024-permuted-graphs">BibTeX</a></span></li>
       <li>Y.-W. Lu, <strong>S. Lu</strong>, T. Yamazato, and Y.-L. Ueng, "<a class="ref-title" id="paper-lu-2024-weighted-loss" lang="en" href="https://doi.org/10.23919/ISITA60732.2024.10858209" target="_blank">Improving Convergence Speed of Neural Polar Decoder Using Weighted Loss Function</a>," in <em>Proc. ISITA 2024</em>, Nov. 2024. <span class="pub-links"><a href="assets/bibtex/lu-2024-weighted-loss.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2024-weighted-loss">BibTeX</a></span></li>
       <li>A. Otsuka, T. Yamazato, H. Okada, T. Fujii, K. Kamakura, M. Kinoshita, S. Arai, T. Yendo, and <strong>S. Lu</strong>, "<a class="ref-title" id="paper-otsuka-2024-orthogonal-cameras" lang="en" href="https://doi.org/10.1109/APCC62576.2024.10768075" target="_blank">Synchronization for VLC Using Orthogonally Aligned Rolling Shutter Cameras and LED Array</a>," in <em>Proc. APCC</em>, pp. 365–370, Nov. 2024. <span class="pub-links"><a href="assets/bibtex/otsuka-2024-orthogonal-cameras.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-otsuka-2024-orthogonal-cameras">BibTeX</a></span></li>
       <li>I. Novid, H. Kamabe, and <strong>S. Lu</strong>, "<a class="ref-title" id="paper-novid-2024-scl-sgrand" lang="en" href="https://doi.org/10.1109/ISITDI62380.2024.10796049" target="_blank">Performance of CA-Polar Codes Serial Concatenated with RLL Code Using SCL-SGRAND on VLC</a>," in <em>Proc. ISITDI</em>, pp. 11–16, Jul. 2024. <span class="pub-links"><a href="assets/bibtex/novid-2024-scl-sgrand.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-novid-2024-scl-sgrand">BibTeX</a></span></li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a class="ref-title" id="paper-lu-2024-active-users" lang="en" href="https://doi.org/10.1109/ISIT57864.2024.10619453" target="_blank">Enhancing the Maximum Tolerable Number of Active Users for Unsourced Random Access</a>," in <em>Proc. IEEE ISIT</em>, Athens, Greece, pp. 3195–3200, Jul. 2024. <span class="pub-links"><a href="assets/bibtex/lu-2024-active-users.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2024-active-users">BibTeX</a></span></li>
+        </ol>
+      </details>
+      <details class="pub-list conference-year" id="conference-earlier">
+        <summary>
+          <span lang-en>Earlier papers</span><span lang-ja>2023年以前</span>
+          <span class="pub-count"></span>
+        </summary>
+        <ol class="ref-list" start="23">
       <li>L. Wei, <strong>S. Lu</strong>, and H. Kamabe, "<a class="ref-title" id="paper-wei-2023-bnn-tista" lang="en" href="https://ieeexplore.ieee.org/document/10161674/" target="_blank">BNNs- and TISTA-Based Signature Code Design for User Identification and Channel Estimation over Multiple-Access Channel with Rayleigh Fading</a>," in <em>Proc. IEEE ITW</em>, Saint-Malo, France, 2023. <span class="pub-links"><a href="assets/bibtex/wei-2023-bnn-tista.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-wei-2023-bnn-tista">BibTeX</a></span></li>
       <li><strong>S. Lu</strong> and H. Kamabe, "<a class="ref-title" id="paper-lu-2022-survival-probability" lang="en" href="https://ieeexplore.ieee.org/document/10683908/" target="_blank">Improved Survival Probability for Coded Compressed Sensing in Unsourced Random Access</a>," in <em>Proc. ISITA</em>, Tsukuba, Japan, pp. 169–173, Oct. 2022. <span class="pub-links"><a href="assets/bibtex/lu-2022-survival-probability.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2022-survival-probability">BibTeX</a></span> <span class="badge badge-award">Young Researcher Best Paper Award</span></li>
       <li>H. Kamabe, T. Marumo, and <strong>S. Lu</strong>, "<span class="ref-title" id="paper-kamabe-2022-lehmer-code" lang="en">Balanced coding with Lehmer code</span>," in <em>Proc. ISITA</em>, Tsukuba, Japan, 2022. <span class="pub-links"><a href="assets/bibtex/kamabe-2022-lehmer-code.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-kamabe-2022-lehmer-code">BibTeX</a></span></li>
@@ -823,7 +839,8 @@
       <li><strong>S. Lu</strong>, J. Cheng, and Y. Watanabe, "<span class="ref-title" id="paper-lu-2012-nonbinary-signature" lang="en">Decoding for non-binary signature code</span>," in <em>Proc. ISITA</em>, Honolulu, HI, USA, 2012, pp. 382–386. <span class="pub-links"><a href="assets/bibtex/lu-2012-nonbinary-signature.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2012-nonbinary-signature">BibTeX</a></span></li>
       <li>M. He, <strong>S. Lu</strong>, G. Song, J. Cheng, and Y. Watanabe, "<a class="ref-title" id="paper-he-2011-superposed-pam" lang="en" href="https://doi.org/10.1109/ICICTA.2011.403" target="_blank">Channel capacity with superposed M-PAM modulation</a>," in <em>Proc. ICICTA</em>, Shenzhen, China, 2011, vol. 2, pp. 475–478. <span class="pub-links"><a href="assets/bibtex/he-2011-superposed-pam.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-he-2011-superposed-pam">BibTeX</a></span></li>
       <li><strong>S. Lu</strong>, Y. Li, and J. Cheng, "<span class="ref-title" id="paper-lu-2010-two-way-relay" lang="en">Low-complexity turbo decoding scheme for two-way relay network</span>," in <em>Proc. WCSP</em>, Suzhou, China, 2010, pp. 1–5. <span class="pub-links"><a href="assets/bibtex/lu-2010-two-way-relay.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2010-two-way-relay">BibTeX</a></span></li>
-    </ol>
+        </ol>
+      </details>
     </details>
 
     <!-- Presentations by students, grouped by calendar year -->
@@ -945,6 +962,24 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section id="about">
+    <h2><span lang-en>Biography</span><span lang-ja>略歴</span></h2>
+    <div class="sec-body biography">
+      <p>
+        <span lang-en><strong>Shan Lu</strong> is a tenured lecturer at Nagoya University and a <strong>Senior Member of both IEEE and IEICE</strong>. She earned her B.S. and M.S. in telecommunications engineering from Xidian University in 2007 and 2010, respectively, and her Ph.D. from Doshisha University in 2014 as a Japanese Government (MEXT) Scholar. She was a research assistant at Doshisha University and an assistant professor at Gifu University before joining Nagoya University in October 2023.</span>
+        <span lang-ja><strong>路 姍</strong>は名古屋大学講師（テニュア）。<strong>IEEEおよび電子情報通信学会（IEICE）のシニア会員</strong>。西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学で学び、2014年に博士（工学）を取得した。同志社大学リサーチアシスタント、岐阜大学助教を経て、2023年10月より現職。</span>
+      </p>
+      <p>
+        <span lang-en>She received the <a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE Information Theory Society Japan Chapter Young Researcher Best Paper Award</a> at ISITA 2022 and was selected as a Toyota Riken Scholar in 2026. As principal investigator, she has received two JSPS KAKENHI Grants-in-Aid for Scientific Research (C).</span>
+        <span lang-ja>ISITA 2022で<a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE情報理論ソサイエティ日本支部の若手研究者最優秀論文賞</a>を受賞。2026年度豊田理研スカラーに採択された。研究代表者として科研費基盤研究（C）に2件採択されている。</span>
+      </p>
+      <div class="more-link">
+        <a href="biography/"><span lang-en>Full version →</span><span lang-ja>詳細な略歴 →</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- GRANTS -->
   <section class="compact-section" id="projects">
     <h2><span lang-en>Grants</span><span lang-ja>外部研究資金</span></h2>
@@ -1040,6 +1075,10 @@
       <li><span class="svc-year">2024–</span>
         <span lang-en>Secretary, IEICE Editorial Committee of "Information Theory and Its Applications" (Member, 2023–2024)</span>
         <span lang-ja>電子情報通信学会『Information Theory and Its Applications』編集委員会 幹事（2023–2024年 編集委員）</span>
+      </li>
+      <li><span class="svc-year">—</span>
+        <span lang-en>Associate Editor, Special Section on Information Theory and Its Applications, <em>IEICE Transactions on Fundamentals</em></span>
+        <span lang-ja><em>IEICE Transactions on Fundamentals</em>「Information Theory and Its Applications」小特集 Associate Editor</span>
       </li>
       <li><span class="svc-year">—</span>
         <span lang-en>Reviewer — IEEE Transactions on Communications, IEICE Transactions, and major IEEE conferences</span>
@@ -1164,15 +1203,18 @@
   function toggleLang() {
     // Keep the visible entry in view when translated content above it reflows.
     const navBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const entries = document.querySelectorAll(
-      '#news .sec-body > .news-list li, #news details[open] li, ' +
-      '#student-presentations[open] :is(summary, p, h3, li), .compact-section summary, ' +
-      '.compact-section details[open] li, #contact .contact-tile'
+      '#news .sec-body > .news-list li, #research .project-item, #publications .rep-card, ' +
+      '.pub-list > summary, .pub-list[open] > :is(ol, ul) > li, ' +
+      '#student-presentations[open] :is(p, h3), #about p, #contact .contact-tile'
     );
-    const anchor = [...entries].find(el => {
+    const anchor = scrollY > 0 && !atEnd ? [...entries].find(el => {
+      // A collapsed conference list can still report positions for its hidden year rows.
+      if (el.matches('details:not([open]) details *')) return false;
       const rect = el.getBoundingClientRect();
       return rect.bottom > navBottom && rect.top < innerHeight;
-    });
+    }) : null;
     const anchorTop = anchor?.getBoundingClientRect().top;
 
     const body = document.body;
@@ -1186,16 +1228,21 @@
     const japanese = body.classList.contains('lang-ja');
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
-    // Carry the selected language to the research and recruitment pages.
-    document.querySelectorAll('#research .project-item a, .nav-join').forEach(a => {
+    // Carry the selected language to linked bilingual pages.
+    document.querySelectorAll('#research .project-item a, #about .more-link a, .nav-join').forEach(a => {
       const target = new URL(a.href);
       if (japanese) target.searchParams.set('lang', 'ja');
       else target.searchParams.delete('lang');
       a.href = target.href;
     });
-    if (anchor) {
+    const url = new URL(location.href);
+    if (japanese) url.searchParams.set('lang', 'ja');
+    else url.searchParams.delete('lang');
+    if (url.protocol !== 'file:' && url.href !== location.href) history.replaceState(history.state, '', url);
+    if (anchor || atEnd) {
       requestAnimationFrame(() => {
-        const top = anchor.getBoundingClientRect().top + window.scrollY - anchorTop;
+        const top = atEnd ? document.documentElement.scrollHeight
+          : anchor.getBoundingClientRect().top + window.scrollY - anchorTop;
         window.scrollTo({ top, behavior: 'instant' });
       });
     }
@@ -1212,42 +1259,69 @@
 
   // Count entries in each disclosure, including lists grouped by year.
   document.querySelectorAll('.pub-list').forEach(list => {
-    list.querySelector('.pub-count').textContent = list.querySelectorAll(':scope > :is(ol, ul) > li').length;
+    list.querySelector(':scope > summary .pub-count').textContent = list.querySelectorAll('ol > li, ul > li').length;
   });
 
-  // Open the student list when following a direct link to it.
-  function showStudentPresentations() {
-    if (location.hash === '#student-presentations') {
-      document.getElementById('student-presentations').open = true;
+  // Reveal linked lists and individual papers, including nested conference years.
+  function revealTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    for (let list = target.closest('details'); list; list = list.parentElement.closest('details')) {
+      list.open = true;
     }
   }
-  showStudentPresentations();
-  addEventListener('hashchange', showStudentPresentations);
+  revealTarget();
+  addEventListener('hashchange', revealTarget);
 
-  // Mark the section in view in the top bar.
+  // Use the section under the reading line, including when no navigation item matches.
   (function () {
-    const bar = document.querySelector('.nav-links');
-    const links = new Map();
-    bar.querySelectorAll('a[href^="#"]').forEach(a => links.set(a.getAttribute('href').slice(1), a));
+    const links = new Map([...document.querySelectorAll('.nav-links a[href^="#"]')]
+      .map(link => [link.hash, link]));
+    const sections = [...document.querySelectorAll('main > section[id]')];
     let current = null;
-    function mark(a) {
-      if (!a || a === current) return;
+
+    function update() {
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const line = inset + 32;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let section = sections.find(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= line && rect.bottom > line;
+      });
+      // Near the bottom several short sections may share the same scroll position.
+      if (atEnd) {
+        const target = sections.find(el => '#' + el.id === location.hash);
+        section = target && target.getBoundingClientRect().top >= inset - 2
+          ? target : document.getElementById('contact');
+      }
+      const next = section ? links.get('#' + section.id) : null;
+      if (next === current) return;
       if (current) {
         current.classList.remove('active');
         current.removeAttribute('aria-current');
       }
-      a.setAttribute('aria-current', 'location');
-      a.classList.add('active');
-      current = a;
+      if (next) {
+        next.classList.add('active');
+        next.setAttribute('aria-current', 'location');
+      }
+      current = next;
     }
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) mark(links.get(e.target.id)); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    document.querySelectorAll('main > section[id]').forEach(sec => io.observe(sec));
-    // The last section is too short to reach the middle of the screen.
-    addEventListener('scroll', () => {
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) mark(links.get('contact'));
-    }, { passive: true });
+
+    let pending = false;
+    function scheduleUpdate() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        update();
+      });
+    }
+    addEventListener('scroll', scheduleUpdate, { passive: true });
+    addEventListener('resize', scheduleUpdate);
+    addEventListener('hashchange', scheduleUpdate);
+    addEventListener('pageshow', scheduleUpdate);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
+    update();
   })();
 </script>
 
