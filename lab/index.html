@@ -234,6 +234,9 @@
     .doc .methods .comparison-table table { min-width: 0; }
     .methods .comparison-table :is(th,td):first-child { min-width: 0; width: 20%; }
     .doc .shortcuts.related:has(> li:nth-child(4)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .writing #writing-result-types + p + .comparison-table table { table-layout: fixed; }
+    .writing #writing-result-types + p + .comparison-table :is(th,td):first-child { width: 23%; white-space: normal; }
+    .writing #writing-result-types + p + .comparison-table :is(th,td):nth-child(2) { width: 32%; }
     .writing #writing-d2-strength + p + .comparison-table :is(th,td):first-child { width: 38%; white-space: normal; }
     .writing > h4[id^="writing-d"] + p + :is(ol,ul) a { display: inline-block; max-width: 100%; vertical-align: bottom; }
     .writing .revision { padding: 0; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
@@ -272,6 +275,9 @@
       .methods .comparison-cards section > p { padding: .6rem .8rem; margin: 0; font-size: .94rem; }
       .guidance > blockquote { padding: .75rem .85rem; }
       .guidance > blockquote p strong:first-child { display: block; margin-bottom: .18rem; }
+      .writing #writing-result-types + p + .comparison-table + .comparison-cards dl { grid-template-columns: minmax(0,1fr); }
+      .writing #writing-result-types + p + .comparison-table + .comparison-cards dt { padding: .6rem .8rem .15rem; }
+      .writing #writing-result-types + p + .comparison-table + .comparison-cards dd { border-top: 0; padding: 0 .8rem .65rem; }
       .methods .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
@@ -661,6 +667,7 @@
         }
       }
       if (art.classList.contains('writing')) {
+        prepareComparison(art.querySelector('#writing-result-types + p + .table-wrap'), 3);
         const claims = art.querySelector('#writing-d2-strength + p + .table-wrap');
         if (claims) {
           prepareComparison(claims, 2);
