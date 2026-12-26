@@ -276,6 +276,7 @@
     .pub-list[open] > summary::after { content: "−"; }
     .pub-list .ref-list { overflow-wrap: anywhere; }
     .pub-list .ref-list li:last-child { border: 0; padding-bottom: 1.2rem; }
+    .pub-list > .more-link { margin: 0 0 1rem; }
     @media print {
       .pub-list::details-content { display: block; content-visibility: visible; }
       .pub-list > summary::after { display: none; }
@@ -310,6 +311,7 @@
     .student-title { display: block; margin: .12rem 0; }
     .student-date, .student-code, #student-presentations strong, #student-presentations [lang-ja] > span { white-space: nowrap; }
     @media (max-width: 40rem) {
+      #publications .more-link a { display: inline-flex; align-items: center; min-height: 2.75rem; }
       #student-presentations .pub-links a { min-height: 2.25rem; padding-inline: .55rem; }
     }
     .ref-list li a.badge-award { display: block; width: fit-content; margin: .35rem 0 0; color: var(--accent); text-decoration: none; }
@@ -731,6 +733,9 @@
       <li>Q. Lu, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-lu-2026-layered-uep" lang="en">Layered Construction of Message-Wise Unequal Error Protection Codes</span>," <em>arXiv:2605.23390</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.23390" target="_blank">arXiv</a><a href="assets/bibtex/lu-2026-layered-uep.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-lu-2026-layered-uep">BibTeX</a></span></li>
       <li>T. Shi, <strong>S. Lu</strong>, and T. Yamazato, "<span class="ref-title" id="paper-shi-2026-dense-led-detection" lang="en">Channel Modeling and LED Spot Detection for Dense Image-Sensor Visible Light Communication</span>," <em>arXiv:2605.17375</em>, 2026. <span class="pub-links"><a href="https://arxiv.org/abs/2605.17375" target="_blank">arXiv</a><a href="assets/bibtex/shi-2026-dense-led-detection.bib" download aria-haspopup="dialog" aria-controls="bib-dialog" aria-describedby="paper-shi-2026-dense-led-detection">BibTeX</a></span></li>
     </ol>
+    <p class="more-link">
+      <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>View on arXiv →</span><span lang-ja>arXiv で見る →</span></a>
+    </p>
     </details>
 
     <!-- Journal Papers -->
@@ -941,9 +946,7 @@
     </details>
 
     <p class="more-link">
-      <a href="https://scholar.google.com/citations?user=BWQxy10AAAAJ" target="_blank" rel="noopener">Google Scholar →</a>
-      <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full list on researchmap →</span><span lang-ja>researchmap で全業績を見る →</span></a>
-      <a href="https://arxiv.org/a/lu_s_4.html" target="_blank" rel="noopener"><span lang-en>arXiv author page →</span><span lang-ja>arXiv 著者ページ →</span></a>
+      <a href="https://researchmap.jp/shanlu/published_papers" target="_blank" rel="noopener"><span lang-en>Full publication list →</span><span lang-ja>論文一覧を見る →</span></a>
     </p>
     </div>
   </section>
