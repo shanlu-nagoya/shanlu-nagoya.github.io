@@ -182,6 +182,7 @@
     .writing .table-wrap:not(.stage-table) th:first-child { width: 31%; }
     :is(.validation,.guidance) > h3 { text-wrap: balance; }
     .guidance .stage-table th:nth-child(2) { width: 36%; }
+    .guidance #guidance-phd-roles + p + .comparison-table :is(th,td):first-child { white-space: normal; }
     .guidance #guidance-independence + p + p + .comparison-table :is(th,td):first-child { width: 28%; }
     .guidance #guidance-meetings + p + .comparison-table :is(th,td):first-child { width: 14%; }
     .guidance > blockquote > p + p { padding-top: .65rem; border-top: 1px solid var(--rule); }
@@ -263,6 +264,7 @@
       .doc .shortcuts.doctoral-links:has(> li:nth-child(5)) { grid-template-columns: repeat(5,minmax(0,1fr)); }
       .doc .shortcuts.doctoral-links:has(> li:nth-child(6)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
       .doc .shortcuts.doctoral-links:has(> li:nth-child(8)) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .doc .shortcuts.doctoral-links:has(> li:nth-child(9)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
     }
     @media screen and (max-width: 700px) {
       .doctoral-links > li:nth-child(5):last-child { grid-column: 1 / -1; }
@@ -284,9 +286,9 @@
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dl { grid-template-columns: minmax(0,1fr); }
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dt { padding: .6rem .8rem .15rem; }
       .writing #writing-result-types + p + .comparison-table + .comparison-cards dd { border-top: 0; padding: 0 .8rem .65rem; }
-      .validation .year-records dl { grid-template-columns: minmax(0,1fr); }
-      .validation .year-records dt { padding: .6rem .9rem .15rem; }
-      .validation .year-records dd { border-top: 0; padding: 0 .9rem .65rem; }
+      :is(.validation,.guidance) .year-records dl { grid-template-columns: minmax(0,1fr); }
+      :is(.validation,.guidance) .year-records dt { padding: .6rem .9rem .15rem; }
+      :is(.validation,.guidance) .year-records dd { border-top: 0; padding: 0 .9rem .65rem; }
       .methods .comparison-cards dt { color: var(--slate); font-weight: 600; padding-right: 0; }
       .writing .table-wrap:not(.stage-table) th:first-child { width: 36%; }
       .writing > blockquote:not(.revision) { padding: .78rem .85rem; }
@@ -423,6 +425,7 @@
     .start .groups:has(#home-records) li { padding: .2rem 0 .5rem; }
     .start .groups:has(#home-records) li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
     .start .paths details > p:last-child:has(> a) { display: grid; border-top: 1px solid var(--rule); }
+    .start .paths p > a[href*="/guidance-d"] { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
     .start .paths li a { display: flex; align-items: center; min-height: 44px; }
     .start .year-tools, .start > .meeting-tools {
       display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0;
@@ -458,6 +461,7 @@
       .start .secondary { gap: 0 .7rem; font-size: .85rem; }
       .start .secondary:has(a:nth-child(4)) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
       .doc .shortcuts.doctoral-links:not(:has(> li:nth-child(4))) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .doctoral-links > li:nth-child(9):last-child { grid-column: 1 / -1; }
       .doctoral-links:not(:has(> li:nth-child(4))) > li:first-child { grid-column: 1 / -1; }
       .start .year-card summary strong { display: inline-block; min-width: 2.2rem; margin: 0 .3rem 0 0; }
       .start .year-card .question { margin-top: .32rem; }
@@ -601,7 +605,8 @@
     // Keep the comparison in the encrypted document. Derive the narrow-screen
     // disclosures from its cells so the two layouts always use the same text.
     // The records table lists years across the top. Group tasks by year on phones.
-    function prepareYearRecords(wrapper) {
+    function prepareYearRecords(wrapper, sectionId) {
+      if (!wrapper) return;
       const columns = [...wrapper.querySelectorAll('thead th')].slice(1);
       const rows = [...wrapper.querySelectorAll('tbody tr')];
       if (!columns.length || !rows.length || rows.some(row => row.cells.length !== columns.length + 1)) return;
@@ -619,7 +624,7 @@
           value.textContent = row.cells[i + 1].textContent;
           fields.append(key, value);
         }
-        const key = 'validation-phd-records-' + i;
+        const key = sectionId + '-' + i;
         panel.open = foldState.get(key) || false;
         panel.addEventListener('toggle', () => {
           if (panel.isConnected) foldState.set(key, panel.open);
@@ -672,11 +677,12 @@
       if (art.classList.contains('doctoral')) prepareComparison(art.querySelector('#research-d2-check + p + .table-wrap'), 2);
       if (art.classList.contains('validation')) {
         for (const table of art.querySelectorAll(':scope > .table-wrap')) {
-          if (table.matches('#validation-phd-records + p + .table-wrap')) prepareYearRecords(table);
+          if (table.matches('#validation-phd-records + p + .table-wrap')) prepareYearRecords(table, 'validation-phd-records');
           else prepareComparison(table);
         }
       }
       if (art.classList.contains('guidance')) {
+        prepareYearRecords(art.querySelector('#guidance-phd-roles + p + .table-wrap'), 'guidance-phd-roles');
         prepareComparison(art.querySelector('#guidance-independence + p + p + .table-wrap'), 2);
         prepareComparison(art.querySelector('#guidance-meetings + p + .table-wrap'), 3);
       }
@@ -983,7 +989,7 @@
       art.classList.toggle('annual', page.slug === 'year-plan');
       art.classList.toggle('doctoral', page.slug === 'research' && !!art.querySelector('#research-d1'));
       // Each doctoral year links back to its route and across to related chapters.
-      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing', 'reading', 'code-data'].includes(page.slug)) {
+      if (['research', 'phd-journey', 'year-plan', 'paper-workflow', 'paper-writing', 'reading', 'code-data', 'guidance'].includes(page.slug)) {
         for (const list of art.querySelectorAll(':scope > ul')) {
           if (list.querySelector('a[href$="/home-6"], a[href$="/home-7"], a[href$="/home-8"]') &&
               list.querySelector('a[href*="/research-d"], a[href*="/home-kit-d"]'))
