@@ -238,18 +238,8 @@
     /* ── profile ── */
     .biography { max-width: 46rem; line-height: 1.75; }
     .biography p + p { margin-top: 1rem; }
-    .biography .more-link { margin-top: .85rem; align-items: center; column-gap: clamp(.65rem, 3vw, 1.25rem); }
+    .biography .more-link { margin-top: .65rem; }
     .biography .more-link a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-    .copy-bio:not([hidden]) {
-      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-      min-height: 2.75rem; width: min(9.25rem, 100%); padding: .5rem; border-radius: .45rem;
-      font: 600 .875rem/1.4 var(--sans); cursor: pointer;
-    }
-    .copy-bio svg { flex: none; }
-    .copy-bio.copied { color: var(--ok); border-color: currentColor; }
-    .copy-bio.copied .copy-icon, .copy-bio:not(.copied) .check-icon { display: none; }
-    .copy-note:not(:empty) { margin-top: .5rem; font-size: .92rem; color: var(--slate-deep); }
-    @media print { .copy-bio:not([hidden]), .copy-note { display: none; } }
 
     /* ── research ── */
     .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
@@ -976,27 +966,17 @@
   <section id="about">
     <h2><span lang-en>Biography</span><span lang-ja>略歴</span></h2>
     <div class="sec-body biography">
-      <div class="bio-text">
-        <p>
-          <span lang-en><strong>Shan Lu</strong> is a tenured lecturer at Nagoya University and a <strong>Senior Member of both IEEE and IEICE</strong>. She earned her B.S. and M.S. in telecommunications engineering from Xidian University in 2007 and 2010, respectively, and her Ph.D. from Doshisha University in 2014 as a Japanese Government (MEXT) Scholar. She served as an Assistant at Doshisha University and as an Assistant Professor at Gifu University before joining Nagoya University in October 2023.</span>
-          <span lang-ja><strong>路 姍</strong>は名古屋大学講師（テニュア）。<strong>IEEEおよび電子情報通信学会（IEICE）のシニア会員</strong>。西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学で学び、2014年に博士（工学）を取得した。同志社大学助手、岐阜大学助教を経て、2023年10月より現職。</span>
-        </p>
-        <p>
-          <span lang-en>She received the <a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE Information Theory Society Japan Chapter Young Researcher Best Paper Award</a> at ISITA 2022 and was selected as a Toyota Riken Scholar in 2026. As principal investigator, she has received two JSPS KAKENHI Grants-in-Aid for Scientific Research (C).</span>
-          <span lang-ja>ISITA 2022で<a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE情報理論ソサイエティ日本支部の若手研究者最優秀論文賞</a>を受賞。2026年度豊田理研スカラーに採択された。研究代表者として科研費基盤研究（C）に2件採択されている。</span>
-        </p>
-      </div>
+      <p>
+        <span lang-en><strong>Shan Lu</strong> is a tenured lecturer at Nagoya University and a <strong>Senior Member of both IEEE and IEICE</strong>. She earned her B.S. and M.S. in telecommunications engineering from Xidian University in 2007 and 2010, respectively, and her Ph.D. from Doshisha University in 2014 as a Japanese Government (MEXT) Scholar. She served as an Assistant at Doshisha University and as an Assistant Professor at Gifu University before joining Nagoya University in October 2023.</span>
+        <span lang-ja><strong>路 姍</strong>は名古屋大学講師（テニュア）。<strong>IEEEおよび電子情報通信学会（IEICE）のシニア会員</strong>。西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学で学び、2014年に博士（工学）を取得した。同志社大学助手、岐阜大学助教を経て、2023年10月より現職。</span>
+      </p>
+      <p>
+        <span lang-en>She received the <a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE Information Theory Society Japan Chapter Young Researcher Best Paper Award</a> at ISITA 2022 and was selected as a Toyota Riken Scholar in 2026. As principal investigator, she has received two JSPS KAKENHI Grants-in-Aid for Scientific Research (C).</span>
+        <span lang-ja>ISITA 2022で<a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE情報理論ソサイエティ日本支部の若手研究者最優秀論文賞</a>を受賞。2026年度豊田理研スカラーに採択された。研究代表者として科研費基盤研究（C）に2件採択されている。</span>
+      </p>
       <div class="more-link">
-        <button class="btn-purple copy-bio" type="button" hidden>
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <g class="copy-icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g>
-            <path class="check-icon" d="m4 12 5 5L20 6"/>
-          </svg>
-          <span aria-live="polite" aria-atomic="true"></span>
-        </button>
         <a href="biography/"><span lang-en>Full version →</span><span lang-ja>詳細な略歴 →</span></a>
       </div>
-      <div class="copy-note" role="status"></div>
     </div>
   </section>
 
@@ -1219,42 +1199,6 @@
 </footer>
 
 <script>
-  // Read the short biography in the current language each time the button is used.
-  const shortBio = document.querySelector('#about .bio-text');
-  const copyBio = document.querySelector('#about .copy-bio');
-  const copyLabel = copyBio.querySelector('span');
-  const copyNote = document.querySelector('#about .copy-note');
-  let copyTimer;
-
-  function resetBioCopy() {
-    clearTimeout(copyTimer);
-    copyBio.classList.remove('copied');
-    copyLabel.textContent = document.documentElement.lang === 'ja' ? '略歴をコピー' : 'Copy short bio';
-    copyNote.textContent = '';
-  }
-
-  resetBioCopy();
-  copyBio.hidden = false;
-  copyBio.addEventListener('click', async () => {
-    const lang = document.documentElement.lang;
-    const text = [...shortBio.querySelectorAll('p > [lang-' + lang + ']')]
-      .map(paragraph => paragraph.textContent.trim()).join('\n\n');
-    resetBioCopy();
-    try {
-      await navigator.clipboard.writeText(text);
-      if (lang !== document.documentElement.lang) return;
-      copyBio.classList.add('copied');
-      copyLabel.textContent = lang === 'ja' ? 'コピーしました' : 'Copied!';
-      copyTimer = setTimeout(resetBioCopy, 2500);
-    } catch {
-      if (lang !== document.documentElement.lang) return;
-      window.getSelection().selectAllChildren(shortBio);
-      copyNote.textContent = lang === 'ja'
-        ? '略歴を選択しました。「コピー」を選ぶか、Ctrl+C または ⌘C を押してください。'
-        : 'Short bio selected. Choose Copy or press Ctrl+C or ⌘C.';
-    }
-  });
-
   // Language toggle
   function toggleLang() {
     // Keep the visible entry in view when translated content above it reflows.
@@ -1282,7 +1226,6 @@
       document.documentElement.lang = 'en';
     }
     const japanese = body.classList.contains('lang-ja');
-    resetBioCopy();
     document.querySelector('.menu-btn').setAttribute('aria-label', japanese ? 'メニュー' : 'Menu');
     document.querySelector('.topbar').setAttribute('aria-label', japanese ? 'メイン' : 'Main');
     // Carry the selected language to linked bilingual pages.
