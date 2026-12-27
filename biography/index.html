@@ -28,7 +28,7 @@
     nav a:hover { text-decoration: underline; }
     .lang-btn { padding-inline: 1rem; font-size: .84rem; }
     header {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .85rem 1rem;
       margin: clamp(2rem, 6vw, 3.75rem) 0 1.6rem; padding-bottom: 1.6rem;
       border-bottom: 1px solid var(--rule);
     }
@@ -36,13 +36,18 @@
     .eyebrow::before { content: ""; width: 1.7rem; height: 2px; background: var(--accent); }
     h1 { margin: .35rem 0 0; line-height: 1.15; font-size: clamp(2.1rem, 7vw, 3.4rem); }
     img { width: clamp(4.5rem, 18vw, 6rem); height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: center top; border-radius: 4px; }
-    header > div { flex: 1; min-width: 0; }
-    .copy-bio:not([hidden]) {
+    header img { grid-column: 2; grid-row: 1 / 3; }
+    .bio-actions { display: flex; flex-wrap: wrap; gap: .65rem; max-width: 22rem; }
+    .bio-actions .btn:not([hidden]) {
       display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-      margin-top: .85rem; padding: .55rem .8rem; min-height: 2.75rem; width: min(10.5rem, 100%);
+      flex: 1 1 9.5rem; padding: .55rem .5rem; min-height: 2.75rem; text-decoration: none;
       border-radius: .45rem; font: 600 .875rem/1.4 var(--sans); cursor: pointer;
     }
-    .copy-bio svg { flex: none; }
+    .bio-actions svg { flex: none; }
+    @media screen and (max-width: 34rem) {
+      header img { grid-row: 1; }
+      .bio-actions { grid-column: 1 / -1; max-width: none; }
+    }
     .copy-bio.copied { color: var(--ok); border-color: currentColor; }
     .copy-bio.copied .copy-icon, .copy-bio:not(.copied) .check-icon { display: none; }
     .copy-note:not(:empty) { margin-bottom: 1rem; font-size: .92rem; color: var(--slate-deep); }
@@ -51,7 +56,8 @@
     .biography p + p { margin-top: 1.1rem; }
     .biography a { text-underline-offset: .18em; }
     @media print {
-      nav, .copy-bio:not([hidden]), .copy-note { display: none; }
+      nav, .bio-actions, .copy-note { display: none; }
+      header img { grid-row: 1; }
       body { font-size: 11pt; line-height: 1.55; }
       header { margin-top: 0; }
       .biography a { color: inherit; text-decoration: none; }
@@ -72,6 +78,9 @@
       <div>
         <div class="eyebrow"><span lang-en>Full biography</span><span lang-ja>詳細な略歴</span></div>
         <h1><span lang-en>Shan Lu</span><span lang-ja>路 姍</span></h1>
+      </div>
+      <img src="../photo.jpg" alt="" width="768" height="1024" />
+      <div class="bio-actions">
         <button class="btn btn-purple copy-bio" type="button" hidden>
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <g class="copy-icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g>
@@ -79,8 +88,13 @@
           </svg>
           <span aria-live="polite" aria-atomic="true"></span>
         </button>
+        <a class="btn btn-outline" href="../photo.jpg" download="Shan-Lu.jpg" type="image/jpeg">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <span lang-en>Download photo</span><span lang-ja>写真をダウンロード</span>
+        </a>
       </div>
-      <img src="../photo.jpg" alt="" width="768" height="1024" />
     </header>
     <div class="copy-note" role="status"></div>
     <div class="biography">
@@ -89,8 +103,8 @@
         <span lang-ja><strong>路 姍</strong>は、名古屋大学大学院工学研究科情報・通信工学専攻の講師（テニュア）を務める。<strong>IEEEおよび電子情報通信学会（IEICE）のシニア会員</strong>。</span>
       </p>
       <p>
-        <span lang-en>She received her B.S. and M.S. degrees in telecommunications engineering from Xidian University, Xi’an, China, in 2007 and 2010, respectively. A Japanese Government (MEXT) Scholarship supported her doctoral studies at Doshisha University in Kyoto, Japan, where she earned her Ph.D. in information and computer science in 2014. She was a research assistant at Doshisha University from 2014 to 2016 and an assistant professor at Gifu University from 2016 to 2023. She joined Nagoya University in October 2023.</span>
-        <span lang-ja>中国・西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学大学院工学研究科情報工学専攻に進学し、2014年に博士（工学）を取得した。2014年から2016年まで同志社大学リサーチアシスタント、2016年から2023年まで岐阜大学工学部助教を経て、2023年10月より現職。</span>
+        <span lang-en>She received her B.S. and M.S. degrees in telecommunications engineering from Xidian University, Xi’an, China, in 2007 and 2010, respectively. A Japanese Government (MEXT) Scholarship supported her doctoral studies at Doshisha University in Kyoto, Japan, where she earned her Ph.D. in information and computer science in 2014. She served as an Assistant at Doshisha University from 2014 to 2016 and as an Assistant Professor at Gifu University from 2016 to 2023. She joined Nagoya University in October 2023.</span>
+        <span lang-ja>中国・西安電子科技大学で通信工学を専攻し、2007年に学士号、2010年に修士号を取得。日本政府（文部科学省）国費留学生として同志社大学大学院工学研究科情報工学専攻に進学し、2014年に博士（工学）を取得した。2014年から2016年まで同志社大学助手、2016年から2023年まで岐阜大学工学部助教を務め、2023年10月より現職。</span>
       </p>
       <p>
         <span lang-en>In 2022, Dr. Lu received the <a href="https://www.ieee-jp.org/section/tokyo/chapter/IT-12/">IEEE Information Theory Society Japan Chapter Young Researcher Best Paper Award</a> at ISITA. In 2026, the Toyota Physical and Chemical Research Institute selected her as a Toyota Riken Scholar. As principal investigator, she has received two JSPS KAKENHI Grants-in-Aid for Scientific Research (C). Her research has also received support from the Telecommunications Advancement Foundation.</span>
