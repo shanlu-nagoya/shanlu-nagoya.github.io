@@ -37,26 +37,51 @@
     h1 { margin: .35rem 0 0; line-height: 1.15; font-size: clamp(2.1rem, 7vw, 3.4rem); }
     img { width: clamp(4.5rem, 18vw, 6rem); height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: center top; border-radius: 4px; }
     header img { grid-column: 2; grid-row: 1 / 3; }
-    .bio-actions { display: flex; flex-wrap: wrap; gap: .65rem; max-width: 22rem; }
-    .bio-actions .btn:not([hidden]) {
-      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-      flex: 1 1 9.5rem; padding: .55rem .5rem; min-height: 2.75rem; text-decoration: none;
+    .bio-actions {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .7rem; max-width: 35rem;
+    }
+    .bio-actions > div { text-align: center; }
+    .bio-actions .btn {
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+      width: 100%; padding: .55rem .4rem; min-height: 2.75rem; text-decoration: none;
       border-radius: .45rem; font: 600 .875rem/1.4 var(--sans); cursor: pointer;
     }
     .bio-actions svg { flex: none; }
-    @media screen and (max-width: 34rem) {
+    .bio-actions small {
+      display: block; margin-top: .3rem; color: var(--muted);
+      font-size: .8rem; line-height: 1.4; font-variant-numeric: tabular-nums;
+    }
+    .copy-bio:disabled { cursor: wait; color: var(--muted); }
+    .copy-bio.copied { color: var(--ok); border-color: currentColor; }
+    .copy-bio.copied .copy-icon, .copy-bio:not(.copied) .check-icon { display: none; }
+    @media screen and (max-width: 42rem) {
       header img { grid-row: 1; }
       .bio-actions { grid-column: 1 / -1; max-width: none; }
     }
-    .copy-bio.copied { color: var(--ok); border-color: currentColor; }
-    .copy-bio.copied .copy-icon, .copy-bio:not(.copied) .check-icon { display: none; }
-    .copy-note:not(:empty) { margin-bottom: 1rem; font-size: .92rem; color: var(--slate-deep); }
+    @media screen and (max-width: 36rem) {
+      .bio-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem .5rem; }
+      .photo-action { grid-column: 1 / -1; }
+    }
+    @media screen and (max-width: 25rem) {
+      .bio-actions .btn { font-size: .8125rem; padding-inline: .25rem; gap: .25rem; }
+    }
+    @media screen and (max-width: 23rem) {
+      .copy-bio svg { display: none; }
+    }
+    .copy-note:not(:empty) { margin-bottom: .5rem; font-size: .92rem; color: var(--slate-deep); }
+    .manual-copy {
+      display: block; width: 100%; margin: 0 0 1.4rem; padding: .75rem; resize: vertical;
+      border: 1px solid var(--rule); border-radius: .45rem; background: var(--bg2); color: var(--ink);
+      font: 1rem/1.55 var(--sans);
+    }
+    .manual-copy[hidden] { display: none; }
     .biography { padding-bottom: 3rem; overflow-wrap: anywhere; }
     .biography p { margin: 0; }
     .biography p + p { margin-top: 1.1rem; }
     .biography a { text-underline-offset: .18em; }
     @media print {
-      nav, .bio-actions, .copy-note { display: none; }
+      nav, .bio-actions, .copy-note, .manual-copy { display: none; }
       header img { grid-row: 1; }
       body { font-size: 11pt; line-height: 1.55; }
       header { margin-top: 0; }
@@ -80,23 +105,31 @@
         <h1><span lang-en>Shan Lu</span><span lang-ja>路 姍</span></h1>
       </div>
       <img src="../photo.jpg" alt="" width="768" height="1024" />
-      <div class="bio-actions">
-        <button class="btn btn-purple copy-bio" type="button" hidden>
+      <template id="copy-control">
+        <button class="btn btn-purple copy-bio" type="button" disabled>
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <g class="copy-icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></g>
             <path class="check-icon" d="m4 12 5 5L20 6"/>
           </svg>
           <span aria-live="polite" aria-atomic="true"></span>
         </button>
-        <a class="btn btn-outline" href="../photo.jpg" download="Shan-Lu.jpg" type="image/jpeg">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-          </svg>
-          <span lang-en>Download photo</span><span lang-ja>写真をダウンロード</span>
-        </a>
+      </template>
+      <div class="bio-actions">
+        <div hidden><small id="short-count"></small></div>
+        <div hidden><small id="full-count"></small></div>
+        <div class="photo-action">
+          <a class="btn btn-outline" href="../photo.jpg" download="Shan-Lu.jpg" type="image/jpeg" aria-describedby="photo-spec">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+            </svg>
+            <span lang-en>Download photo</span><span lang-ja>写真をダウンロード</span>
+          </a>
+          <small id="photo-spec">JPG · 768 × 1024</small>
+        </div>
       </div>
     </header>
-    <div class="copy-note" role="status"></div>
+    <div id="copy-note" class="copy-note" role="status"></div>
+    <textarea class="manual-copy" aria-labelledby="copy-note" rows="5" readonly hidden></textarea>
     <div class="biography">
       <p>
         <span lang-en><strong>Shan Lu</strong> is a tenured lecturer in the Department of Information and Communication Engineering, Graduate School of Engineering, Nagoya University, Japan. She is a <strong>Senior Member of both IEEE and IEICE</strong>.</span>
@@ -117,39 +150,96 @@
     </div>
   </main>
   <script>
-    const biography = document.querySelector('.biography');
-    const button = document.querySelector('.copy-bio');
-    const label = button.querySelector('span');
-    const note = document.querySelector('.copy-note');
     const lang = document.documentElement.lang;
     const japanese = lang === 'ja';
-    const copyLabel = japanese ? '略歴をコピー' : 'Copy biography';
-    let resetTimer;
+    const note = document.querySelector('.copy-note');
+    const manual = document.querySelector('.manual-copy');
+    const template = document.getElementById('copy-control');
+    let active, resetTimer;
 
-    label.textContent = copyLabel;
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const text = [...biography.querySelectorAll('p > [lang-' + lang + ']')]
-        .map(paragraph => paragraph.textContent.trim()).join('\n\n');
+    function readBio(root) {
+      const paragraphs = root.querySelectorAll('p > [lang-' + lang + ']');
+      return Array.from(paragraphs, p => p.textContent.trim()).filter(Boolean).join('\n\n');
+    }
+
+    function createAction(id, title) {
+      const count = document.getElementById(id);
+      const button = template.content.firstElementChild.cloneNode(true);
+      const label = button.querySelector('span');
+      label.textContent = title;
+      button.setAttribute('aria-describedby', id);
+      count.before(button);
+      count.parentElement.hidden = false;
+      return { button, label, count, title };
+    }
+
+    function setBio(action, text) {
+      // Measure the exact plain text pasted into a submission form.
+      action.count.textContent = japanese
+        ? Array.from(text.replace(/[\r\n]/g, '')).length + '字'
+        : text.split(/\s+/).length + ' words';
+      action.button.onclick = () => copyBio(action, text);
+      action.button.disabled = false;
+    }
+
+    function clearFeedback() {
       clearTimeout(resetTimer);
+      if (active) {
+        active.button.classList.remove('copied');
+        active.label.textContent = active.title;
+        active = null;
+      }
       note.textContent = '';
+      manual.hidden = true;
+      manual.value = '';
+    }
+
+    async function copyBio(action, text) {
+      clearFeedback();
+      active = action;
       try {
         await navigator.clipboard.writeText(text);
-        button.classList.add('copied');
-        label.textContent = japanese ? 'コピーしました' : 'Copied!';
-        resetTimer = setTimeout(() => {
-          button.classList.remove('copied');
-          label.textContent = copyLabel;
-        }, 2500);
+        if (active !== action) return;
+        action.button.classList.add('copied');
+        action.label.textContent = japanese ? 'コピーしました' : 'Copied!';
+        resetTimer = setTimeout(clearFeedback, 2500);
       } catch {
-        button.classList.remove('copied');
-        label.textContent = copyLabel;
-        window.getSelection().selectAllChildren(biography);
+        if (active !== action) return;
         note.textContent = japanese
-          ? '略歴を選択しました。「コピー」を選ぶか、Ctrl+C または ⌘C を押してください。'
-          : 'Biography selected. Choose Copy or press Ctrl+C or ⌘C.';
+          ? '下の文章を選択しました。「コピー」を選ぶか、Ctrl+C または ⌘C を押してください。'
+          : 'Text selected below. Choose Copy or press Ctrl+C or ⌘C.';
+        manual.value = text;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
       }
-    });
+    }
+
+    const short = createAction('short-count', japanese ? '略歴をコピー' : 'Copy short bio');
+    const full = createAction('full-count', japanese ? '詳細な略歴をコピー' : 'Copy full bio');
+    setBio(full, readBio(document.querySelector('.biography')));
+
+    // The homepage is the single source for the short version in both languages.
+    async function loadShortBio() {
+      short.button.disabled = true;
+      short.label.textContent = short.title;
+      short.count.textContent = japanese ? '読み込み中…' : 'Loading…';
+      try {
+        const response = await fetch('../', { cache: 'no-cache' });
+        if (!response.ok) throw new Error('Homepage unavailable');
+        const home = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const section = home.querySelector('#about .biography');
+        const text = section && readBio(section);
+        if (!text) throw new Error('Short biography unavailable');
+        setBio(short, text);
+      } catch {
+        short.label.textContent = japanese ? '再読み込み' : 'Retry';
+        short.count.textContent = japanese ? '略歴を読み込めません' : 'Short bio unavailable';
+        short.button.onclick = loadShortBio;
+        short.button.disabled = false;
+      }
+    }
+    loadShortBio();
   </script>
 </body>
 </html>
