@@ -100,6 +100,21 @@
       white-space: nowrap; font-size: .9rem; font-weight: 600; text-decoration: none;
     }
     .nav-lab:hover, .nav-lab:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+    .pin-dialog {
+      margin: auto; width: min(26rem, 92%); padding: 1.35rem; color: var(--ink);
+      background: var(--bg); border: 1px solid var(--rule); border-radius: .85rem;
+    }
+    .pin-dialog::backdrop { background: rgba(12, 21, 35, .45); }
+    .pin-dialog h2 { font: 600 1.2rem/1.4 var(--sans); }
+    .pin-dialog p { margin: .75rem 0; font-size: .95rem; }
+    .pin-dialog code { display: block; margin-bottom: 1rem; overflow-wrap: anywhere; }
+    .pin-dialog button, .remove-shortcut {
+      cursor: pointer; font: inherit; min-height: 44px; padding: .5rem .8rem;
+      border: 1px solid var(--rule); border-radius: .5rem; background: var(--bg); color: var(--ink);
+    }
+    .pin-dialog button + button { margin-left: .5rem; background: var(--ink); color: var(--bg); }
+    .remove-shortcut { display: block; margin: .4rem auto 0; color: var(--muted); border: none; text-decoration: underline; }
+    @media print { .remove-shortcut, .pin-dialog { display: none; } }
     .lang-btn {
       font: 500 .82rem/1 var(--sans); padding: .5rem .85rem; cursor: pointer;
       background: transparent; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink);
@@ -413,7 +428,74 @@
     const nav = document.querySelector('.topbar');
     const menu = nav.querySelector('.nav-links');
     const button = nav.querySelector('.menu-btn');
-    const narrow = matchMedia('(max-width: 60rem)');
+    // A browser-local shortcut only. The destination authenticates each request.
+    const key = 'private-research-shortcut';
+    const prefix = '#pin-research-os=';
+    const japanese = new URLSearchParams(location.search).get('lang') === 'ja';
+    const destination = host => {
+      if (host === 'local') return 'http://127.0.0.1:5177/';
+      if (/^research-os(-[0-9]+)?\.[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.ts\.net$/.test(host)) {
+        return 'https://' + host + '/';
+      }
+      return '';
+    };
+    let shortcut = '';
+    try { shortcut = destination(localStorage.getItem(key)); } catch {}
+    if (location.hash.startsWith(prefix)) {
+      const host = location.hash.slice(prefix.length);
+      const url = destination(host);
+      history.replaceState(history.state, '', location.pathname + location.search);
+      if (url) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'pin-dialog';
+        dialog.setAttribute('aria-labelledby', 'pin-title');
+        const title = document.createElement('h2');
+        title.id = 'pin-title';
+        title.textContent = japanese ? 'Research OS を追加しますか？' : 'Add Research OS?';
+        const note = document.createElement('p');
+        note.textContent = japanese
+          ? '自分の端末で、接続先が正しいことを確認してください。このブラウザにのみリンクが表示されます。'
+          : 'Check that this is your own address. The shortcut will appear only in this browser.';
+        const address = document.createElement('code');
+        address.textContent = url;
+        const cancel = document.createElement('button');
+        cancel.textContent = japanese ? 'キャンセル' : 'Cancel';
+        cancel.onclick = () => dialog.close();
+        const add = document.createElement('button');
+        add.textContent = japanese ? '追加する' : 'Add shortcut';
+        add.onclick = () => {
+          try { localStorage.setItem(key, host); }
+          catch {
+            note.textContent = japanese ? 'このブラウザでは保存できません。' : 'This browser cannot save the shortcut.';
+            return;
+          }
+          location.reload();
+        };
+        dialog.append(title, note, address, cancel, add);
+        document.body.append(dialog);
+        dialog.showModal();
+      }
+    }
+    if (shortcut) {
+      const link = document.createElement('a');
+      link.href = shortcut;
+      link.className = 'nav-tracker';
+      link.textContent = 'Research OS';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      menu.append(link);
+      document.addEventListener('DOMContentLoaded', () => {
+        const remove = document.createElement('button');
+        remove.className = 'remove-shortcut';
+        remove.innerHTML = '<span lang-en>Remove Research OS shortcut</span><span lang-ja>Research OS のリンクを削除</span>';
+        remove.onclick = () => {
+          localStorage.removeItem(key);
+          location.reload();
+        };
+        document.querySelector('footer').append(remove);
+      });
+    }
+    const narrow = matchMedia(shortcut ? '(max-width: 76rem)' : '(max-width: 60rem)');
 
     function closeMenu() {
       button.setAttribute('aria-expanded', 'false');
