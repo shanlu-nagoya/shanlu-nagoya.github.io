@@ -151,6 +151,7 @@ CONFERENCES = [
         "full_name": "IEEE Information Theory Workshop",
         "organizer": "IEEE", "category": "Information Theory",
         "deadline": "2026-10-11", "notification": "2026-12-15",
+        "deadline_note": "Extended · 23:59 AoE",
         "start": "2027-04-05", "end": "2027-04-08",
         "location": "Munich, Germany",
         "url": "https://2027.ieee-itw.org/index.php/call-papers",
@@ -199,6 +200,7 @@ CONFERENCES = [
         "full_name": "IEEE 105th Vehicular Technology Conference",
         "organizer": "IEEE", "category": "Communications",
         "deadline": "2026-10-14", "notification": "2026-12-20",
+        "deadline_note": "Final extension",
         "start": "2027-06-20", "end": "2027-06-23",
         "location": "Hamburg, Germany",
         "url": "https://events.vtsociety.org/vtc2027-spring/",
@@ -214,6 +216,7 @@ CONFERENCES = [
             {
                 "label": "Recent Results",
                 "deadline": "2027-02-01", "notification": "2027-03-15",
+                "deadline_note": "Full paper",
                 "deadline_url": "https://events.vtsociety.org/vtc2027-spring/recent-results/",
             },
         ],
@@ -227,6 +230,15 @@ CONFERENCES = [
         "start": "2027-06-27", "end": "2027-07-02",
         "location": "Sorrento, Italy",
         "url": "https://2027.ieee-isit.org/",
+        "deadline_url": "https://2027.ieee-isit.org/call-papers",
+        "tracks": [
+            {
+                "label": "Recent Results abstracts",
+                "deadline": "2027-04-04", "notification": "2027-04-12",
+                "deadline_note": "One page · 23:59 AoE · No proceedings",
+                "deadline_url": "https://2027.ieee-isit.org/call-recent-results",
+            },
+        ],
     },
     {
         "name": "OECC & IP 2027",
@@ -236,6 +248,14 @@ CONFERENCES = [
         "start": "2027-07-04", "end": "2027-07-08",
         "location": "Taichung, Taiwan",
         "url": "https://oeccip2027.org/",
+        "deadline_url": "https://oeccip2027.org/pages/38",
+        "tracks": [
+            {
+                "label": "Post-deadline papers",
+                "deadline": "2027-06-16", "notification": "2027-06-30",
+                "deadline_url": "https://oeccip2027.org/pages/38",
+            },
+        ],
     },
     {
         "name": "VTC2027-Fall",
@@ -255,6 +275,26 @@ CONFERENCES = [
         "start": "2027-12-12", "end": "2027-12-16",
         "location": "Sydney, Australia",
         "url": "https://www.comsoc.org/conferences-events/ieee-global-communications-conference-2027",
+    },
+    # ── 2028 ─────────────────────────────────────────────────────────────────
+    {
+        "name": "ISIT 2028",
+        "full_name": "IEEE International Symposium on Information Theory",
+        "organizer": "IEEE", "category": "Information Theory",
+        "deadline": "2028-01-15", "notification": "2028-04-15",
+        "deadline_note": "Preliminary schedule",
+        "start": "2028-06-25", "end": "2028-06-30",
+        "location": "Seoul, South Korea",
+        "url": "https://isit2028.github.io/",
+    },
+    {
+        "name": "IEEE IV 2028",
+        "full_name": "IEEE Intelligent Vehicles Symposium",
+        "organizer": "IEEE", "category": "ITS",
+        "deadline": None, "notification": None,
+        "start": "2028-06-27", "end": "2028-06-30",
+        "location": "Barcelona, Spain",
+        "url": "https://ieee-itss.org/conf/iv/",
     },
 ]
 
